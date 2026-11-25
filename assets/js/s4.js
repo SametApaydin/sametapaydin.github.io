@@ -60,7 +60,7 @@
   var HOLD = 6000;
   var SPEED = 12;
 
-  var W = 0, H = 0, cx = 0, cy = 0, R = 0, xtPx = 0, narrow = false, cams = [], zooms = [], Z = 1, clear = null;
+  var W = 0, H = 0, HC = 0, cx = 0, cy = 0, R = 0, xtPx = 0, narrow = false, cams = [], zooms = [], Z = 1, clear = null;
   var colour = {};
   function readColours() {
     var s = getComputedStyle(hero);
@@ -151,14 +151,20 @@
   function layout() {
     narrow = matchMedia('(max-width: 1099px)').matches;
     setArc();
+    ground.style.bottom = '';
     var r = ground.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
     W = r.width; H = r.height;
-    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
-    cx2.setTransform(d, 0, 0, d, 0, 0);
-    baseCv.width = cv.width; baseCv.height = cv.height; basex.setTransform(d, 0, 0, d, 0, 0); baseKey = null;
     if (narrow) { cx = W / 2; cy = H / 2; R = Math.min(.56 * W, .6 * H); xtPx = -2 * R; clear = null; }
     else {
-      cx = .63 * W; cy = .5 * H; R = Math.max(.68 * H, .4 * W);
+      cy = .5 * H; R = Math.max(.68 * H, .4 * W); cx = Math.max(.5 * W, Math.min(.63 * W, W - R));
+    }
+    var over = narrow ? 0 : Math.max(0, Math.ceil(R - H / 2) + 6);
+    ground.style.bottom = over ? -over + 'px' : '';
+    HC = H + over;
+    cv.width = Math.round(W * d); cv.height = Math.round(HC * d);
+    cx2.setTransform(d, 0, 0, d, 0, 0);
+    baseCv.width = cv.width; baseCv.height = cv.height; basex.setTransform(d, 0, 0, d, 0, 0); baseKey = null;
+    if (!narrow) {
       xtPx = col.getBoundingClientRect().right - r.left + 24 - cx;
       var lifted = panel.style.translate; panel.style.translate = '';
       var q = panel.getBoundingClientRect();
@@ -191,7 +197,7 @@
         var px = cx + Rz * u, py = cy - Rz * (X * n[0] + Y * n[1] + Z_ * n[2]);
         var ex = arc ? (arcEdge(py) - cx) / Rz : xt;
         var f = sstep(ex, ex + fw, u); if (f <= 0) continue;
-        if (px < -4 || px > W + 4 || py < -4 || py > H + 4) continue;
+        if (px < -4 || px > W + 4 || py < -4 || py > HC + 4) continue;
         k = Math.min(BUCKETS - 1, Math.round((base + slope * dz) * f / top * (BUCKETS - 1))); if (k === 0) continue;
         groups[k].push(px - s / 2, py - s / 2);
       }
@@ -201,13 +207,13 @@
     if (out) return svg(bucket(land, maxA, colour.A, colour.B), bucket(trLand, colour.redA, colour.redA * .35, colour.redA * .65), s, maxA, P, ovIn);
     var key = cam[0] + ',' + cam[1] + ',' + cam[2] + ',' + Z;
     if (key !== baseKey) {
-      basex.clearRect(0, 0, W, H);
+      basex.clearRect(0, 0, W, HC);
       fillDots(basex, bucket(land, maxA, colour.A, colour.B), colour.ink, maxA, s);
       baseTR = bucket(trLand, colour.redA, colour.redA * .35, colour.redA * .65);
       baseKey = key;
     }
-    x.clearRect(0, 0, W, H);
-    x.drawImage(baseCv, 0, 0, W, H);
+    x.clearRect(0, 0, W, HC);
+    x.drawImage(baseCv, 0, 0, W, HC);
     if (ovOut && ovOut.a > 0) overlay(ovOut.i, 1, 1, ovOut.a, P, s);
     var flash = ovIn ? overlay(ovIn.i, ovIn.ring, ovIn.arc, 1, P, s) : 0;
     fillDots(x, baseTR, colour.red, colour.redA, s);
@@ -348,7 +354,7 @@
   function kick() { if (!raf && !suspended && !paused) { raf = requestAnimationFrame(tick); } }
 
   function setSuspended(v) { suspended = v; if (!v) { last = 0; dirty = true; kick(); } }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { setSuspended(!es[0].isIntersecting); }).observe(hero);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { setSuspended(!es[0].isIntersecting); }).observe(ground);
   document.addEventListener('visibilitychange', function () { setSuspended(document.hidden); });
 
   function redraw() { readColours(); baseKey = null; dirty = true; if (!raf) frame(S.cam, ovIn, ovOut); }
@@ -363,13 +369,22 @@
   addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(relayout, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 
+  function bindPause(b) {
+    if (b.hasAttribute('data-bound')) return;
+    b.setAttribute('data-bound', '');
+    b.addEventListener('click', function () {
+      var p = !b.classList.contains('is-paused');
+      b.classList.toggle('is-paused', p);
+      b.querySelector('span').textContent = b.getAttribute(p ? 'data-play' : 'data-pause');
+      document.dispatchEvent(new CustomEvent('mra:pause', { detail: p }));
+    });
+  }
   var pb = hero.querySelector('.s4-pause');
   if (pb) {
     pb.hidden = false;
-    pb.addEventListener('click', function () {
-      paused = !paused; last = 0;
-      pb.classList.toggle('is-paused', paused);
-      pb.querySelector('span').textContent = pb.getAttribute(paused ? 'data-play' : 'data-pause');
+    bindPause(pb);
+    document.addEventListener('mra:pause', function (e) {
+      paused = e.detail; last = 0;
       if (!paused) { dirty = true; kick(); }
     });
   }

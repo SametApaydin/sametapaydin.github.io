@@ -55,7 +55,7 @@
 
 .hd.slim{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid transparent;transition:border-color calc(var(--t)*.25) var(--ease)}
 .hd.slim.scrolled{border-bottom-color:var(--rule)}
-.hd.slim .hd-in{display:grid;grid-template-columns:1fr auto 1fr;max-width:none;min-height:60px;padding:0 1.25rem;gap:1.25rem}
+.hd.slim .hd-in{display:grid;grid-template-columns:1fr auto 1fr;max-width:none;min-height:60px;padding:0 var(--edge);gap:1.25rem}
 .slim-brand{display:flex;align-items:center;gap:.7rem;justify-self:start;text-decoration:none!important;min-width:0}
 .mra a.slim-brand{color:var(--ink)}
 .mark{display:flex;align-items:center;flex:0 0 auto}
@@ -155,8 +155,9 @@ body>.top{visibility:hidden}
 
 .ft{position:relative;z-index:8000;margin-top:clamp(3rem,6vw,5rem);background:var(--bg);color:var(--ink2);font-size:.875rem;line-height:1.5}
 .ft-wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
-.ft .sky img{display:block;width:100%;height:auto;filter:brightness(0);opacity:.28}
-.ft-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,2fr) minmax(0,3fr);gap:2rem 2rem;padding:clamp(1.75rem,3vw,2.5rem) 0 clamp(1.75rem,3vw,2.5rem)}
+.ft .sky{display:flex;justify-content:flex-end;overflow:hidden}
+.ft .sky img{display:block;flex:none;width:min(341.935%,calc(3.41935*(var(--wrap) - 2*var(--gutter))));height:auto;filter:brightness(0);opacity:.28}
+.ft-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,2fr) minmax(0,3fr);gap:2rem 2rem;padding:0 0 clamp(1rem,2vw,1.5rem)}
 .ft-name{margin:0 0 .3rem;font-size:1rem;font-weight:600;letter-spacing:-.012em;color:var(--ink)}
 .ft-credit{text-wrap:balance;margin:0;max-width:24em}
 .ft h2{margin:0 0 .6rem;font:500 .875rem var(--body);letter-spacing:-.005em;color:var(--ink)}
@@ -165,7 +166,7 @@ body>.top{visibility:hidden}
 .ft address{font-style:normal}
 .mra.ft a,.mra.ft button{color:var(--ink2);text-decoration:none;transition:color calc(var(--t)*.15) var(--ease)}
 .mra.ft a:hover,.mra.ft button:hover{color:var(--ink);text-decoration:none}
-.ft-legal{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;padding:.9rem 0 1.25rem;border-top:1px solid var(--rule);font-size:.8125rem}
+.ft-legal{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;padding:.9rem 0 1.25rem;font-size:.8125rem}
 .ft-proto{margin-left:auto}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .ft .sky img{filter:brightness(0) invert(1);opacity:.32}
