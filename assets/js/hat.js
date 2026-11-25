@@ -35,8 +35,8 @@
 
   var SEQ = [
     [1100, -.85, 0, 0, 0],
-    [2000, 0, .7, 0, 0], [2600, .7, .7, 0, 0],
-    [1700, 1, 1.62, 0, 0], [2500, 1.62, 1.62, 0, 0],
+    [2000, 0, .7, 0, 0], [500, .7, .7, 0, 0],
+    [1700, 1, 1.62, 0, 0], [1500, 1.62, 1.62, 0, 0],
     [2700, 2, 2.76, 0, 0], [2700, 2.76, 2.76, 0, 0],
     [2300, 3, 3.78, 0, 0], [4200, 3.78, 3.78, 0, 0],
     [2200, 4, 4, 0, 1]
@@ -62,7 +62,7 @@
     if (m === mode) return;
     root.classList.remove('hat-wide', 'hat-live');
     [tEv, disc, capFr, tMk, tDm, mkH, mkP, qEl, endEl].concat(names).forEach(unstyle);
-    disc.style.fontSize = ''; disc.style.removeProperty('--hat-bar'); root.style.removeProperty('--hat-h');
+    disc.style.removeProperty('--hat-bar'); root.style.removeProperty('--hat-h'); root.style.removeProperty('--hat-k');
     if (cv) { cv.remove(); cv = null; x = null; }
     stop(); G = null; drawn = '';
     mode = m;
@@ -90,25 +90,35 @@
   function layoutWide() {
     var hh = header ? header.getBoundingClientRect().height : 60, W = fig.clientWidth, g = { W: W, L: W, hh: hh, vertical: false };
     g.sp = Math.max(52, .06 * W); g.spS = clamp(.0076 * W, 6.5, 9);
-    g.rs = .16 * W; g.re = .6 * W;
-    g.sc = .715 * W; g.ss = .046 * W; g.se = g.sc + 2.35 * g.ss;
-    g.bead = .85 * W;
+    g.rs = .16 * W; g.re = .575 * W;
+    g.sc = .69 * W; g.ss = .044 * W; g.se = g.sc + 2.35 * g.ss;
+    g.bead = .82 * W;
     g.A = clamp(W / 108, 8, 11.5); g.wave = 4.2 * g.A; g.taper = 4.2 * g.A; g.lane = 1.4 * g.A;
+    g.xDm = g.bead - 7; g.rc = (g.rs + g.re) / 2;
+    function placeWords() {
+      tEv.style.maxWidth = (g.rs - 40) + 'px'; tDm.style.maxWidth = (W - g.xDm) + 'px';
+      tMk.style.maxWidth = (2 * Math.min(g.sc - g.re, g.xDm - 40 - g.sc)) + 'px';
+      var mw = tMk.offsetWidth;
+      g.xMk = clamp(g.sc - mw / 2, g.re, g.xDm - 40 - mw);
+      g.lo = tEv.offsetWidth + 40; g.hi = g.xMk - 40;
+      capFr.style.maxWidth = (g.hi - g.lo) + 'px';
+    }
     names.forEach(function (li) { li.style.transform = ''; });
-    disc.style.fontSize = '20px';
-    var rope = g.re - g.rs, room = rope - 2 * Math.min(38, .07 * rope), fs = clamp(20 * room / disc.getBoundingClientRect().width, 13, 22);
-    disc.style.fontSize = fs.toFixed(2) + 'px';
-    var nb = disc.getBoundingClientRect();
-    g.nx = g.rs + Math.max(4, (rope - nb.width) / 2); g.nh = nb.height;
-    g.nc = names.map(function (li) { return g.nx + li.offsetLeft + li.offsetWidth / 2; });
-    g.xMk = g.sc - 1.9 * g.ss; g.xDm = g.bead - 8;
-    tEv.style.maxWidth = (g.rs - 14) + 'px'; capFr.style.maxWidth = (g.re - g.nx) + 'px';
-    tMk.style.maxWidth = (g.xDm - 16 - g.xMk) + 'px'; tDm.style.maxWidth = (W - g.xDm) + 'px';
-    var under = Math.max(tEv.offsetHeight, capFr.offsetHeight, tMk.offsetHeight, tDm.offsetHeight), gap = 24;
+    root.style.setProperty('--hat-k', '1');
+    placeWords();
+    var k = clamp((g.hi - g.lo) / disc.getBoundingClientRect().width, .8, 1);
+    if (k < 1) { root.style.setProperty('--hat-k', k.toFixed(3)); placeWords(); }
+    g.row = disc.getBoundingClientRect().height;
+    var dw = disc.getBoundingClientRect().width, cw = capFr.offsetWidth;
+    g.xN = clamp(g.rc - dw / 2, g.lo, g.hi - dw); g.xFr = clamp(g.rc - cw / 2, g.lo, g.hi - cw);
+    g.nc = names.map(function (li) { return g.xN + li.offsetLeft + li.offsetWidth / 2; });
+    var under = Math.max(tEv.offsetHeight, g.row + capFr.offsetHeight, tMk.offsetHeight, tDm.offsetHeight), gap = 24;
     var sr = stick.getBoundingClientRect(), topB = top.getBoundingClientRect().bottom - sr.top, V = innerHeight - hh;
     var room = hero && heroWide.matches ? V - hero.getBoundingClientRect().height / 2 : V * .75;
-    g.hS = clamp(room - (topB + 24 + gap + under + 16), 76, 200); g.hW = .64 * g.hS;
-    g.base = topB + 24 + g.hS; g.yl = g.base + gap; g.ny = g.base - g.A - 11 - g.nh;
+    var lead = clamp(.045 * innerHeight, 28, 44);
+    g.hS = clamp(room - (topB + lead + gap + under + 16), 76, 200); g.hW = .64 * g.hS;
+    g.base = topB + lead + g.hS; g.yl = g.base + gap;
+    g.yN = g.yl; g.yFr = g.yl + g.row;
     g.foot = g.yl + under;
     g.H = Math.ceil(g.foot + 36);
     root.style.setProperty('--hat-h', g.H + 'px');
@@ -229,21 +239,21 @@
     if (bx >= 0 && away > 0) { x.beginPath(); x.arc(X(bx, f(bx)), Y(bx, f(bx)), 6.2 * sm(3, 3.06, t) * away, 0, 6.2832); x.fillStyle = col.ink; x.fill(); }
     x.restore();
 
-    function word(el, a, px) {
+    function word(el, a, px, py) {
       el.style.opacity = a.toFixed(3);
-      el.style.transform = v ? 'translateY(' + ((1 - a) * 8).toFixed(1) + 'px)' : 'translate(' + px.toFixed(1) + 'px,' + (g.yl + (1 - a) * 8).toFixed(1) + 'px)';
+      el.style.transform = v ? 'translateY(' + ((1 - a) * 8).toFixed(1) + 'px)' : 'translate(' + Math.round(px) + 'px,' + (Math.round(py) + (1 - a) * 8).toFixed(1) + 'px)';
     }
-    word(tEv, sm(.1, .26, t) * away, 0);
-    word(capFr, sm(2.55, 2.72, t) * away, g.nx);
-    word(tDm, sm(3.5, 3.7, t) * away, g.xDm);
-    if (!v) tMk.style.transform = 'translate(' + g.xMk.toFixed(1) + 'px,' + g.yl.toFixed(1) + 'px)';
+    word(tEv, sm(.1, .26, t) * away, 0, g.yl);
+    word(capFr, sm(2.55, 2.72, t) * away, g.xFr, g.yFr);
+    word(tDm, sm(3.5, 3.7, t) * away, g.xDm, g.yl);
+    if (!v) tMk.style.transform = 'translate(' + Math.round(g.xMk) + 'px,' + Math.round(g.yl) + 'px)';
     mkH.style.opacity = (sm(.5, .66, t) * away).toFixed(3); mkP.style.opacity = (sm(1.4, 1.6, t) * away).toFixed(3);
-    if (!v) disc.style.transform = 'translate(' + g.nx.toFixed(1) + 'px,' + g.ny.toFixed(1) + 'px)';
+    if (!v) disc.style.transform = 'translate(' + Math.round(g.xN) + 'px,' + Math.round(g.yN) + 'px)';
     disc.style.setProperty('--hat-bar', (sm(2.56, 2.72, t) * away).toFixed(3));
     names.forEach(function (li, s) {
       var a = sm(2.04 + s * .07, 2.2 + s * .07, t) * away;
       li.style.opacity = a.toFixed(3);
-      li.style.transform = v ? 'translateY(' + ((1 - a) * 6).toFixed(1) + 'px)' : 'translateY(' + (-9 * (1 - sm(g.nc[s] - 40, g.nc[s] + 50, front))).toFixed(1) + 'px)';
+      li.style.transform = v ? 'translateY(' + ((1 - a) * 6).toFixed(1) + 'px)' : 'translateY(' + (8 * (1 - sm(g.nc[s] - 40, g.nc[s] + 50, front))).toFixed(1) + 'px)';
     });
     qEl.style.opacity = (sm(.05, .3, t) * (1 - sm(3.42, 3.58, t))).toFixed(3);
     endEl.style.opacity = (sm(3.56, 3.76, t) * away).toFixed(3);

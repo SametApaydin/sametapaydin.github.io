@@ -160,6 +160,7 @@
     }
     var over = narrow ? 0 : Math.max(0, Math.ceil(R - H / 2) + 6);
     ground.style.bottom = over ? -over + 'px' : '';
+    document.documentElement.style.setProperty('--s4-over', over + 'px');
     HC = H + over;
     cv.width = Math.round(W * d); cv.height = Math.round(HC * d);
     cx2.setTransform(d, 0, 0, d, 0, 0);
