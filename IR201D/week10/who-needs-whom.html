@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>
+/* Light and dark themes (November 27, 2026, user's request). Follows the site's saved choice (localStorage "theme", shared with the IR201D index),
+   else the data-theme the viewer sets, else the system setting. The class "tdark" on <html> switches the palette. */
+(function(){
+  var d = document.documentElement, mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") d.setAttribute("data-theme", t); } catch (e) {}
+  function apply(){ var th = d.getAttribute("data-theme"); d.classList.toggle("tdark", th ? th === "dark" : !!(mq && mq.matches)); }
+  apply();
+  if (mq && mq.addEventListener) mq.addEventListener("change", apply);
+  if (window.MutationObserver) new MutationObserver(apply).observe(d, {attributes: true, attributeFilter: ["data-theme"]});
+})();
+</script>
+<title>Tariffs and Rare Earths, 2025: Who Needs Whom More?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#ffffff; --ink:#222222; --ink2:#414042; --mute:#707071; --hair:#d0d2d3; --faint:#f0f1f2;
+  --accent:#206095; --accent-soft:#e8f1f8; --ok:#118c7b; --bad:#d0353f;
+  --quote-bg:#f5f2ed; --quote-edge:#b8ab97;
+  --tw:#206095; --tb:#a05a2c; --te:#8a8f93;
+  --font:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fs-q:clamp(30px,4.4vh,44px); --fs-lead:clamp(20px,2.6vh,25px); --fs-body:18px; --fs-small:15px;
+  --sp-1:8px; --sp-2:16px; --sp-3:28px; --sp-4:52px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:var(--fs-body);line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:84rem;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));min-height:100vh;display:flex;flex-direction:column}
+
+/* Header */
+.bar{display:flex;align-items:baseline;gap:8px 28px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:clamp(20px,2.6vh,26px);letter-spacing:-.01em;margin:0}
+.steps{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:6px;background:var(--faint);border-radius:16px}
+.steps button{flex:1 1 auto;border:0;border-radius:11px;padding:10px 14px;background:var(--paper);color:var(--ink2);cursor:pointer;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 1px var(--hair);transition:background .2s,color .2s}
+.steps button:hover{background:var(--accent-soft)}
+.steps button[aria-current="step"]{background:var(--accent);color:#fff;font-weight:700;box-shadow:none}
+.steps .n{font-size:12px;opacity:.65;margin-right:6px}
+.themeBtn{border:0;background:none;cursor:pointer;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+@media (max-width:560px){.steps button{font-size:14px;padding:8px 10px}}
+
+main{flex:1;padding-top:clamp(14px,3vh,30px)}
+.screen{display:none}
+.screen.cur{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* A step-only element keeps its own display when it shows (grid, flex, block) */
+[data-only]:not(.on){display:none!important}
+[data-only].on{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.measuring *,.measuring *::before,.measuring *::after{animation:none!important;transition:none!important}
+
+/* Text system: question, evidence (quotes), answer, support, small */
+p{margin:0}
+.q{font-size:var(--fs-q);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0}
+.ev{font-size:var(--fs-lead);font-weight:600;line-height:1.3;background:var(--quote-bg);box-shadow:inset 5px 0 0 var(--quote-edge);border-radius:12px;padding:14px 20px 14px 24px}
+.ev span{display:block;font-size:var(--fs-small);font-weight:400;color:var(--ink2);margin-top:6px}
+.answer{font-size:var(--fs-lead);font-weight:400;line-height:1.4;background:var(--accent-soft);box-shadow:inset 5px 0 0 var(--accent);border-radius:12px;padding:14px 20px 14px 24px}
+.answer > b:first-child{display:block;margin-bottom:4px}
+.term{display:block;font-size:var(--fs-small);color:var(--ink2);margin-top:var(--sp-1)}
+.sup{font-size:var(--fs-body);color:var(--ink2)}
+/* An answer panel points left at the element it explains (data-to) */
+.answer.ptrL{position:relative}
+.answer.ptrL::before{content:"";position:absolute;left:-17px;top:var(--py,40px);margin-top:-15px;border:15px solid transparent;border-left:0;border-right:17px solid var(--accent-soft)}
+
+/* Footer nav */
+.nav{display:flex;align-items:center;gap:14px;justify-content:flex-end;margin-top:var(--sp-3);border-top:1px solid var(--hair);padding-top:12px}
+.dots{display:flex;gap:6px;margin-right:auto}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--accent)}
+.nbtn{border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;padding:10px 20px;cursor:pointer}
+.nbtn:hover{background:#174b75}
+.pbtn{border:0;background:none;color:var(--mute);cursor:pointer;padding:10px 6px}
+
+/* One layout on every screen: evidence on the left, words on the right */
+.cols{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:var(--sp-3)}
+.L svg{display:block;width:100%;height:auto}
+.R{display:flex;flex-direction:column;gap:var(--sp-3)}
+.R > [data-only].on{display:flex;flex-direction:column;gap:var(--sp-3)}
+
+/* Options the room answers aloud: plain text, not buttons */
+.olist{display:grid;gap:14px}
+.olist p{font-size:var(--fs-lead);font-weight:700;padding-left:22px;position:relative}
+.olist p::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--mute)}
+
+/* Big numbers */
+.num{display:grid;gap:2px}
+.num b{font-size:clamp(44px,6.5vh,64px);line-height:1;letter-spacing:-.02em}
+.num span{font-size:var(--fs-body);color:var(--ink2)}
+.num.w b{color:var(--tw)} .num.b b{color:var(--tb)}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:var(--fs-lead);border-top:1px solid var(--hair);padding-top:var(--sp-2)}
+.defs b{font-weight:700}
+.defs .k{grid-column:1 / 3;font-size:var(--fs-body);color:var(--ink2);margin-top:4px}
+
+/* The payoff matrix (FLS ch. 2, Figure A.3, p. 89): Washington by row, Beijing by column */
+.mx{display:grid;grid-template-columns:34px 64px 1fr 1fr;grid-template-rows:auto auto 1fr 1fr;gap:10px}
+.mx .bl{grid-column:3 / 5;grid-row:1;text-align:center;color:var(--tb);font-weight:700;font-size:24px}
+.mx .cl{grid-row:2;text-align:center;font-weight:700;font-size:20px;color:var(--tb)}
+.mx .wl{grid-column:1;grid-row:3 / 5;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;color:var(--tw);font-weight:700;font-size:24px;align-self:center}
+.mx .rl{grid-column:2;align-self:center;font-weight:700;font-size:20px;color:var(--tw)}
+.cell{position:relative;border:0;border-radius:14px;background:var(--faint);padding:16px 18px 14px;text-align:left;cursor:pointer;min-height:168px;display:flex;flex-direction:column;transition:box-shadow .2s,background .3s}
+.cell:not(.mark):hover{box-shadow:inset 0 0 0 2px var(--hair)}
+.cell .t{display:block;font-size:26px;font-weight:700;line-height:1.15;padding-right:64px}
+.cell .s{display:block;font-size:17px;color:var(--ink2);margin-top:2px}
+.pr{display:flex;align-items:center;gap:6px;margin-top:8px}
+.pr:first-of-type{margin-top:auto}
+.cell .s + .pr{margin-top:auto;padding-top:12px}
+.pr i{font-style:normal;font-weight:700;font-size:18px;width:1.3em}
+.pr u{display:block;width:30px;height:18px;border-radius:3px;box-shadow:inset 0 0 0 2px var(--hair)}
+.pr em{font-style:normal;font-size:22px;font-weight:700;margin-left:8px}
+.pr.w i{color:var(--tw)} .pr.w u.f{background:var(--tw);box-shadow:none}
+.pr.b i{color:var(--tb)} .pr.b u.f{background:var(--tb);box-shadow:none}
+.cell.mark{box-shadow:inset 0 0 0 4px var(--ink)}
+.cell.markD{outline:3px dashed var(--ink2);outline-offset:-7px}
+.cell.y25{background:color-mix(in srgb,var(--ok) 20%,var(--faint))}
+.tags{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.tag{font-size:15px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--paper);white-space:nowrap}
+.tag.d{background:none;color:var(--ink2);box-shadow:inset 0 0 0 2px var(--ink2)}
+.tag.y{background:var(--ok);color:#fff}
+.mleg{font-size:var(--fs-small);color:var(--ink2);margin-top:12px;padding-left:108px}
+
+/* Charts */
+svg text{font-family:var(--font)}
+.ax{font-size:13px;fill:var(--mute)}
+.grid{stroke:#e6e8ea;stroke-width:1}
+.ln{fill:none;stroke-width:4;stroke-linejoin:round}
+.ln.w{stroke:var(--tw)} .ln.b{stroke:var(--tb)}
+.clipR{transition:width 1.4s ease}
+.elab{font-size:17px;font-weight:700;transition:opacity .45s}
+.elab.w{fill:var(--tw)} .elab.b{fill:var(--tb)}
+.ctitle{font-size:17px;font-weight:700;fill:var(--ink2)}
+.hbar{transform-box:fill-box;transform-origin:left center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.vbar{transform-box:fill-box;transform-origin:center bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.blab{font-size:17px;fill:var(--ink2)}
+.bval{font-size:21px;font-weight:700;fill:var(--ink);transition:opacity .45s}
+.fade{transition:opacity .45s}
+.arrow{fill:none;stroke-linecap:round}
+.ctry{font-size:22px;font-weight:700;fill:#fff}
+.flow{font-size:22px;font-weight:700}
+.flowS{font-size:16px;fill:var(--ink2)}
+
+/* Screen 4: the licence line under the chart */
+.L .sup{margin-top:var(--sp-2)}
+
+/* Screen 5: the timeline of the truce */
+.vtl{display:grid;gap:14px;position:relative;padding-left:28px}
+.vtl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--hair)}
+.vtl div{position:relative}
+.vtl div::before{content:"";position:absolute;left:-28px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--accent)}
+.vtl b{display:block;font-size:19px}
+.vtl span{display:block;font-size:17px;color:var(--ink2)}
+
+/* Screen 6: the cost bar and the rest of the bill */
+.ctl{font-size:var(--fs-body);font-weight:700;color:var(--ink2);margin-bottom:8px}
+.cbar{height:64px;border-radius:10px;background:var(--faint);overflow:hidden}
+.cbar i{display:flex;align-items:center;height:100%;width:90%;padding-left:20px;background:var(--tw);color:#fff;font-style:normal;font-weight:700;font-size:var(--fs-lead);white-space:nowrap;transform-origin:left center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bill3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:var(--sp-4)}
+.bill3 h3{margin:0 0 8px;font-size:20px;padding-bottom:6px;border-bottom:3px solid currentColor}
+.bill3 .us{color:var(--tw)} .bill3 .cn{color:var(--tb)} .bill3 .el{color:var(--te)}
+.bill3 p{font-size:17px;color:var(--ink2);margin-top:8px;line-height:1.35}
+.bill3 p b{color:var(--ink)}
+/* Groups inside each country, coloured as in the coin version (December 4, 2026) */
+:root{--o1:#e09a2f; --o2:#118c7b; --o3:#871a5b}
+.bill3 > div{--gc:currentColor}
+.bill3 .us ~ .grp{--gc:var(--tw)} .bill3 .cn ~ .grp{--gc:var(--tb)} .bill3 .el ~ .grp{--gc:var(--te)}
+.grp.o1,.bill3 .us ~ .grp.o1{--gc:var(--o1)} .grp.o2,.bill3 .us ~ .grp.o2{--gc:var(--o2)} .grp.o3,.bill3 .us ~ .grp.o3{--gc:var(--o3)}
+.grp{margin-top:12px;padding-left:14px;box-shadow:inset 5px 0 0 var(--gc);font-size:17px;color:var(--ink2);line-height:1.35}
+.grp b,.bill3 .grp b{display:block;color:var(--gc);font-size:18px}
+.grp .sec{display:block;font-style:normal;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);margin:1px 0 2px}
+.rv{margin-top:var(--sp-3);font-size:17px;line-height:1.4;color:var(--ink2)}
+.rv b{color:var(--ink)}
+.rv .term{display:block}
+.comp{margin-top:var(--sp-4)}
+.comprow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.comprow .grp{margin-top:0}
+.gain{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:var(--sp-4)}
+.gain .grp{margin-top:0}
+.grp.gT{--gc:var(--tw)} .grp.gP{--gc:var(--ok)} .grp.gN{--gc:var(--te)}
+.why{display:grid;gap:10px}
+.why p{display:grid;grid-template-columns:38px 1fr;column-gap:14px;align-items:baseline;margin:0;padding:8px 0;border-top:1px solid var(--hair)}
+.why p:last-child{border-bottom:1px solid var(--hair)}
+.why i{grid-row:1 / 3;font-style:normal;font-weight:700;font-size:24px;color:var(--accent)}
+.why b{font-size:20px;line-height:1.25}
+.why span{font-size:17px;color:var(--ink2)}
+.cbar i.own{background:var(--o1)}
+
+/* Screen 7: Rodrik's chain */
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.chain::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:3px;background:var(--hair)}
+.chain div{position:relative;padding-top:40px}
+.chain div::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--accent)}
+.chain div:last-child::before{background:var(--bad)}
+.chain b{display:block;font-size:20px;line-height:1.25}
+.chain span{display:block;font-size:17px;color:var(--ink2);margin-top:4px}
+
+@media (max-width:900px){.cols,.bill3,.chain{grid-template-columns:1fr}.mleg{padding-left:0}}
+/* ---------- Dark theme (November 27, 2026) ---------- */
+html.tdark{
+  color-scheme:dark;
+  --paper:#141619; --ink:#eceef0; --ink2:#c3c8cd; --mute:#959ba1; --hair:#3b4045; --faint:#22262a;
+  --accent:#5a9fd6; --accent-soft:#1a2836; --ok:#26a892; --bad:#e8545d;
+  --quote-bg:#29251f; --quote-edge:#7d715f;
+  --tw:#4f93cf; --tb:#c98250; --te:#959ba1;
+}
+html.tdark body{background:var(--paper)}
+html.tdark{--o1:#e8a33a; --o2:#26a892; --o3:#d0679f}
+html.tdark .nbtn:hover{background:#3f86c0}
+html.tdark .grid{stroke:#2c3136}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <p class="brand">Tariffs and rare earths, 2025: who needs whom more?</p>
+    <nav class="steps" id="steps" aria-label="Screens"></nav>
+    <button class="themeBtn" id="themeBtn" type="button">Dark</button>
+  </header>
+
+  <main>
+    <!-- Key point: trade binds both ways. The side that can replace the other holds the stronger hand, and using it costs both.
+         The test on every evidence screen: who can replace whom? -->
+
+    <!-- 1. Who needs whom? Goods trade 2024 (USTR), Bessent on CNBC, April 8, 2025 -->
+    <section class="screen" data-name="Who needs whom?" data-beats="2" id="sNeed">
+      <h1 class="q">If trade between them stops, who loses more?</h1>
+      <div class="cols">
+        <div class="L"><svg id="flowFig" viewBox="0 0 760 300" role="img" aria-label="Goods trade 2024: China sold the United States about 439 billion dollars of goods, the United States sold China about 143 billion dollars"></svg></div>
+        <div class="R">
+          <div class="olist" data-not="1"><p>China</p><p>The United States</p><p>Both the same</p></div>
+          <div data-only="1">
+            <p class="ev"><i>“We export one-fifth to them of what they export to us, so that is a losing hand for them.”</i><span>Scott Bessent, US Treasury Secretary, CNBC, April 8, 2025.</span></p>
+            <p class="answer" data-to="flowTop"><b>Washington’s answer: China.</b> The side that sells more has more to lose.<span class="term">By USTR’s 2024 figures the US sold about one-third as much, not one-fifth.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Hold or deal? The April 2025 tariffs, then the matrix (FLS ch. 2, Figure A.3, p. 89) -->
+    <section class="screen" data-name="Hold or deal?" data-beats="3" id="sVote1">
+      <h1 class="q">
+        <span data-only="0">April 2025: a 145% tariff against a 125% tariff</span>
+        <span data-not="0">Hold the tariffs or offer a deal?</span>
+      </h1>
+      <div class="cols">
+        <div class="L">
+          <svg id="tar1" viewBox="0 0 560 270" data-only="0" role="img" aria-label="New tariffs in 2025: Washington on Chinese goods up to 145%, Beijing on US goods up to 125%, February to April 2025"></svg>
+          <div data-not="0"><div class="mx" id="m1" data-vote="1"></div><p class="mleg">Blocks rank each result for that side: 4 is the best, 1 the worst. After FLS ch. 2, Figure A.3, p. 89.</p></div>
+        </div>
+        <div class="R">
+          <div class="num w" data-not="2"><b>145%</b><span>Washington, on Chinese goods, from April 10</span></div>
+          <div class="num b" data-not="2"><b>125%</b><span>Beijing, on US goods, from April 12</span></div>
+          <div data-only="1"><div class="defs"><b>Hold</b><span>keep your tariff</span><b>Deal</b><span>offer to lower it</span><span class="k">Vote on three: fist is hold, open hand is deal.</span></div></div>
+          <div data-only="2">
+            <p class="answer" data-to="m1_hh"><b>No best move.</b> If the other side holds, you should deal. If it deals, you should hold. The side that fears “Trade stops” less can hold longer.<span class="term">FLS ch. 2, p. 89: in Chicken the winner is the side <i>“more willing to risk a crash.”</i> p. 66: bargaining power goes to whoever is <i>“most willing to endure”</i> the no-deal outcome.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Soybeans (China customs via Reuters, October 20, 2025. FLS ch. 2, p. 68. FLS ch. 7, p. 337. USDA, December 8, 2025) -->
+    <section class="screen" data-name="Soybeans" data-beats="2" id="sSoy">
+      <h1 class="q">Beijing’s first card: soybeans. Who can replace whom?</h1>
+      <div class="cols">
+        <div class="L"><svg id="soyFig" viewBox="0 0 700 270" role="img" aria-label="China's soybean imports: from the US 1.7 million tonnes in September 2024 and none in September 2025, from Brazil 10.96 million tonnes in September 2025"></svg></div>
+        <div class="R">
+          <div class="olist" data-not="1"><p>Can China find another seller?</p><p>Can US farmers find another buyer?</p></div>
+          <div data-only="1">
+            <p class="answer" data-to="soyBrazil"><b>China had an outside option: Brazil.</b> It could stop buying from America. Washington later paid its own farmers $12 billion.<span class="term">China customs data, reported October 20, 2025. USDA, December 8, 2025.</span></p>
+            <p class="ev"><i>“The availability of this outside option allowed China to continue resisting American trade pressure without forgoing a key food product.”</i><span>FLS ch. 2, p. 68, on the 2018 to 2019 trade war. Then US soybean exports to China <i>“fell 94 percent”</i> (ch. 7, p. 337).</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Rare earths (IEA, October 23, 2025, shares for 2024. Mulder 2022, p. 22. Ford, May 2025) -->
+    <section class="screen" data-name="Rare earths" data-beats="2" id="sRare">
+      <h1 class="q">Beijing’s second card: rare earths. Can Washington replace them?</h1>
+      <div class="cols">
+        <div class="L">
+          <svg id="reFig" viewBox="0 0 560 270" role="img" aria-label="China's share of the world's rare earths in 2024: 60% of mining, 91% of refining, 94% of magnets"></svg>
+          <p class="sup">Since April 4, 2025, seven rare earths and their magnets need a licence to leave China.</p>
+        </div>
+        <div class="R">
+          <div class="olist" data-not="1"><p>Yes, other countries sell them</p><p>No</p></div>
+          <div data-only="1">
+            <p class="answer" data-to="magBar"><b>No. A chokepoint.</b> 94% of the magnets are made in China. In May 2025 Ford stopped its Explorer line in Chicago for about a week for lack of magnets.<span class="term">IEA, October 23, 2025 (shares for 2024).</span></p>
+            <p class="ev"><i>“…nodal points in flows of commodities, financial transactions, and technology can be choked by supply chain issues or targeted by government sanctions.”</i><span>Mulder 2022, p. 22.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Hold or deal, again. Geneva, May 12, 2025, then the truce to January 10, 2027 -->
+    <section class="screen" data-name="Hold or deal, again" data-beats="3" id="sVote2">
+      <h1 class="q">
+        <span data-only="0">You have seen Beijing’s cards. Hold or deal?</span>
+        <span data-only="1">2025: both dealt, on the same day</span>
+        <span data-only="2">A truce, not a peace: the game goes on</span>
+      </h1>
+      <div class="cols">
+        <div class="L"><div class="mx" id="m2" data-vote="2"></div><p class="mleg">Blocks rank each result for that side: 4 is the best, 1 the worst. After FLS ch. 2, Figure A.3, p. 89.</p></div>
+        <div class="R">
+          <div data-only="0">
+            <p class="answer" data-to="m2_hh"><b>If trade stops</b> Beijing has another soybean seller. Washington has no other magnet maker.</p>
+          </div>
+          <div data-only="1">
+            <div class="num w"><b>145% → 30%</b><span>Washington, on Chinese goods</span></div>
+            <div class="num b"><b>125% → 10%</b><span>Beijing, on US goods</span></div>
+            <p class="answer" data-to="m2_dd"><b>Geneva, May 12, 2025.</b> Both stepped back on the same day, for 90 days.<span class="term">Joint statement on the Geneva meeting, May 12, 2025, in force by May 14.</span></p>
+          </div>
+          <div data-only="2">
+            <div class="vtl">
+              <div><b>June 2025, London</b><span>Magnets for chip-design software</span></div>
+              <div><b>September and October 2025</b><span>No US soybeans, new rare earth controls</span></div>
+              <div><b>October 30, 2025, Busan</b><span>A one-year truce</span></div>
+              <div><b>January 10, 2027</b><span>The truce ends unless it is extended</span></div>
+            </div>
+            <p class="answer"><b>Both kept the weapon.</b> No court enforces the truce.<span class="term">FLS ch. 7, p. 345: the WTO’s Appellate Body is <i>“effectively defunct.”</i></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Who paid? NY Fed, February 12, 2026. FLS ch. 7, p. 316. Mulder 2022, p. 23 -->
+    <section class="screen" data-name="Who paid?" data-beats="4" id="sPaid">
+      <h1 class="q">
+        <span data-not="2,3">Washington’s own card was the tariff. Who paid it?</span>
+        <span data-only="2">And the rest of the bill?</span>
+        <span data-only="3">Did anyone gain?</span>
+      </h1>
+      <div class="cols">
+        <div class="L">
+          <p class="ctl">The cost of the 2025 US tariffs</p>
+          <div class="cbar" id="costBar"><i id="costFill">US firms and consumers: nearly 90%</i></div>
+          <div class="bill3" data-only="2">
+            <div><h3 class="us">In the United States</h3>
+              <p class="grp o1"><b>Shoppers and firms</b><em class="sec">Buyers of imports</em>nearly 90% of the tariff cost</p>
+              <p class="grp o2"><b>Farmers</b><em class="sec">An export sector</em>no soybean sales to China in September 2025, then $12 billion in aid</p>
+              <p class="grp o3"><b>Car plants</b><em class="sec">Users of imported parts</em>Ford’s Explorer line stopped for about a week, May 2025</p></div>
+            <div><h3 class="cn">In China</h3>
+              <p class="grp"><b>Exporters to the US</b>sales down 20% in 2025</p>
+              <p class="grp"><b>Exporters to the world</b>sales up 5.5% in 2025</p></div>
+            <div><h3 class="el">Everyone else</h3>
+              <p class="grp"><b>Exporters everywhere</b>a 10% US tariff on most countries, from April 5, 2025</p>
+              <p class="grp"><b>Car-parts plants in Europe</b>lines stopped, June 2025</p></div>
+          </div>
+          <div class="gain" data-only="3">
+            <p class="grp gT"><b>The US Treasury</b><em class="sec">Tariff revenue</em>$195 billion in customs duties, fiscal year 2025</p>
+            <p class="grp gP"><b>Protected producers</b><em class="sec">Sectors that compete with imports</em>US steelmakers, behind a 50% steel tariff from June 4, 2025</p>
+            <p class="grp gN"><b>Nobody</b><em class="sec">The deadweight loss</em>trades that no longer happen</p>
+          </div>
+          <p class="rv" data-only="2"><b>Interests follow the sector, not the country.</b> Exporters want open markets. Sectors that compete with imports want protection.<span class="term">FLS ch. 7, p. 325 (the Ricardo-Viner approach): <i>“the pertinent actors in domestic trade-policy debates are economic sectors, not factors.”</i></span></p>
+        </div>
+        <div class="R">
+          <div class="olist" data-only="0"><p>Sellers in China</p><p>Buyers in America</p></div>
+          <div data-only="1">
+            <p class="answer" data-to="costBar"><b>Mostly buyers in America.</b> A tariff is a tax on imports. The importer pays it at the border.<span class="term">New York Fed, Liberty Street Economics, February 12, 2026. FLS ch. 7, p. 316: tariffs are <i>“paid by the importer.”</i></span></p>
+          </div>
+          <div data-only="2">
+            <p class="ev"><i>“Twenty-first century globalization has thereby increased the economic costs of using sanctions against large, highly integrated economies. It has also multiplied the ability of these countries to engage in economic and technological rather than military retaliation.”</i><span>Mulder 2022, p. 23, on sanctions against Russia.</span></p>
+          </div>
+          <div data-only="3">
+            <p class="answer"><b>A tariff is a tax on buyers <span class="int">and a subsidy to protected producers.</span></b> Part of the buyers’ loss goes to the government, part to producers at home, and part to nobody.<span class="term">FLS ch. 7, p. 362 (Appendix, Figure A.3): the two triangles of deadweight loss <i>“do not benefit anyone!”</i> Revenue: final Monthly Treasury Statement of fiscal year 2025 (to September 30, 2025). Steel: Proclamation 10947, June 3, 2025.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. What now? Rodrik 2019, pp. 26, 30, 32 -->
+    <section class="screen" data-name="What now?" data-beats="3" id="sNow">
+      <h1 class="q">
+        <span data-not="2">Americans paid most of the tariff. So why did Washington start?</span>
+        <span data-only="2">Who needs whom more?</span>
+      </h1>
+      <div class="cols">
+        <div class="L">
+          <div class="why" id="why" data-only="0">
+            <p><i>1</i><b>Cut the trade deficit</b><span>The goods deficit was over $1.2 trillion in 2024</span></p>
+            <p><i>2</i><b>Security and factories</b><span>Make at home what war or a cut-off would need</span></p>
+            <p><i>3</i><b>Raise revenue</b><span>$195 billion in customs duties, fiscal year 2025</span></p>
+            <p><i>4</i><b>Bargaining leverage</b><span>Tariffs to force “reciprocal” deals</span></p>
+            <p><i>5</i><b>Win votes at home</b><span>Workers and towns that lost to imports</span></p>
+          </div>
+          <div class="chain" id="chain" data-only="1">
+            <div><b>From the 1990s</b><span>More trade with China</span></div>
+            <div><b>Factory towns</b><span>Lose jobs and get little support</span></div>
+            <div><b>Backlash</b><span>Populism, then tariffs</span></div>
+          </div>
+          <div class="comp" data-only="1">
+            <p class="ctl">Who got compensated in 2025?</p>
+            <div class="comprow">
+              <p class="grp o2"><b>Farmers</b>$12 billion in aid, December 2025</p>
+              <p class="grp o1"><b>Shoppers and firms</b>?</p>
+              <p class="grp o3"><b>Car plants</b>?</p>
+            </div>
+            <p class="rv">Losers from trade <i>“can be fully compensated for their losses”</i> and the country still gains. The US programme for workers, Trade Adjustment Assistance, often falls short.<span class="term">FLS ch. 7, pp. 334 to 335 and p. 352. USDA, December 8, 2025.</span></p>
+          </div>
+          <svg id="flowFig2" viewBox="0 0 760 300" data-only="2" role="img" aria-label="Goods trade 2024: China sold the United States about 439 billion dollars of goods, the United States sold China about 143 billion dollars"></svg>
+        </div>
+        <div class="R">
+          <div data-only="0">
+            <p class="answer" data-to="why"><b>Five reasons were given or suggested. Which matters most?</b> Hands on each number.<span class="term">1 and 2: White House fact sheet on the tariffs of April 2, 2025 (a national emergency over the trade deficit, domestic production as the <i>“bedrock”</i> of national and economic security). 3: final Monthly Treasury Statement, fiscal year 2025.</span></p>
+          </div>
+          <div data-only="1">
+            <p class="answer" data-to="chain"><b>Rodrik’s answer, written in 2019: reason 5, a backlash at home.</b></p>
+            <p class="ev"><i>“Those who lost out from hyperglobalization received little support.”</i><span>Rodrik 2019, p. 30. The chain: pp. 26 and 30.</span></p>
+          </div>
+          <div data-only="2">
+            <p class="answer"><b>Trade binds both ways.</b> The side that can replace the other holds the stronger hand. Using it costs both.</p>
+            <p class="ev"><i>“China and the United States should aim for peaceful coexistence rather than convergence.”</i><span>Rodrik 2019, p. 32. On the tariff war itself: <i>“the wrong way forward”</i> (p. 30).</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav">
+    <div class="dots" id="beatDots"></div>
+    <button class="pbtn" id="prev" type="button">←</button>
+    <button class="nbtn" id="next" type="button">Continue →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(tag, at, par){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; }
+  function txt(e, t){ e.textContent = t; return e; }
+  var ZOOM = 1;
+
+  /* ---------- Goods trade 2024 (USTR): China to the US about $439 billion, the US to China about $143 billion. Arrow widths to scale ---------- */
+  function drawFlow(id, topId){
+    var top = document.getElementById(id), svg = mk("g", {transform: "translate(0 46)"}, top);
+    var a = mk("path", {class: "arrow", d: "M 562 92 C 470 22, 290 22, 198 92", stroke: "var(--tb)", "stroke-width": 30}, svg);
+    if (topId) a.id = topId;
+    mk("path", {class: "arrow", d: "M 198 168 C 290 228, 470 228, 562 168", stroke: "var(--tw)", "stroke-width": 30 * 143 / 439}, svg);
+    mk("path", {d: "M 210 64 L 172 104 L 226 112 z", fill: "var(--tb)"}, svg);
+    mk("path", {d: "M 550 190 L 586 156 L 534 150 z", fill: "var(--tw)"}, svg);
+    mk("circle", {cx: 108, cy: 130, r: 86, fill: "var(--tw)"}, svg);
+    mk("circle", {cx: 652, cy: 130, r: 86, fill: "var(--tb)"}, svg);
+    txt(mk("text", {class: "ctry", x: 108, y: 138, "text-anchor": "middle"}, svg), "United States");
+    txt(mk("text", {class: "ctry", x: 652, y: 138, "text-anchor": "middle"}, svg), "China");
+    txt(mk("text", {class: "flow", x: 380, y: 24, "text-anchor": "middle", fill: "var(--tb)"}, top), "China sells the US $439 billion of goods");
+    txt(mk("text", {class: "flow", x: 380, y: 248, "text-anchor": "middle", fill: "var(--tw)"}, svg), "The US sells China $143 billion of goods");
+    txt(mk("text", {class: "flowS", x: 380, y: 135, "text-anchor": "middle"}, svg), "Goods trade, 2024 (USTR)");
+  }
+  drawFlow("flowFig", "flowTop");
+  drawFlow("flowFig2");
+
+  /* ---------- 2. Tariff lines: new tariffs added in 2025, by day of the year. Sources in the notes ---------- */
+  var US = [[35, 10], [63, 20], [99, 104], [100, 145]];
+  var CN = [[100, 84], [102, 125]];
+  var t1 = (function(){
+    var svg = document.getElementById("tar1"), W = 560, H = 270, dmax = 120;
+    var X0 = 52, X1 = W - 175, Y0 = H - 34, T = 22, d0 = 32, ymax = 150;
+    function x(d){ return X0 + (Math.min(d, dmax) - d0) / (dmax - d0) * (X1 - X0); }
+    function y(v){ return Y0 - v / ymax * (Y0 - T); }
+    [0, 50, 100, 150].forEach(function(v){
+      mk("line", {class: "grid", x1: X0, x2: X1, y1: y(v), y2: y(v)}, svg);
+      txt(mk("text", {class: "ax", x: X0 - 8, y: y(v) + 4, "text-anchor": "end"}, svg), v + "%");
+    });
+    [[32, "Feb"], [60, "Mar"], [91, "Apr"]].forEach(function(m){ txt(mk("text", {class: "ax", x: x(m[0]), y: Y0 + 20}, svg), m[1]); });
+    txt(mk("text", {class: "ax", x: X0, y: 12}, svg), "New tariffs added in 2025");
+    var cp = mk("clipPath", {id: "t1clip"}, mk("defs", {}, svg));
+    var rect = mk("rect", {class: "clipR", x: 0, y: 0, height: H, width: 0}, cp);
+    function path(pts){ var d = "M " + x(d0) + " " + y(0); pts.forEach(function(p){ d += " H " + x(p[0]) + " V " + y(p[1]); }); return d + " H " + x(dmax); }
+    var g = mk("g", {"clip-path": "url(#t1clip)"}, svg);
+    mk("path", {class: "ln b", d: path(CN)}, g);
+    mk("path", {class: "ln w", d: path(US)}, g);
+    var lw = txt(mk("text", {class: "elab w", x: X1 + 8, y: y(145) + 2}, svg), "Washington 145%");
+    var lb = txt(mk("text", {class: "elab b", x: X1 + 8, y: y(125) + 14}, svg), "Beijing 125%");
+    return {rect: rect, labs: [lw, lb]};
+  })();
+  function drawVote1(b){
+    var on = b === 0 && !MEASURE;
+    t1.rect.style.width = (on || MEASURE ? 560 : 0) + "px";
+    t1.labs.forEach(function(l){ l.style.opacity = on || MEASURE ? 1 : 0; });
+  }
+
+  /* ---------- 3. Soybeans: China's imports, million tonnes (China customs via Reuters, October 20, 2025) ---------- */
+  var soy = [];
+  (function(){
+    var svg = document.getElementById("soyFig"), X0 = 0, X1 = 520, max = 11;
+    txt(mk("text", {class: "ctitle", x: 0, y: 18}, svg), "China’s soybean imports, million tonnes");
+    [["From the US, September 2024", 1.7, "var(--tw)", "1.7"], ["From the US, September 2025", 0, "var(--tw)", "0"], ["From Brazil, September 2025, about 85% of China’s imports", 10.96, "var(--te)", "10.96"]].forEach(function(r, i){
+      var y = 66 + i * 72, g = mk("g", {class: "fade"}, svg);
+      txt(mk("text", {class: "blab", x: X0, y: y}, g), r[0]);
+      var w = Math.max(0.001, r[1] / max * (X1 - X0));
+      var bar = mk("rect", {class: "hbar", x: X0, y: y + 10, width: w, height: 32, rx: 4, fill: r[2]}, g);
+      if (i === 2) bar.id = "soyBrazil";
+      txt(mk("text", {class: "bval", x: X0 + w + 10, y: y + 34}, g), r[3]);
+      soy.push(g);
+    });
+  })();
+  function drawSoy(b){ soy.forEach(function(g, i){ g.style.opacity = i === 0 || b >= 1 ? 1 : 0; }); }
+
+  /* ---------- 4. Rare earths: China's share of the world, 2024 (IEA, October 23, 2025) ---------- */
+  var re = [];
+  (function(){
+    var svg = document.getElementById("reFig"), Y0 = 232, H = 170;
+    txt(mk("text", {class: "ctitle", x: 0, y: 18}, svg), "China’s share of the world, 2024");
+    [["Mined", 60], ["Refined", 91], ["Made into magnets", 94]].forEach(function(r, i){
+      var x = 10 + i * 190, h = r[1] / 100 * H;
+      mk("rect", {x: x, y: Y0 - H, width: 140, height: H, rx: 6, fill: "var(--faint)"}, svg);
+      var bar = mk("rect", {class: "vbar", x: x, y: Y0 - h, width: 140, height: h, rx: 6, fill: "var(--tb)"}, svg);
+      if (i === 2) bar.id = "magBar";
+      var v = txt(mk("text", {class: "bval", x: x + 70, y: Y0 - h - 10, "text-anchor": "middle"}, svg), r[1] + "%");
+      txt(mk("text", {class: "blab", x: x + 70, y: Y0 + 26, "text-anchor": "middle"}, svg), r[0]);
+      re.push([bar, v]);
+    });
+  })();
+  function drawRare(b){ re.forEach(function(p){ p[0].style.transform = b >= 1 ? "scaleY(1)" : "scaleY(0)"; p[1].style.opacity = b >= 1 ? 1 : 0; }); }
+
+  /* ---------- 6. Who paid? ---------- */
+  function drawPaid(b){ var f = document.getElementById("costFill"); f.style.transform = b >= 1 ? "scaleX(1)" : "scaleX(0)"; f.classList.toggle("own", b >= 2); f.textContent = b >= 2 ? "Shoppers and firms: nearly 90%" : "US firms and consumers: nearly 90%"; }
+
+  /* ---------- The payoff matrix: FLS ch. 2, Figure A.3, p. 89 (DC > CC > CD > DD, as ranks 4, 3, 2, 1).
+     Keys: Washington's move, then Beijing's (d = deal, h = hold). The teacher taps the cell the room landed in.
+     A second tap clears it. Nothing is computed. ---------- */
+  var CELLS = {
+    dd: ["A truce", "Both step back", 3, 3],
+    dh: ["Beijing wins", "Washington steps back alone", 2, 4],
+    hd: ["Washington wins", "Beijing steps back alone", 4, 2],
+    hh: ["Trade stops", "Both pay", 1, 1]
+  };
+  var VOTES = {1: null, 2: null};
+  function blocks(n, cls){ var s = ""; for (var i = 1; i <= 4; i++) s += "<u" + (i <= n ? " class=\"f\"" : "") + "></u>"; return s; }
+  function cellHTML(m, k, col, row){
+    var c = CELLS[k];
+    return "<button type=\"button\" class=\"cell\" id=\"" + m + "_" + k + "\" data-k=\"" + k + "\" style=\"grid-column:" + col + ";grid-row:" + row + "\">" +
+      "<span class=\"tags\"></span><span class=\"t\">" + c[0] + "</span><span class=\"s\">" + c[1] + "</span>" +
+      "<span class=\"pr w\"><i>W</i>" + blocks(c[2]) + "<em>" + c[2] + "</em></span>" +
+      "<span class=\"pr b\"><i>B</i>" + blocks(c[3]) + "<em>" + c[3] + "</em></span></button>";
+  }
+  ["m1", "m2"].forEach(function(m){
+    var el = document.getElementById(m), n = +el.dataset.vote;
+    el.innerHTML = "<b class=\"bl\">Beijing</b><span class=\"cl\" style=\"grid-column:3\">Deal</span><span class=\"cl\" style=\"grid-column:4\">Hold</span>" +
+      "<b class=\"wl\">Washington</b><span class=\"rl\" style=\"grid-row:3\">Deal</span><span class=\"rl\" style=\"grid-row:4\">Hold</span>" +
+      cellHTML(m, "dd", 3, 3) + cellHTML(m, "dh", 4, 3) + cellHTML(m, "hd", 3, 4) + cellHTML(m, "hh", 4, 4);
+    el.addEventListener("click", function(e){
+      var c = e.target.closest(".cell"); if (!c) return;
+      VOTES[n] = VOTES[n] === c.dataset.k ? null : c.dataset.k;
+      paint();
+    });
+  });
+  function paint(){
+    var show25 = screens[Si].id === "sVote2" && B >= 1;
+    ["m1", "m2"].forEach(function(m){
+      var n = +document.getElementById(m).dataset.vote;
+      document.querySelectorAll("#" + m + " .cell").forEach(function(c){
+        var k = c.dataset.k, tags = [];
+        var solid = VOTES[n] === k, dashed = n === 2 && VOTES[1] === k, y25 = n === 2 && show25 && k === "dd";
+        if (dashed) tags.push("<span class=\"tag d\">Vote 1</span>");
+        if (solid) tags.push("<span class=\"tag\">Vote " + n + "</span>");
+        if (y25) tags.push("<span class=\"tag y\">2025</span>");
+        c.classList.toggle("mark", solid);
+        c.classList.toggle("markD", dashed && !solid);
+        c.classList.toggle("y25", y25);
+        c.setAttribute("aria-pressed", solid ? "true" : "false");
+        c.querySelector(".tags").innerHTML = tags.join("");
+      });
+    });
+  }
+
+  /* ---------- Answer panels point left at the element they explain (data-to) ---------- */
+  function point(sc){
+    sc.querySelectorAll(".answer[data-to]").forEach(function(p){
+      if (!p.offsetParent) return;
+      var t = document.getElementById(p.dataset.to); if (!t) return;
+      var r = t.getBoundingClientRect(), q = p.getBoundingClientRect();
+      if (!r.height || !q.height || r.right > q.left){ p.classList.remove("ptrL"); return; }
+      var py = (r.top + r.height / 2 - q.top) / ZOOM;
+      p.style.setProperty("--py", Math.round(Math.max(24, Math.min(q.height / ZOOM - 24, py))) + "px");
+      p.classList.add("ptrL");
+    });
+  }
+
+  /* ---------- Screen engine (from Week 7 to 9) ---------- */
+  var MEASURE = false;
+  var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
+  var steps = document.getElementById("steps");
+  var nextBtn = document.getElementById("next");
+  var prevBtn = document.getElementById("prev");
+  var beatDots = document.getElementById("beatDots");
+  var Si = 0, B = 0;
+  screens.forEach(function(sc, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.innerHTML = "<span class=\"n\">" + (i + 1) + "</span>" + sc.dataset.name;
+    b.addEventListener("click", function(){ go(i, 0); });
+    steps.appendChild(b);
+  });
+  function beats(i){ return parseInt(screens[i].dataset.beats || "1", 10); }
+  function atEnd(){ return Si === screens.length - 1 && B === beats(Si) - 1; }
+  function show(sc, b){
+    sc.querySelectorAll("[data-only]").forEach(function(el){ el.classList.toggle("on", parseInt(el.dataset.only, 10) === b); });
+    sc.querySelectorAll("[data-not]").forEach(function(el){ el.hidden = el.dataset.not.split(",").indexOf(String(b)) >= 0; });
+  }
+  /* One size per screen (user's request, November 27, 2026): measure every step and keep the tallest, so the Continue
+     button stays in place. A screen taller than the window scales down to fit, like a slide (wide windows only). */
+  var fitKey = {}, fitH = {};
+  var mainEl = document.querySelector("main"), barEl = document.querySelector(".bar"), navEl = document.querySelector(".nav"), wrapEl = document.querySelector(".wrap");
+  function fit(i){
+    var sc = screens[i], key = window.innerWidth + "x" + window.innerHeight, max = 0;
+    if (fitKey[i] !== key){
+      mainEl.style.transform = ""; mainEl.style.marginBottom = ""; ZOOM = 1;
+      sc.style.minHeight = "";
+      document.documentElement.classList.add("measuring"); MEASURE = true;
+      for (var b = 0; b < beats(i); b++){ show(sc, b); max = Math.max(max, sc.getBoundingClientRect().height); }
+      MEASURE = false;
+      show(sc, B);
+      void sc.offsetHeight;
+      document.documentElement.classList.remove("measuring");
+      fitH[i] = Math.ceil(max);
+      sc.style.minHeight = fitH[i] + "px";
+      fitKey[i] = key;
+    }
+    mainEl.style.transform = ""; mainEl.style.marginBottom = ""; ZOOM = 1;
+    if (window.innerWidth < 900) return;
+    var ms = getComputedStyle(mainEl), ws = getComputedStyle(wrapEl), ns = getComputedStyle(navEl);
+    var h = parseFloat(ms.paddingTop) + fitH[i];
+    var other = barEl.getBoundingClientRect().height + navEl.getBoundingClientRect().height + parseFloat(ns.marginTop) + parseFloat(ws.paddingTop) + parseFloat(ws.paddingBottom);
+    var z = Math.max(0.7, Math.min(1, (window.innerHeight - other) / h));
+    if (z < 0.999){
+      mainEl.style.transformOrigin = "top center";
+      mainEl.style.transform = "scale(" + z.toFixed(4) + ")";
+      mainEl.style.marginBottom = -Math.ceil(h * (1 - z)) + "px";
+      ZOOM = z;
+    }
+  }
+  function refit(){
+    fitKey = {}; render();
+    if (document.getAnimations) document.getAnimations().forEach(function(a){ if (a.finish) try { a.finish(); } catch (e) {} });
+  }
+  var refitTimer = null;
+  window.addEventListener("resize", function(){ clearTimeout(refitTimer); refitTimer = setTimeout(refit, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+  function render(){
+    screens.forEach(function(sc, i){ sc.classList.toggle("cur", i === Si); });
+    Array.prototype.forEach.call(steps.children, function(b, i){ if (i === Si) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    var sc = screens[Si];
+    fit(Si);
+    show(sc, B);
+    beatDots.innerHTML = "";
+    var n = beats(Si);
+    if (n > 1) for (var k = 0; k < n; k++){ var d = document.createElement("span"); d.className = "dot" + (k <= B ? " on" : ""); beatDots.appendChild(d); }
+    if (B < n - 1) nextBtn.textContent = "Continue →";
+    else if (Si < screens.length - 1) nextBtn.textContent = "Next: " + screens[Si + 1].dataset.name + " →";
+    nextBtn.hidden = atEnd();
+    prevBtn.disabled = (Si === 0 && B === 0);
+    hooks(Si, B);
+    point(sc);
+    try { history.replaceState(null, "", "#s=" + (Si + 1) + "&b=" + B); } catch (e) {}
+  }
+  function go(s, b){ Si = Math.max(0, Math.min(screens.length - 1, s)); B = Math.max(0, Math.min(beats(Si) - 1, b)); render(); window.scrollTo(0, 0); }
+  function next(){
+    if (B < beats(Si) - 1) { B++; render(); }
+    else if (Si < screens.length - 1) go(Si + 1, 0);
+  }
+  function prev(){ if (B > 0) { B--; render(); } else if (Si > 0) go(Si - 1, beats(Si - 1) - 1); }
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  /* A click on any empty place moves one step on (not on buttons or links, not while selecting text, not at the very end) */
+  document.addEventListener("click", function(e){
+    if (e.target.closest("button, input, a, label, select, textarea")) return;
+    var sel = window.getSelection ? String(window.getSelection()) : "";
+    if (sel || atEnd()) return;
+    next();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); if (!atEnd()) next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+  });
+
+  function hooks(s, b){
+    var id = screens[s].id;
+    if (id === "sVote1") drawVote1(b);
+    if (id === "sSoy") drawSoy(b);
+    if (id === "sRare") drawRare(b);
+    if (id === "sPaid") drawPaid(b);
+    paint();
+  }
+
+  /* Theme button: switches light and dark and remembers the choice (the same "theme" key as the IR201D index) */
+  (function(){
+    var btn = document.getElementById("themeBtn"), d = document.documentElement;
+    function label(){ btn.textContent = d.classList.contains("tdark") ? "Light" : "Dark"; }
+    btn.addEventListener("click", function(){
+      var t = d.classList.contains("tdark") ? "light" : "dark";
+      d.setAttribute("data-theme", t);
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      label();
+    });
+    if (window.MutationObserver) new MutationObserver(label).observe(d, {attributes: true, attributeFilter: ["class"]});
+    label();
+  })();
+
+  /* Start: #s=2&b=1 jumps to a screen and step. #v1=hh&v2=dd marks votes (for checking the page) */
+  var m = /s=(\d+)(?:&b=(\d+))?/.exec(location.hash || "");
+  var v1 = /v1=(\w\w)/.exec(location.hash || ""), v2 = /v2=(\w\w)/.exec(location.hash || "");
+  if (v1 && CELLS[v1[1]]) VOTES[1] = v1[1];
+  if (v2 && CELLS[v2[1]]) VOTES[2] = v2[1];
+  go(m ? parseInt(m[1], 10) - 1 : 0, m && m[2] ? parseInt(m[2], 10) : 0);
+})();
+</script>
+</body>
+</html>

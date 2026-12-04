@@ -164,24 +164,58 @@ svg text{font-family:var(--font)}
 .bandL.on{opacity:1}
 #votesFig .vote i{font-size:17px}
 
-/* 5. Reform board */
-.board{display:grid;grid-template-columns:minmax(170px,1.4fr) repeat(7,minmax(0,1fr)) minmax(130px,1.15fr);gap:8px;margin-top:var(--sp-3);align-items:stretch}
-.bh{font-weight:700;font-size:18px;line-height:1.2;padding:6px 4px;text-align:center;align-self:end}
-.bh span{display:block;font-weight:400;font-size:14px;color:var(--ink2);margin-top:2px}
-.bh.blocA,.bh.blocB,.bh.blocC{background:var(--faint);border-radius:10px;padding:8px 6px}
-.bh.p5{color:var(--ink2)}
-.bh.last{color:var(--bad)}
-.rl{font-weight:700;font-size:21px;display:flex;align-items:center;padding:10px 12px;border-radius:10px;transition:background .3s,color .3s;color:var(--ink2)}
-.rl.lit{background:var(--solid);color:#fff}
-.c{display:flex;align-items:center;justify-content:center;min-height:76px;border-radius:10px;transition:background .3s}
-.c.lit{background:var(--accent-soft)}
-.c i{font-style:normal;font-weight:700;font-size:17px;line-height:1.15;text-align:center;color:#fff;border-radius:999px;padding:9px 12px;opacity:0;transition:opacity .35s}
-.c.fill i{opacity:1}
-.c i.y{background:var(--ok)} .c i.n{background:var(--bad)} .c i.p{background:#8a8f93}
-.c.bl{font-weight:700;color:var(--bad);font-size:18px;text-align:center;opacity:0;transition:opacity .35s}
-.c.bl.fill{opacity:1}
+/* 3. Regions (December 4, 2026): seats by UN regional group, then seat share against population and GDP shares */
+.regs{margin-top:var(--sp-3)}
+.rgKey{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:16px;color:var(--ink2);margin-bottom:var(--sp-2)}
+.rgKey span{display:inline-flex;align-items:center;gap:8px;transition:opacity .35s}
+.rgKey .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
+.rgKey .sq{width:22px;height:12px;border-radius:3px;display:inline-block}
+.dot.p,.rgS i.p{background:var(--solid)} .dot.e,.rgS i.e{background:#9ec1dc}
+.sq.s,.rgB .s i{background:var(--b)} .sq.p,.rgB .p i{background:var(--a)} .sq.g,.rgB .g i{background:var(--rally)}
+.rg{display:grid;grid-template-columns:minmax(200px,1.15fr) minmax(250px,1.2fr) 2.6fr;gap:20px;align-items:center;padding:6px 0;border-top:1px solid var(--hair)}
+.rg:last-child{border-bottom:1px solid var(--hair)}
+.rgN{font-weight:700;font-size:19px;line-height:1.2}
+.rgN span{display:block;font-weight:400;font-size:15px;color:var(--ink2);margin-top:2px}
+.rgS{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:flex-start}
+.rgS i{display:inline-flex;flex-direction:column;align-items:center;font-style:normal;width:26px;height:26px;border-radius:50%}
+.rgS i b{margin-top:30px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.rgS.hasP{padding-bottom:16px;column-gap:14px}
+.rgB{display:grid;gap:3px}
+.rgB div{display:flex;align-items:center;gap:8px;height:16px;transition:opacity .4s}
+.rgB i{display:block;flex:none;height:12px;border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.rgB b{font-size:15px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.regs .off{opacity:0}
+.views{align-items:stretch;margin-top:var(--sp-2)}
+.views .answer{margin-top:0}
+.views .answer.acad{background:var(--quote-bg);box-shadow:inset 5px 0 0 var(--quote-edge)}
+#ukfrStrip{margin-top:var(--sp-2)}
+
+/* 5. Reform board (December 4, 2026: the table from the November 26 page, with a fact on hover for every cell) */
+.board{width:100%;border-collapse:separate;border-spacing:6px;margin-top:var(--sp-2);table-layout:fixed}
+.board th{font-size:16px;font-weight:700;color:var(--ink2);text-align:center;padding:2px 4px;vertical-align:bottom}
+.board th.rowh{text-align:left;font-size:19px;color:var(--ink);vertical-align:middle;border-radius:10px;padding:8px 12px;transition:background .3s,color .3s}
+.board tr.lit th.rowh{background:var(--solid);color:#fff}
+.board td{background:var(--faint);border-radius:10px;padding:8px 6px;text-align:center;font-size:16px;line-height:1.2;vertical-align:middle;height:84px;transition:background .35s,box-shadow .2s}
+.board tr:not(.fill) td{color:transparent}
+.board tr:not(.fill) td .m{opacity:0}
+.board tr.lit:not(.fill) td:not(.blk){background:var(--accent-soft)}
+.board td .m{display:block;font-size:23px;font-weight:700;line-height:1.1;transition:opacity .35s}
+.board tr.fill td.y{background:#e3f3f0} .board td.y .m{color:var(--ok)}
+.board tr.fill td.n{background:#fde6e7} .board td.n .m{color:var(--bad)}
+.board tr.fill td.mb{background:#fdf1dc} .board td.mb .m{color:#a86a10}
+.board td.blk,.board tr.fill td.blk{background:none;text-align:left;font-size:17px;font-weight:700}
+.board tr.fill td.blk{color:var(--bad)}
+.board tr.fill td[data-tip]{cursor:help}
+.board tr.fill td[data-tip]:not(.blk):hover{box-shadow:inset 0 0 0 2px var(--ink2)}
+.board tr.fill td.blk:hover{text-decoration:underline dotted;text-underline-offset:4px}
+#tip{position:fixed;z-index:50;max-width:400px;background:var(--paper);color:var(--ink);border-radius:12px;padding:14px 18px;font-size:17px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18),0 0 0 1px var(--hair);pointer-events:none;opacity:0;transition:opacity .15s}
+#tip.show{opacity:1}
+#tip .term{margin-top:6px}
 
 /* 6. Verdict */
+.tags{margin-top:var(--sp-3);gap:0}
+.tags .pill,.tags .pill:hover,html.tdark .tags .pill:hover{background:none;box-shadow:none;border-radius:0;padding:4px 24px;cursor:default}
+.tags .pill+.pill{border-left:2px solid var(--hair)}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:var(--sp-3);text-align:center}
 .strip b{display:block;font-size:clamp(34px,4.6vh,48px);line-height:1.1}
 .strip span{display:block;color:var(--ink2);font-size:21px}
@@ -191,7 +225,7 @@ svg text{font-family:var(--font)}
 .locks .hot{color:var(--bad)}
 .locks .hot svg{stroke:var(--bad)}
 
-@media (max-width:900px){.duo,.ally{grid-template-columns:1fr}.board{grid-template-columns:minmax(120px,1.3fr) repeat(7,minmax(0,1fr)) minmax(90px,1fr)}.bh span{display:none}.strip,.locks{grid-template-columns:1fr}}
+@media (max-width:900px){.duo,.ally{grid-template-columns:1fr}.strip,.locks{grid-template-columns:1fr}}
 
 /* ---------- Dark theme (November 27, 2026) ---------- */
 html.tdark{
@@ -216,6 +250,11 @@ html.tdark .grid{stroke:#2c3136}
 html.tdark #vetoFig .band{fill:#3a2f1c}
 html.tdark .bandL{fill:#e8a33a}
 html.tdark .vb{filter:brightness(1.3)}
+html.tdark .board tr.fill td.y{background:#16302b}
+html.tdark .board tr.fill td.n{background:#3a1e21}
+html.tdark .board tr.fill td.mb{background:#3a2f1c}
+html.tdark .board td.mb .m{color:#e8a33a}
+html.tdark #tip{box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 1px var(--hair)}
 .themeBtn{border:0;background:none;cursor:pointer;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
@@ -288,15 +327,18 @@ html.tdark .vb{filter:brightness(1.3)}
     </section>
 
     <!-- 3. The Council: the two dilemmas of collective security, the answer (a small council of great powers), Bosco's concert view -->
-    <section class="screen" data-name="The Council" data-beats="5" id="sCouncil">
+    <section class="screen" data-name="The Council" data-beats="8" id="sCouncil">
       <h1 class="q">
         <span data-only="0">193 states must act together. What goes wrong?</span>
         <span data-only="1">193 states must act together. What goes wrong?</span>
         <span data-only="2">193 states must act together. What goes wrong?</span>
         <span data-only="3">The answer: 15 seats, 5 of them permanent</span>
-        <span data-only="4">Has it worked?</span>
+        <span data-only="4">Who gets the ten elected seats?</span>
+        <span data-only="5">Seats against people</span>
+        <span data-only="6">Seats against wealth</span>
+        <span data-only="7">Has it worked?</span>
       </h1>
-      <div class="fig"><svg id="councilFig" viewBox="0 0 1000 290" role="img" aria-label="193 UN members as dots, then the 15 seats of the Security Council, 5 of them permanent"></svg></div>
+      <div class="fig" data-not="4,5,6"><svg id="councilFig" viewBox="0 0 1000 290" role="img" aria-label="193 UN members as dots, then the 15 seats of the Security Council, 5 of them permanent"></svg></div>
       <div data-only="1">
         <p class="answer" data-to="councilFig"><b>Collective action: <span class="int">let someone else pay</span></b> Everyone gains when aggression is stopped, but each state would rather another state sent the troops and the money.<span class="term">FLS ch. 5, pp. 219 to 220. Lecture 9.</span></p>
       </div>
@@ -306,27 +348,41 @@ html.tdark .vb{filter:brightness(1.3)}
       <div data-only="3">
         <p class="answer" data-to="councilFig"><b>A small council of great powers.</b> A decision needs nine of the fifteen votes and no permanent member against.<span class="term">UN Charter, Articles 23 and 27(3). Lecture 9.</span></p>
       </div>
+      <div class="regs" id="regFig" data-show="4,5,6">
+        <div class="rgKey"><span class="k0"><i class="dot p"></i>Permanent seat</span><span class="k0"><i class="dot e"></i>Elected seat</span><span class="k1"><i class="sq s"></i>Share of the 15 seats</span><span class="k1"><i class="sq p"></i>Share of world population</span><span class="k2"><i class="sq g"></i>Share of world GDP</span></div>
+        <div id="regRows"></div>
+      </div>
       <div data-only="4">
+        <p class="answer" data-to="regFig"><b>Ten elected seats, shared by region since 1963.</b> Three for Africa, two each for Asia-Pacific, Latin America and Western Europe, one for Eastern Europe. Members serve two years.<span class="term">General Assembly resolution 1991 A (XVIII), December 17, 1963, in force August 31, 1965: five seats for Africa and Asia together, three and two in practice. Permanent members shown with the group they sit with for elections (the US counts with Western Europe and others).</span></p>
+      </div>
+      <div data-only="5">
+        <p class="answer" data-to="regFig"><b>Asia-Pacific: <span class="int">58% of people, 20% of seats</span></b> Western Europe and others: 12% of people, a third of the seats.<span class="term">World Bank, population 2024, the 193 UN members. UN regional groups (DGACM), with Türkiye and the US counted with Western Europe and others.</span></p>
+      </div>
+      <div data-only="6">
+        <p class="answer" data-to="regFig"><b>By wealth the picture flips.</b> Western Europe and others hold 52% of world GDP and 33% of the seats. Africa holds 3% of world GDP and 20% of the seats, but no permanent seat.<span class="term">World Bank, GDP in current US dollars, 2024 (Syria 2022, Cuba 2020, San Marino 2023, no data for Eritrea, North Korea, South Sudan and Yemen). The five permanent members together: 25% of world population, 52% of world GDP.</span></p>
+      </div>
+      <div data-only="7">
         <p class="answer" data-to="councilFig"><b>Keeping the peace: <span class="int">a mixed record</span></b> Keeping the great powers talking: in <i>“more than sixty years”</i> there has <i>“never been a sustained military clash between permanent members.”</i><span class="term">Bosco 2014, p. 547: judge the Council as a concert, not only as a government.</span></p>
       </div>
     </section>
 
     <!-- 4. The veto: UN DPPA data (as on the Week 3 page), then February 25, 2022 against ES-11/1 -->
-    <section class="screen" data-name="The veto" data-beats="4" id="sVeto">
+    <section class="screen" data-name="The veto" data-beats="5" id="sVeto">
       <h1 class="q">
         <span data-only="0">Since 1946, who has cast the most vetoes?</span>
         <span data-only="1">Since 1946, who has cast the most vetoes?</span>
         <span data-only="2">Since 1946, who has cast the most vetoes?</span>
         <span data-only="3">February 25, 2022: one veto against how many votes?</span>
+        <span data-only="4">Why have the UK and France not vetoed since 1989?</span>
       </h1>
-      <div class="pills chips" id="vetoChips" data-not="3">
+      <div class="pills chips" id="vetoChips" data-not="3,4">
         <span class="pill" data-k="0" id="chipRu"><i class="sw" style="background:#a05a2c"></i>Russia (USSR)</span>
         <span class="pill" data-k="1"><i class="sw" style="background:#206095"></i>United States</span>
         <span class="pill" data-k="2"><i class="sw" style="background:#27a0cc"></i>United Kingdom</span>
         <span class="pill" data-k="3"><i class="sw" style="background:#871a5b"></i>France</span>
         <span class="pill" data-k="4"><i class="sw" style="background:#e09a2f"></i>China</span>
       </div>
-      <div class="fig" data-not="3"><svg id="vetoFig" viewBox="0 0 1000 300" role="img" aria-label="Vetoes cast each year from 1946 to 2026, stacked by permanent member"></svg></div>
+      <div class="fig" data-not="3,4"><svg id="vetoFig" viewBox="0 0 1000 300" role="img" aria-label="Vetoes cast each year from 1946 to 2026, stacked by permanent member"></svg></div>
       <div data-only="3" id="votesFig">
         <div class="polls">
           <div><p class="pq">Security Council, February 25, 2022: draft on Russia’s invasion of Ukraine<span>Vote of the 15 members. The no was Russia’s, a permanent member.</span></p>
@@ -345,52 +401,55 @@ html.tdark .vb{filter:brightness(1.3)}
       <div data-only="3">
         <p class="answer" data-to="votesFig"><b>One veto outweighs 141 votes.</b> The Assembly can demand. Only the Council can bind.<span class="term">Security Council, February 25, 2022: 11 in favour, Russia against, China, India and the UAE abstaining. Resolution ES-11/1: 141 in favour, 5 against, 35 abstaining.</span></p>
       </div>
+      <div data-only="4">
+        <div class="strip" id="ukfrStrip">
+          <div><b>32</b><span>UK vetoes since 1946</span></div>
+          <div><b>18</b><span>French vetoes since 1946</span></div>
+          <div><b>0</b><span>by either since December 23, 1989</span></div>
+        </div>
+        <div class="duo views">
+          <p class="answer"><b>What London and Paris say</b> Paris calls the veto a responsibility, not a privilege. London says it would rather win votes than block. Since 2015 both have pledged never to veto a credible draft to stop mass atrocities.<span class="term">France: foreign ministry, “Why France wishes to regulate use of the veto”. UK: statement to the General Assembly, April 26, 2022. The France and Mexico declaration and the ACT Code of Conduct, 2015 (Vilmer 2018, p. 340).</span></p>
+          <p class="answer acad"><b>What scholars say</b> Their permanent seats are often questioned, so a veto could cost them support. Restraint also makes the vetoes of others look costlier. British officials reject this reading: it would make them <i>“second-class members of the P5.”</i><span class="term">Patrick et al. 2023, pp. 23, 60 (Novosseloff, Gowan). Vilmer 2018, <i>Global Governance</i> 24(3), p. 333.</span></p>
+        </div>
+      </div>
     </section>
 
     <!-- 5. Reform: three proposals, the room votes as three blocs (G4, UFC, African Union), the teacher voices the five. Patrick et al. 2023. -->
     <section class="screen" data-name="Reform" data-beats="7" id="sReform">
       <h1 class="q">Three reforms on the table. Your bloc: yes or no?</h1>
-      <div class="board" id="board">
-        <div class="bh first"></div>
-        <div class="bh blocA">G4<span>Brazil, Germany, India, Japan</span></div>
-        <div class="bh blocB">Uniting for Consensus<span>Italy, Pakistan, Mexico, Türkiye and others</span></div>
-        <div class="bh blocC">African Union<span>54 states</span></div>
-        <div class="bh p5">United States</div>
-        <div class="bh p5">UK and France</div>
-        <div class="bh p5">China</div>
-        <div class="bh p5">Russia</div>
-        <div class="bh last">Blocked by</div>
-
-        <div class="rl" data-r="1">Six new permanent seats</div>
-        <div class="c" data-r="1"><i class="y">Yes</i></div>
-        <div class="c" data-r="1"><i class="n">No</i></div>
-        <div class="c" data-r="1"><i class="p">With veto</i></div>
-        <div class="c" data-r="1"><i class="y">Yes</i></div>
-        <div class="c" data-r="1"><i class="y">Yes</i></div>
-        <div class="c" data-r="1"><i class="n">No</i></div>
-        <div class="c" data-r="1"><i class="p">Not Germany, Japan</i></div>
-        <div class="c bl" data-r="1">China and Russia</div>
-
-        <div class="rl" data-r="2">More elected seats only</div>
-        <div class="c" data-r="2"><i class="n">No</i></div>
-        <div class="c" data-r="2"><i class="y">Yes</i></div>
-        <div class="c" data-r="2"><i class="n">No</i></div>
-        <div class="c" data-r="2"><i class="p">Both kinds</i></div>
-        <div class="c" data-r="2"><i class="p">Longer terms</i></div>
-        <div class="c" data-r="2"><i class="y">Yes</i></div>
-        <div class="c" data-r="2"><i class="p">Up to 20 seats</i></div>
-        <div class="c bl" data-r="2">G4 and African Union</div>
-
-        <div class="rl" data-r="3">End the veto</div>
-        <div class="c" data-r="3"><i class="n">No</i></div>
-        <div class="c" data-r="3"><i class="p">Türkiye: yes</i></div>
-        <div class="c" data-r="3"><i class="p">Yes, in principle</i></div>
-        <div class="c" data-r="3"><i class="n">No</i></div>
-        <div class="c" data-r="3"><i class="n">No</i></div>
-        <div class="c" data-r="3"><i class="n">No</i></div>
-        <div class="c" data-r="3"><i class="n">No</i></div>
-        <div class="c bl" data-r="3">All five</div>
-      </div>
+      <table class="board" id="board">
+        <colgroup><col style="width:15%"><col span="7"><col style="width:13%"></colgroup>
+        <thead><tr><th></th><th>United States</th><th>UK and France</th><th>China</th><th>Russia</th><th>G4</th><th>UFC, with Türkiye</th><th>African Union</th><th>Who blocks it</th></tr></thead>
+        <tbody>
+          <tr data-r="1"><th class="rowh">Six new permanent seats</th>
+            <td class="y" data-tip="President Biden told the General Assembly on September 21, 2022 that the US backs “permanent seats for those nations we&#x27;ve long supported and permanent seats for countries in Africa [and] Latin America and the Caribbean.” Before that, Washington wanted a Council of no more than 21 members." data-src="Patrick et al. 2023, pp. 1, 4"><span class="m">✓</span>Yes, Biden 2022</td>
+            <td class="y" data-tip="Both support permanent seats for the G4 (Brazil, Germany, India, Japan) and for Africa. The UK has not said clearly whether new members should get the veto." data-src="Patrick et al. 2023, pp. 22, 61"><span class="m">✓</span>Yes</td>
+            <td class="n" data-tip="China supports more seats for developing countries, “but it does not support any specific country becoming a new permanent member.” It also blocks talks on a negotiating text." data-src="Patrick et al. 2023, pp. 18, 25 to 26"><span class="m">✗</span>No new permanent members</td>
+            <td class="n" data-tip="Russia opposes permanent seats for Germany and Japan. In 2022 Foreign Minister Lavrov called India and Brazil “worthy candidates.”" data-src="Patrick et al. 2023, pp. 37, 46"><span class="m">✗</span>Not Germany or Japan</td>
+            <td class="y" data-tip="Brazil, Germany, India and Japan are the candidates for the new permanent seats, so they back this plan." data-src="Patrick et al. 2023, p. 4"><span class="m">✓</span>Yes</td>
+            <td class="n" data-tip="Uniting for Consensus (Argentina, Canada, Colombia, Italy, Mexico, Pakistan, Poland, South Korea, Spain, Türkiye and others) rejects any new permanent seat. Many members are rivals of a G4 candidate: Pakistan of India, Argentina and Mexico of Brazil, Italy and Spain of Germany." data-src="Patrick et al. 2023, pp. 4, 23, 37"><span class="m">✗</span>No new permanent seats</td>
+            <td class="mb" data-tip="Ezulwini Consensus, 2005: Africa wants two permanent seats “with all the prerogatives and privileges of permanent membership including the right of veto.” The AU has not yet named its two candidates." data-src="Patrick et al. 2023, pp. 11 to 12"><span class="m">~</span>Only with the veto</td>
+            <td class="blk" data-tip="Under Article 108, every permanent member must ratify a Charter change. China rejects any new permanent member, and Russia rejects Germany and Japan." data-src="UN Charter, Article 108">China, Russia</td></tr>
+          <tr data-r="2"><th class="rowh">More elected seats only</th>
+            <td class="mb" data-tip="The US supports adding both permanent and elected seats, not elected seats alone." data-src="Patrick et al. 2023, p. 4"><span class="m">~</span>Both kinds</td>
+            <td class="mb" data-tip="Their 2009 Evian idea: longer-term elected seats that could later become permanent, without the veto." data-src="Patrick et al. 2023, pp. 4, 23"><span class="m">~</span>Longer terms</td>
+            <td class="y" data-tip="China supports “up to ten additional elected members.”" data-src="Patrick et al. 2023, p. 4"><span class="m">✓</span>Up to ten more</td>
+            <td class="mb" data-tip="Russia accepts some enlargement, but to “no more than twenty members overall.”" data-src="Patrick et al. 2023, p. 46"><span class="m">~</span>20 seats at most</td>
+            <td class="n" data-tip="Elected seats alone would not give the G4 what they seek: permanent status." data-src="Patrick et al. 2023, p. 4"><span class="m">✗</span>Want permanent seats</td>
+            <td class="y" data-tip="This is their own plan: elected seats from ten to twenty, plus new long-term seats of four years that can be renewed." data-src="Patrick et al. 2023, pp. 4, 37 to 38"><span class="m">✓</span>Yes</td>
+            <td class="n" data-tip="Africa wants two permanent seats, so more elected seats alone are not enough." data-src="Patrick et al. 2023, pp. 4, 11"><span class="m">✗</span>Want two permanent seats</td>
+            <td class="blk" data-tip="The African Union has 54 votes. With the G4 and their supporters it can keep a plan below the 129 votes (two-thirds of 193) that it needs. This is an estimate, not a vote count." data-src="Patrick et al. 2023, p. 4. UN Charter, Article 108">G4 and AU</td></tr>
+          <tr data-r="3"><th class="rowh">End the veto</th>
+            <td class="n" data-tip="“Neither the United States nor China will endorse a collective security system without the veto.”" data-src="Patrick et al. 2023, p. 7"><span class="m">✗</span>Keep it</td>
+            <td class="n" data-tip="Both keep the veto, but neither has cast one since December 23, 1989 (on the US invasion of Panama). Both back restraint in the use of the veto in mass atrocities." data-src="Patrick et al. 2023, pp. 7, 60. UN Dag Hammarskjöld Library veto list"><span class="m">✗</span>Keep it</td>
+            <td class="n" data-tip="China keeps the veto: “neither the United States nor China will endorse a collective security system without the veto.”" data-src="Patrick et al. 2023, p. 7"><span class="m">✗</span>Keep it</td>
+            <td class="n" data-tip="Russia: “the current number of permanent members with veto rights must remain intact.”" data-src="Patrick et al. 2023, p. 46"><span class="m">✗</span>Must stay intact</td>
+            <td class="mb" data-tip="The G4 show “some flexibility on the veto” for themselves as new members. India still wants the veto for all new permanent members." data-src="Patrick et al. 2023, pp. 4, 29"><span class="m">~</span>Flexible</td>
+            <td class="y" data-tip="Türkiye calls ending the veto “the first step toward UN reform.” Its slogan is “The world is bigger than five” (Erdoğan, first used in 2013). This is Türkiye&#x27;s line, not the whole bloc&#x27;s." data-src="Patrick et al. 2023, pp. 55 to 56"><span class="m">✓</span>Türkiye: abolish it</td>
+            <td class="mb" data-tip="The African Union opposes the veto “in principle,” but “so long as it exists ... it should be made available to all permanent members.”" data-src="Patrick et al. 2023, p. 11"><span class="m">~</span>Against it, but wants it</td>
+            <td class="blk" data-tip="Ending the veto is itself a Charter change, so each of the five can veto it, and all five want to keep it." data-src="Patrick et al. 2023, p. 7. UN Charter, Article 108">All five</td></tr>
+        </tbody>
+        </table>
       <div data-only="6">
         <p class="ev"><i>“Three blocs continue to hold irreconcilable positions on reform.”</i><span>Patrick et al. 2023, p. 4.</span></p>
       </div>
@@ -404,7 +463,7 @@ html.tdark .vb{filter:brightness(1.3)}
         <span data-only="2">Why is change so hard?</span>
         <span data-only="3">Why keep it at all?</span>
       </h1>
-      <div class="pills chips">
+      <div class="pills tags">
         <span class="pill">The same Council</span>
         <span class="pill">More elected seats</span>
         <span class="pill">New permanent seats</span>
@@ -443,8 +502,8 @@ html.tdark .vb{filter:brightness(1.3)}
 <script>
 (function(){
   "use strict";
-  /* The page ends the class: no next page */
-  var NEXT_PAGE = null;
+  /* Next: the Week 10 page (December 4, 2026) */
+  var NEXT_PAGE = {href: "../week10/who-needs-whom.html", label: "Week 10"};
   var NS = "http://www.w3.org/2000/svg";
   function mk(tag, at, par){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; }
   function txt(e, t){ e.textContent = t; return e; }
@@ -509,6 +568,50 @@ html.tdark .vb{filter:brightness(1.3)}
     seatsG.classList.toggle("on", b >= 3);
   }
 
+  /* ---------- 3b. Seats by UN regional group (steps 4 to 6, December 4, 2026).
+     Elected seats: General Assembly resolution 1991 A (XVIII), December 17, 1963. Permanent members listed with the group they sit with for elections.
+     Population and GDP shares: World Bank, 2024, summed over the 193 UN members (dashboards/scripts/build_w09_regions.py, reviews/W09_region_data.md) ---------- */
+  var REG = [
+    {n: "Africa", m: 54, perm: [], el: 3, pop: 18.7, gdp: 2.6},
+    {n: "Asia-Pacific", m: 54, perm: ["China"], el: 2, pop: 57.5, gdp: 33.9},
+    {n: "Eastern Europe", m: 23, perm: ["Russia"], el: 1, pop: 4.0, gdp: 4.8},
+    {n: "Latin America and Caribbean", m: 33, perm: [], el: 2, pop: 8.1, gdp: 6.2},
+    {n: "Western Europe and others", m: 29, perm: ["US", "UK", "France"], el: 2, pop: 11.6, gdp: 52.4}
+  ];
+  var regBars = [];
+  (function(){
+    var box = document.getElementById("regRows"), MAX = 60;
+    REG.forEach(function(g){
+      var row = document.createElement("div"); row.className = "rg";
+      var n = document.createElement("div"); n.className = "rgN"; n.textContent = g.n;
+      var sub = document.createElement("span"); sub.textContent = g.m + " of 193 members"; n.appendChild(sub); row.appendChild(n);
+      var st = document.createElement("div"); st.className = "rgS" + (g.perm.length ? " hasP" : "");
+      g.perm.forEach(function(name){ var i = document.createElement("i"); i.className = "p"; var t = document.createElement("b"); t.textContent = name; i.appendChild(t); st.appendChild(i); });
+      for (var k = 0; k < g.el; k++){ var e = document.createElement("i"); e.className = "e"; st.appendChild(e); }
+      row.appendChild(st);
+      var bars = document.createElement("div"); bars.className = "rgB";
+      [["s", (g.perm.length + g.el) / 15 * 100, 5], ["p", g.pop, 5], ["g", g.gdp, 6]].forEach(function(v){
+        var d = document.createElement("div"); d.className = v[0];
+        var i = document.createElement("i"), lab = document.createElement("b");
+        d.appendChild(i);
+        lab.textContent = Math.round(v[1]) + "%"; d.appendChild(lab);
+        bars.appendChild(d);
+        regBars.push({el: d, bar: i, w: v[1] / MAX * 88, from: v[2]});
+      });
+      row.appendChild(bars);
+      box.appendChild(row);
+    });
+  })();
+  function drawRegions(b){
+    regBars.forEach(function(r){
+      var on = b >= r.from;
+      r.el.classList.toggle("off", !on);
+      r.bar.style.width = (on ? r.w : 0) + "%";
+    });
+    document.querySelectorAll("#regFig .k1").forEach(function(e){ e.classList.toggle("off", b < 5); });
+    document.querySelectorAll("#regFig .k2").forEach(function(e){ e.classList.toggle("off", b < 6); });
+  }
+
   /* ---------- 4. The veto: UN DPPA, "Security Council Data: Vetoes since 1946", downloaded October 12, 2026 (same data as the Week 3 page).
      Vetoes cast per year by member: Russia (USSR), United States, United Kingdom, France, China. A draft vetoed by two members counts once for each. ---------- */
   var VETO = [[1946, 12, 0, 0, 1, 0], [1947, 13, 0, 0, 1, 0], [1948, 7, 0, 0, 0, 0], [1949, 14, 0, 0, 0, 0], [1950, 5, 0, 0, 0, 0], [1951, 0, 0, 0, 0, 0], [1952, 8, 0, 0, 0, 0], [1953, 1, 0, 0, 0, 0], [1954, 4, 0, 0, 0, 0], [1955, 17, 0, 0, 0, 1], [1956, 2, 0, 2, 2, 0], [1957, 3, 0, 0, 0, 0], [1958, 5, 0, 0, 0, 0], [1959, 0, 0, 0, 0, 0], [1960, 5, 0, 0, 0, 0], [1961, 7, 0, 0, 0, 0], [1962, 1, 0, 0, 0, 0], [1963, 1, 0, 1, 0, 0], [1964, 2, 0, 0, 0, 0], [1965, 0, 0, 0, 0, 0], [1966, 1, 0, 0, 0, 0], [1967, 0, 0, 0, 0, 0], [1968, 1, 0, 0, 0, 0], [1969, 0, 0, 0, 0, 0], [1970, 0, 1, 2, 0, 0], [1971, 3, 0, 1, 0, 0], [1972, 1, 1, 4, 0, 2], [1973, 0, 3, 1, 0, 0], [1974, 1, 1, 1, 1, 0], [1975, 0, 6, 1, 1, 0], [1976, 0, 6, 1, 2, 0], [1977, 0, 3, 3, 3, 0], [1978, 0, 0, 0, 0, 0], [1979, 2, 0, 0, 0, 0], [1980, 2, 1, 0, 0, 0], [1981, 0, 5, 4, 4, 0], [1982, 0, 8, 1, 0, 0], [1983, 1, 2, 0, 0, 0], [1984, 1, 2, 0, 0, 0], [1985, 0, 7, 2, 0, 0], [1986, 0, 8, 3, 1, 0], [1987, 0, 2, 2, 0, 0], [1988, 0, 6, 1, 0, 0], [1989, 0, 5, 2, 2, 0], [1990, 0, 2, 0, 0, 0], [1991, 0, 0, 0, 0, 0], [1992, 0, 0, 0, 0, 0], [1993, 1, 0, 0, 0, 0], [1994, 1, 0, 0, 0, 0], [1995, 0, 1, 0, 0, 0], [1996, 0, 1, 0, 0, 0], [1997, 0, 2, 0, 0, 1], [1998, 0, 0, 0, 0, 0], [1999, 0, 0, 0, 0, 1], [2000, 0, 0, 0, 0, 0], [2001, 0, 2, 0, 0, 0], [2002, 0, 2, 0, 0, 0], [2003, 0, 2, 0, 0, 0], [2004, 1, 2, 0, 0, 0], [2005, 0, 0, 0, 0, 0], [2006, 0, 2, 0, 0, 0], [2007, 1, 0, 0, 0, 1], [2008, 1, 0, 0, 0, 1], [2009, 1, 0, 0, 0, 0], [2010, 0, 0, 0, 0, 0], [2011, 1, 1, 0, 0, 1], [2012, 2, 0, 0, 0, 2], [2013, 0, 0, 0, 0, 0], [2014, 2, 0, 0, 0, 1], [2015, 2, 0, 0, 0, 0], [2016, 2, 0, 0, 0, 1], [2017, 5, 1, 0, 0, 1], [2018, 2, 1, 0, 0, 0], [2019, 3, 0, 0, 0, 3], [2020, 2, 1, 0, 0, 2], [2021, 1, 0, 0, 0, 0], [2022, 4, 0, 0, 0, 1], [2023, 3, 3, 0, 0, 1], [2024, 4, 3, 0, 0, 1], [2025, 2, 2, 0, 0, 0], [2026, 2, 0, 0, 0, 2]];
@@ -545,12 +648,37 @@ html.tdark .vb{filter:brightness(1.3)}
   /* ---------- 5. Reform board: 1 row 1 asked, 2 row 1 filled, 3 and 4 row 2, 5 and 6 row 3 ---------- */
   function drawReform(b){
     var lit = [0, 1, 1, 2, 2, 3, 3][b];
-    document.querySelectorAll("#board [data-r]").forEach(function(el){
-      var r = +el.dataset.r;
-      el.classList.toggle("lit", r === lit);
-      if (el.classList.contains("c")) el.classList.toggle("fill", b >= r * 2);
+    document.querySelectorAll("#board tr[data-r]").forEach(function(tr){
+      var r = +tr.dataset.r;
+      tr.classList.toggle("lit", r === lit);
+      tr.classList.toggle("fill", b >= r * 2);
     });
+    hideTip();
   }
+  /* Board facts on hover (December 4, 2026): each cell carries data-tip and data-src, shown once its row is filled.
+     The card sits on the body, outside the scaled main, so it keeps its size when the screen is scaled down. */
+  var tip = document.createElement("div"); tip.id = "tip"; document.body.appendChild(tip);
+  function hideTip(){ tip.classList.remove("show"); }
+  document.querySelectorAll("#board td[data-tip]").forEach(function(td){
+    td.addEventListener("mouseenter", function(){
+      if (!td.parentNode.classList.contains("fill")) return;
+      tip.textContent = "";
+      var t = document.createElement("div"); t.textContent = td.dataset.tip; tip.appendChild(t);
+      var src = document.createElement("span"); src.className = "term"; src.textContent = td.dataset.src; tip.appendChild(src);
+      var r = td.getBoundingClientRect(), w = Math.min(400, window.innerWidth - 24);
+      tip.style.maxWidth = w + "px";
+      var x = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 12));
+      tip.style.left = x + "px"; tip.style.top = "0px";
+      var h = tip.offsetHeight, y = r.bottom + 10;
+      if (y + h > window.innerHeight - 12) y = Math.max(12, r.top - h - 10);
+      tip.style.top = y + "px";
+      tip.classList.add("show");
+    });
+    td.addEventListener("mouseleave", hideTip);
+  });
+  window.addEventListener("scroll", hideTip, true);
+  document.addEventListener("keydown", hideTip);
+  document.addEventListener("click", hideTip);
 
   /* ---------- Answer panels point up at the element they explain (data-to) ---------- */
   function point(sc){
@@ -674,7 +802,7 @@ html.tdark .vb{filter:brightness(1.3)}
   function hooks(s, b){
     var id = screens[s].id;
     if (id === "sAlly") drawAlly(b);
-    if (id === "sCouncil") drawCouncil(b);
+    if (id === "sCouncil") { drawCouncil(b); drawRegions(b); }
     if (id === "sVeto") drawVeto(b);
     if (id === "sReform") drawReform(b);
   }
