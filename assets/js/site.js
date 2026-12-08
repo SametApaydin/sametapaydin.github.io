@@ -8,16 +8,34 @@
   d.addEventListener('click', function (e) {
     var b = e.target.closest('[data-theme-toggle]'); if (!b) return;
     var own = d.getElementById('themeToggle') || d.getElementById('theme');
-    if (own) { own.click(); return; }
     var cur = root.getAttribute('data-theme') || 'light';
+    if (own) { own.click(); if (root.getAttribute('data-theme') !== cur) return; }
     var next = cur === 'dark' ? 'light' : 'dark';
     applyTheme(next); ls('trr-theme', next);
     d.querySelectorAll('[data-theme-toggle]').forEach(function (x) { x.setAttribute('aria-label', x.getAttribute(next === 'dark' ? 'data-l-light' : 'data-l-dark')); });
   });
 
+  var tc = d.querySelector('meta[name="theme-color"]');
+  function ground() {
+    if (!tc || !d.body) return;
+    var c = getComputedStyle(d.body).backgroundColor;
+    var none = /^rgba\(.*,\s*0\)$|^transparent$/;
+    if (none.test(c)) c = getComputedStyle(root).backgroundColor;
+    if (none.test(c)) c = getComputedStyle(root).getPropertyValue('--bg').trim();
+    if (c && !none.test(c)) tc.setAttribute('content', c);
+  }
+  ground();
+  if (tc && window.MutationObserver) new MutationObserver(ground).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
   d.addEventListener('click', function (e) {
     var a = e.target.closest('[data-lang]'); if (a) ls('trr-lang', a.getAttribute('data-lang'));
   });
+  function carry(e) {
+    var a = e.target.closest && e.target.closest('.sb [data-lang]'); if (!a) return;
+    var s = +root.getAttribute('data-scene');
+    a.setAttribute('href', a.getAttribute('href').split(/[?#]/)[0] + location.search + (s >= 2 ? '#s=' + s : location.hash));
+  }
+  ['pointerdown', 'focusin', 'click'].forEach(function (t) { d.addEventListener(t, carry, true); });
 
   d.addEventListener('click', function (e) {
     var b = e.target.closest('[data-menu]'); if (!b) return;
@@ -28,11 +46,17 @@
     if (box) box.classList.toggle('open', open);
   });
   d.addEventListener('keydown', function (e) {
-    var more = d.getElementById('sb-more');
-    if (e.key !== 'Escape' || !more || !more.classList.contains('open')) return;
-    more.classList.remove('open');
-    var b = d.querySelector('.sb [data-menu]'); b.setAttribute('aria-expanded', 'false'); b.focus();
+    if (e.key !== 'Escape') return;
+    var more = d.getElementById('sb-more'), hd = d.querySelector('.hd.slim.open'), b;
+    if (more && more.classList.contains('open')) { more.classList.remove('open'); b = d.querySelector('.sb [data-menu]'); }
+    else if (hd) { hd.classList.remove('open'); b = hd.querySelector('[data-menu]'); }
+    if (b) { b.setAttribute('aria-expanded', 'false'); b.focus(); }
   });
+  d.addEventListener('click', function (e) {
+    var hd = d.querySelector('.hd.slim.open');
+    if (!hd || hd.contains(e.target)) return;
+    hd.classList.remove('open'); hd.querySelector('[data-menu]').setAttribute('aria-expanded', 'false');
+  }, true);
   var note = d.querySelector('[data-note]');
   if (note) {
     note.querySelector('[data-note-close]').addEventListener('click', function () { note.hidden = true; });
@@ -49,23 +73,6 @@
   if (hd) {
     var seen = function () { hd.classList.toggle('scrolled', scrollY > 4); };
     addEventListener('scroll', seen, { passive: true }); seen();
-    var nav = hd.querySelector('.nav,.sb-nav'), pill = hd.querySelector('.nav-pill'), wide = matchMedia('(min-width: 981px)');
-    var cur = function () { return nav.querySelector('a[aria-current="page"]'); };
-    var near = null;
-    var move = function (a) {
-      if (near) near.classList.remove('is-near');
-      near = a; if (a) a.classList.add('is-near');
-      if (!a || !wide.matches) { pill.style.opacity = 0; return; }
-      pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)'; pill.style.opacity = 1;
-    };
-    nav.classList.add('has-pill');
-    nav.addEventListener('mouseover', function (e) { var a = e.target.closest('a'); if (a) move(a); });
-    nav.addEventListener('focusin', function (e) { var a = e.target.closest('a'); if (a) move(a); });
-    nav.addEventListener('mouseleave', function () { move(cur()); });
-    nav.addEventListener('focusout', function () { move(cur()); });
-    var rest = function () { pill.style.transition = 'none'; move(cur()); pill.offsetWidth; pill.style.transition = ''; };
-    rest(); addEventListener('resize', rest);
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(rest);
   }
 
   var bar = d.querySelector('[data-hide]'), last = 0;
@@ -79,7 +86,8 @@
     function stored() { try { var v = JSON.parse(ls(KEY)); return v && v.exp > Date.now() ? v : null; } catch (e) { return null; } }
     function save(analytics) { ls(KEY, JSON.stringify({ necessary: true, analytics: !!analytics, at: new Date().toISOString(), exp: Date.now() + 365 * 864e5 })); }
     function show() { panel.classList.add('show'); panel.querySelector('button').focus(); }
-    function hide() { panel.classList.remove('show'); panel.classList.remove('prefs-open'); }
+    var opener = null;
+    function hide() { panel.classList.remove('show'); panel.classList.remove('prefs-open'); if (opener) { opener.focus(); opener = null; } }
     if (!stored()) show();
     panel.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -89,7 +97,11 @@
       else if (act === 'prefs') { panel.classList.toggle('prefs-open'); b.setAttribute('aria-expanded', panel.classList.contains('prefs-open')); }
       else if (act === 'save') { save(panel.querySelector('[name=analytics]').checked); hide(); }
     });
-    d.addEventListener('click', function (e) { if (e.target.closest('[data-consent-open]')) { var s = stored(); if (s) panel.querySelector('[name=analytics]').checked = !!s.analytics; show(); panel.classList.add('prefs-open'); } });
+    d.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !panel.classList.contains('show') || !stored()) return;
+      e.stopImmediatePropagation(); hide();
+    }, true);
+    d.addEventListener('click', function (e) { if (e.target.closest('[data-consent-open]')) { opener = e.target.closest('[data-consent-open]'); var s = stored(); if (s) panel.querySelector('[name=analytics]').checked = !!s.analytics; show(); panel.classList.add('prefs-open'); } });
   }
 
   d.querySelectorAll('form[data-proto]').forEach(function (f) {

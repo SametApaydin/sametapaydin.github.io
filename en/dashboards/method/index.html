@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>Method and sources · Macro Risk Academy</title>
 <meta name="description" content="The definition of the trade risk index, its data sources and known gaps.">
 <meta name="robots" content="noindex">
@@ -10,11 +11,29 @@
 <link rel="alternate" hreflang="tr" href="https://sametapaydin.github.io/tr/panolar/yontem/">
 <link rel="alternate" hreflang="en" href="https://sametapaydin.github.io/en/dashboards/method/">
 <link rel="alternate" hreflang="x-default" href="https://sametapaydin.github.io/tr/panolar/yontem/">
-<link rel="icon" href="/assets/img/favicon-ipc.ico">
-<script src="/assets/js/theme-early.js?v=c7514eabf4"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Macro Risk Academy">
+<meta property="og:title" content="Method and sources · Macro Risk Academy">
+<meta property="og:description" content="The definition of the trade risk index, its data sources and known gaps.">
+<meta property="og:url" content="https://sametapaydin.github.io/en/dashboards/method/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:image" content="https://sametapaydin.github.io/assets/img/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Macro Risk Academy">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon-ipc.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon-ipc.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
-<link rel="stylesheet" href="/assets/css/site.css?v=c7514eabf4">
-<link rel="stylesheet" href="/assets/css/s4.css?v=c7514eabf4">
+<link rel="preload" href="/assets/css/shell.css" as="style">
+<link rel="preload" href="/assets/css/tokens.css" as="style">
+<link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/theme-early.js?v=9031a1708c"></script>
+
+<link rel="stylesheet" href="/assets/css/site.css?v=9031a1708c">
+<link rel="stylesheet" href="/assets/css/s4.css?v=9031a1708c">
 
 </head>
 <body class="mra">
@@ -28,7 +47,6 @@
       <span class="slim-name">Macro Risk Academy</span>
     </a>
     <nav class="nav" id="nav" aria-label="Site">
-      <span class="nav-pill" aria-hidden="true"></span>
       <a href="/en/">Home</a><a href="/en/dashboards/" aria-current="page">Data dashboards</a><a href="/en/programme/">Geopolitical Risk Academy</a><a href="/en/who-we-are/">Who we are</a><a href="/en/contact/">Contact</a>
       <div class="nav-utils">
         <a class="lang" href="/tr/panolar/yontem/" hreflang="tr" lang="tr" data-lang="tr" title="Türkçeye geçin">TR</a>
@@ -57,13 +75,13 @@
 <p>The import risk index sums up, in one figure, how many suppliers an economy’s imports rest on, product by product, and how hard those suppliers are to replace. For each product the supplier concentration (the Herfindahl–Hirschman index) is multiplied by a factor for substitution difficulty; products are weighted by their import share. The export risk index does the same for the buyer side, with one difference: it has no substitution factor. The full definition is in the first act of Türkiye’s trade risk.</p>
 <h2>Sources</h2>
 <ul>
-<li>CEPII BACI HS92, release 202601: bilateral product trade 1995–2024, HS 71 (gold and other precious items) excluded. Reference: Gaulier and Zignago (2010), CEPII Working Paper 2010-23. The world trade risk map and Türkiye’s trade risk use this source only.</li>
-<li>TÜİK foreign trade statistics, 2013–August 2026: the second version of Türkiye’s foreign trade map. The two sources are never spliced in one view; one or the other is chosen.</li>
-<li>SIPRI arms transfers (doi:10.55163/SAFC1241) and military expenditure (doi:10.55163/CQGC9685) databases, with CEPII BACI customs records: Türkiye’s defence trade. Information from the Stockholm International Peace Research Institute (SIPRI), <a href="https://www.sipri.org/databases">https://www.sipri.org/databases</a>.</li>
+<li><span translate="no">CEPII BACI HS92</span>, release 202601: bilateral product trade 1995–2024, <span translate="no">HS 71</span> (gold and other precious items) excluded. Reference: Gaulier and Zignago (2010), <span translate="no">CEPII</span> Working Paper 2010-23. The world trade risk map and Türkiye’s trade risk use this source only.</li>
+<li><span translate="no">TÜİK</span> foreign trade statistics, 2013–August 2026: the second version of Türkiye’s foreign trade map. The two sources are never spliced in one view; one or the other is chosen.</li>
+<li><span translate="no">SIPRI</span> arms transfers (doi:10.55163/SAFC1241) and military expenditure (doi:10.55163/CQGC9685) databases, with <span translate="no">CEPII BACI</span> customs records: Türkiye’s defence trade. Information from the Stockholm International Peace Research Institute (<span translate="no">SIPRI</span>), <a href="https://www.sipri.org/databases">https://www.sipri.org/databases</a>.</li>
 <li>Definition of geopolitical risk: Caldara, D. and M. Iacoviello (2022), “Measuring Geopolitical Risk”, <em>American Economic Review</em> 112(4): 1194–1225, doi:10.1257/aer.20191823.</li>
 </ul>
 <h2>Known gaps</h2>
-<p>In the prototype the following are open and will be settled before the first release: the naming of Cyprus and Northern Cyprus on every map; the 2024 values in Türkiye’s trade risk, taken from a different HS classification (HS22); English versions of the world trade risk map, the defence trade dashboard and the foreign trade map.</p>
+<p>In the prototype the following are open and will be settled before the first release: the naming of Cyprus and Northern Cyprus on every map; the 2024 values in Türkiye’s trade risk, taken from a different HS classification (<span translate="no">HS22</span>); English versions of the world trade risk map, the defence trade dashboard and the foreign trade map.</p>
 
   </div>
 </article>
@@ -82,7 +100,7 @@
         <ul><li><a href="/en/dashboards/">Data dashboards</a></li><li><a href="/en/programme/">Geopolitical Risk Academy</a></li><li><a href="/en/who-we-are/">Who we are</a></li><li><a href="/en/contact/">Contact</a></li></ul>
       </div>
       <div>
-        <h2>Follow IPC</h2>
+        <h2>Follow <span translate="no">IPC</span></h2>
         <ul><li><a href="https://www.linkedin.com/company/14053038" rel="noopener">LinkedIn</a></li><li><a href="https://twitter.com/ipc_ipm" rel="noopener">X</a></li><li><a href="https://www.instagram.com/ipc_ipm" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/c/IstanbulPolicyCenter" rel="noopener">YouTube</a></li></ul>
       </div>
       <div class="ft-contact">
@@ -90,7 +108,7 @@
         <address>Bankalar Cad. No: 2 Minerva Han,<br>34420 Karaköy, Istanbul, Türkiye<br>+90 212 292 49 39<br><a href="mailto:ipc@sabanciuniv.edu">ipc@sabanciuniv.edu</a></address>
       </div>
     </div>
-    <div class="sky" aria-hidden="true"><img src="/assets/img/skyline-long.png" alt="" width="8480" height="127" loading="lazy"></div>
+    <div class="sky" aria-hidden="true"><img src="/assets/img/skyline-long.png" alt="" width="8480" height="127" loading="lazy" decoding="async"></div>
     <div class="ft-legal">
       <span>© 2026 Istanbul Policy Center</span>
       <a href="/en/imprint/">Imprint</a><a href="/en/privacy/">Privacy</a><a href="/en/cookies/">Cookies</a>
@@ -120,6 +138,6 @@
   </div>
 </div>
 
-<script src="/assets/js/site.js?v=c7514eabf4" defer></script>
+<script src="/assets/js/site.js?v=9031a1708c" defer></script>
 </body>
 </html>

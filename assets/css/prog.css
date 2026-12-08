@@ -20,7 +20,7 @@ html:not(.pg-js) .pg-pick{display:none}
 .mra .pg-tabs button{position:relative;z-index:1;flex:0 0 auto;padding:.5rem 1.1rem;border-radius:999px;font-size:.9375rem;font-weight:500;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;color:var(--ink2);transition:color calc(var(--t)*.2) var(--ease)}
 .mra .pg-tabs button:hover,.mra .pg-tabs button[aria-selected="true"]{color:var(--ink)}
 .mra .pg-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:999px}
-.pg-tabs-pill{position:absolute;left:0;top:.25rem;bottom:.25rem;width:0;border-radius:999px;background:var(--bg);box-shadow:0 1px 2px rgba(11,11,11,.12);opacity:0;transition:transform calc(var(--t)*.32) var(--ease),width calc(var(--t)*.32) var(--ease)}
+.pg-tabs-pill{position:absolute;left:0;top:.25rem;bottom:.25rem;width:0;border-radius:999px;background:var(--bg);box-shadow:var(--shadow-pill);opacity:0;transition:transform calc(var(--t)*.32) var(--ease),width calc(var(--t)*.32) var(--ease)}
 
 .pg-track{padding-top:clamp(1.75rem,4vh,2.5rem);scroll-margin-top:5rem}
 .pg-js .pg-track:not(.is-on){display:none}
@@ -55,14 +55,14 @@ html:not(.pg-js) .pg-cue{display:none}
 .pg-list-w{position:relative;margin:0 -.9rem}
 .pg-list{position:relative;list-style:none;margin:0;padding:0}
 .pgm-h{margin:0;font:inherit;letter-spacing:inherit}
-.mra .pgm-b{display:grid;grid-template-columns:2.1rem minmax(0,1fr);align-items:baseline;width:100%;padding:.7rem .9rem;border-radius:12px;text-align:left;font-size:1.0625rem;font-weight:500;line-height:1.3;letter-spacing:-.012em;color:var(--ink);cursor:default}
+.mra .pgm-b{display:grid;grid-template-columns:2.1rem minmax(0,1fr);align-items:baseline;width:100%;padding:.7rem .9rem;border-radius:var(--r);text-align:left;font-size:1.0625rem;font-weight:500;line-height:1.3;letter-spacing:-.012em;color:var(--ink);cursor:default}
 .pgm-n{font-size:.875rem;font-weight:400;letter-spacing:0;color:var(--ink2);font-variant-numeric:tabular-nums lining-nums}
 .pgm-d{padding:0 .9rem .9rem 3rem}
 .pgm-intro{margin:0 0 .7rem;line-height:1.5;max-width:34em}
 .pgm-who{display:grid;gap:.05rem;margin:0;font-size:.9375rem;line-height:1.4}
 .pgm-who b{font-weight:600}
 .pgm-who-k,.pgm-who-a{font-size:.875rem;color:var(--ink2)}
-.pg-list-pill{position:absolute;left:0;right:0;top:0;height:0;border-radius:12px;background:var(--tint);opacity:0;pointer-events:none;transition:transform calc(var(--t)*.28) var(--ease),height calc(var(--t)*.28) var(--ease),opacity calc(var(--t)*.2) var(--ease)}
+.pg-list-pill{position:absolute;left:0;right:0;top:0;height:0;border-radius:var(--r);background:var(--tint);opacity:0;pointer-events:none;transition:transform calc(var(--t)*.28) var(--ease),height calc(var(--t)*.28) var(--ease),opacity calc(var(--t)*.2) var(--ease)}
 .pg-draft{font-size:.875rem;line-height:1.4;color:var(--ink2);margin:1.1rem 0 0}
 .pg-slot{grid-column:7/13;min-width:0}
 html:not(.pg-js) .pg-slot{display:none}
@@ -75,7 +75,7 @@ html:not(.pg-js) .pg-mods-l{grid-column:1/10}
 
 .pg-js .pgm-b{cursor:pointer;color:var(--ink2);transition:color calc(var(--t)*.2) var(--ease)}
 .pg-js .pgm.is-on .pgm-b,.pg-js .pgm-b:hover{color:var(--ink)}
-.mra .pgm-b:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}
+.mra .pgm-b:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:var(--r)}
 @media (min-width:900px){
   .pg-js .pgm-x{display:none}
   .pg-slot{position:sticky;top:5.25rem}

@@ -27,6 +27,8 @@
 .cap p:last-child{margin-bottom:0!important}
 .step p,#chartSub,.c-sub,.hero-cue,.hero .hero-intro p.hero-cue,#lede,#method p,.ex-row,.after li,.meas button,#dMore,.explore-cta,.back-top,.data-text,.tree-rail .rail-act{font-size:var(--t-small)!important;line-height:1.5!important;letter-spacing:-.003em!important}
 .step .card .more p{margin-top:.5rem!important}
+h1,h2,h3,h4,h5,h6{text-wrap-style:balance}
+p,li,dd,figcaption,blockquote{text-wrap-style:pretty}
 .cap .eyebrow,.counter .k,.counter .n,.counter .note,.exdir .k,.exlab,.ex-note,.ex-more,.exkey,.hint,#chapters button,.src,#src,.foot,#note,#dir .k,#scope,#lede .hint,#years .cap,.pt caption,.pt .sec th,.pt .here,.btxt,.btxt .bt,.head .cap,.step .num,.step .num .act-name,.step .num .scene-count,.act-break-kicker,.scroll-cue,.region-legend .lbl,table.data-table th,.toc-panel .toc-act-jump,.tree-rail .rail-scene,.toc-panel .toc-link,footer.note,.top-controls .toc-toggle{font-size:var(--t-label)!important;line-height:1.4!important;letter-spacing:0!important}
 .cap .eyebrow,.act-break-kicker{margin:0 0 .5rem!important}
 .step .num{margin-bottom:.5rem!important;font-weight:500!important}
@@ -64,6 +66,7 @@ body.neighbor-flow{--bg:#fff}
 .stage-controls button:hover{color:var(--text-primary)!important}
 .stage-controls .year-slider input[type="range"]{accent-color:var(--text-secondary)}
 .outro .explore-cta{background:var(--pill-on);color:var(--text-primary)}
+@media (max-width:339px){.outro .explore-cta{padding-left:12px;padding-right:12px;white-space:nowrap}}
 .nav-controls button{background:none;border:0;box-shadow:none;color:var(--text-secondary)}
 .nav-controls button:not(:disabled):hover{background:var(--tint);color:var(--text-primary)}
 .toc-toggle{box-shadow:none}
@@ -72,9 +75,9 @@ body.neighbor-flow{--bg:#fff}
 .step .card p{font-size:var(--t-body)!important;line-height:1.5!important;color:var(--text-primary)}
 @media (max-width:1180px){
   .top-controls .toc-toggle{font-size:0!important;line-height:1!important}
-  .top-controls{transition:top .25s cubic-bezier(.65,0,.35,1)}
+  .top-controls{transition:top calc(var(--t)*.25) cubic-bezier(.65,0,.35,1)}
   body:has(.mra.sb.hide) .top-controls{top:8px!important}
-  body.neighbor-flow .sticky-pane{padding-top:8px;transition:padding-top .25s cubic-bezier(.65,0,.35,1)}
+  body.neighbor-flow .sticky-pane{padding-top:8px;transition:padding-top calc(var(--t)*.25) cubic-bezier(.65,0,.35,1)}
   body:has(.mra.sb:not(.hide)) .sticky-pane{padding-top:calc(var(--site-bar) + 8px);max-height:calc(60svh + var(--site-bar))}
   #chartTitle::before{content:"";float:right;width:46px;height:42px}
   .step .card,.step .card.expanded{padding:1rem!important}
@@ -93,6 +96,14 @@ body.neighbor-flow{--bg:#fff}
 @media (min-width:901px){body:has(.sb-row) .app{height:calc(100% - 48px - 34px - var(--map-row,0px))}}
 body:has(.sb-row) .app{margin-top:var(--map-row,0px)}
 #dir,#detail,#top{top:calc(68px + var(--map-row,0px))}
-#top{max-height:calc(100vh - 68px - 70px - var(--map-row,0px))}
+.sr-focus:focus-within{top:calc(56px + var(--map-row,0px))}
+#top{max-height:calc(100vh - 68px - 70px - var(--map-row,0px));max-height:calc(100svh - 68px - 70px - var(--map-row,0px))}
 @media (max-width:1180px),(max-height:640px){#dir{top:calc(var(--site-bar) + var(--map-row,0px))}#detail,#top{top:auto}#top{max-height:none}}
 @media (max-height:640px){body:has(#gl){padding-top:calc(var(--site-bar) + var(--map-row,0px))}}
+
+.viz-root .toc-panel{border-radius:var(--r)}
+.viz-root .tooltip{border-radius:var(--r-sm)}
+.viz-root .info-card .formula{border-radius:var(--r-sm)}
+main.app .sr-focus button,.stagebar .switches button,.stagebar #legend.mlegend{border-radius:var(--r-sm)}
+#track #tip{border-radius:var(--r-sm)}
+.mra.skip{position:fixed;z-index:9001;font-family:var(--body)}

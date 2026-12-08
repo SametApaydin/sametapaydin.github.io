@@ -71,6 +71,7 @@ a{color:inherit}
 #prod:hover{border-color:var(--ink2)}
 #prod:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #prod option{color:#0b0b0b;background:#fff}
+:root[data-theme="dark"] #prod option{color:var(--ink);background:var(--surface)}
 #prod.on{border-color:var(--pc,var(--accent));border-bottom-width:2px}
 
 
@@ -85,6 +86,9 @@ a{color:inherit}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 #meas{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;margin:-2px 0 10px;font-size:13px;color:var(--ink3)}
+
+#meas:empty{min-height:25px}
+#bal:has(.hold){background:none}
 #meas button,#meas a{all:unset;cursor:pointer;min-height:24px;display:inline-flex;align-items:center;border-bottom:1px solid transparent;color:var(--ink3)}
 #meas button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-color:var(--accent)}
 #meas button:hover,#meas a:hover{color:var(--ink)}
@@ -135,7 +139,7 @@ a{color:inherit}
 #yslide:focus-visible .knob{outline:2px solid var(--accent);outline-offset:3px}
 
 
-#note{position:fixed;left:32px;bottom:18px;z-index:10;margin:0;font-size:12.5px;color:var(--ink2);max-width:calc(100vw - 64px)}
+#note{position:fixed;left:32px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:10;margin:0;font-size:12.5px;color:var(--ink2);max-width:calc(100vw - 64px)}
 #note b{font-weight:500;color:var(--ink)}
 
 #note .sw .on{font-weight:600;color:var(--ink);border-bottom:1px solid var(--accent);padding:2px 0 1px}
@@ -143,9 +147,12 @@ a{color:inherit}
 #note a.go{color:var(--accent2);text-decoration:underline;text-underline-offset:2px;padding:2px 0}
 #note a.go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #note button{all:unset;cursor:pointer;color:var(--accent2);text-decoration:underline;text-underline-offset:2px;padding:2px 0;margin-left:6px}
+
+#note a.go,#note button{position:relative}
+#note a.go::after,#note button::after{content:'';position:absolute;left:0;right:0;top:-2px;bottom:-2px}
 #note button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-#method{border:0;border-radius:var(--r);padding:24px 26px 22px;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 64px);overflow-y:auto;background:var(--surface);color:var(--ink2);
+#method{border:0;border-radius:var(--r);padding:24px 26px 22px;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 64px);max-height:calc(100svh - 64px);overflow-y:auto;background:var(--surface);color:var(--ink2);
   box-shadow:var(--panel-edge);font-size:14px;line-height:1.5}
 #method::backdrop{background:rgba(11,11,11,.18)}
 #method h2{margin:0 0 12px;font-family:var(--display);font-weight:600;font-size:24px;color:var(--ink)}
@@ -240,7 +247,7 @@ a{color:inherit}
 #dKey .gk.lo b{font-weight:500;color:var(--ink3)}
 
 
-#top{position:fixed;top:68px;right:28px;z-index:14;width:330px;max-height:calc(100vh - 68px - 70px);overflow-y:auto;background:var(--surface);border-radius:var(--r);box-shadow:var(--panel-edge);padding:18px 22px 16px;
+#top{position:fixed;top:68px;right:28px;z-index:14;width:330px;max-height:calc(100vh - 68px - 70px);max-height:calc(100svh - 68px - 70px);overflow-y:auto;background:var(--surface);border-radius:var(--r);box-shadow:var(--panel-edge);padding:18px 22px 16px;
   opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .35s,transform .5s var(--ease)}
 #top h2{display:none}                         
 #top.on{opacity:1;transform:none;pointer-events:auto}
@@ -310,7 +317,7 @@ a{color:inherit}
 #dKey .gk.pk i{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--ink2)}
 
 #loading{position:fixed;inset:0;display:grid;place-items:center;z-index:4;color:var(--ink3);font-size:14px;pointer-events:none;transition:opacity .4s}
-#loading.off{opacity:0}
+#loading.off{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 
 
 
@@ -366,11 +373,11 @@ a{color:inherit}
   #ybars{height:36px;gap:1px}
   #yslide{height:24px;margin-top:0}
   #years .cap{margin-bottom:10px}             
-  #note{left:16px;right:16px;bottom:10px;font-size:11.5px;line-height:1.3;z-index:11;max-width:none}
+  #note{left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));font-size:11.5px;line-height:1.3;z-index:11;max-width:none}
   #top{top:auto;left:0;right:0;bottom:136px;width:auto;max-height:none;padding:8px 16px 6px;transform:translateY(18px);border-top:1px solid var(--rule);border-radius:var(--r) var(--r) 0 0}
   
   #top:not(.all) #tList li:nth-child(n+4){display:none}
-  #top.all{max-height:62vh;overflow-y:auto}
+  #top.all{max-height:62vh;max-height:min(62svh,var(--room,62svh));overflow-y:auto}
   #top.all #tList{max-height:none;overflow:visible}
   
   #dMore{all:unset;box-sizing:border-box;display:block;width:100%;min-height:28px;padding:6px 0 0;border-top:1px solid var(--rule);font-size:13px;color:var(--accent2);cursor:pointer}
@@ -378,7 +385,7 @@ a{color:inherit}
   #detail.full #dMore::after{content:" ▴"}
   #detail.full #dMore{margin-top:12px}
   #detail:not(.full) #dLine,#detail:not(.full) #dMixCap,#detail:not(.full) #dMix,#detail:not(.full) #dKey{display:none}
-  #detail.full{max-height:70vh;overflow-y:auto}
+  #detail.full{max-height:70vh;max-height:min(70svh,var(--room,70svh));overflow-y:auto}
   #detail{top:auto;left:0;right:0;bottom:136px;width:auto;padding:10px 16px 8px;transform:translateY(18px);border-top:1px solid var(--rule);border-radius:var(--r) var(--r) 0 0}
   .has-sel #bal,.has-sel #meas{display:none}
   
@@ -416,10 +423,13 @@ a{color:inherit}
   html,body{height:auto;overflow:auto}
   html{scroll-padding-top:56px}
   body{padding-top:44px}
+  
+  body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
   #dir{position:static}
   #mapbox{position:relative;height:max(260px,70vh);overflow:hidden}
   #gl,#labels,#loading{position:absolute}
   #gl{touch-action:pan-y}
+  #ybars,#yslide{touch-action:pan-y}
   #years{position:static;width:auto;padding:10px 16px 4px;border-top:1px solid var(--rule)}
   #ybars{height:44px;gap:1px}
   #yslide{height:24px;margin-top:0}
@@ -438,23 +448,39 @@ a{color:inherit}
     display:grid;grid-template-columns:auto auto;justify-content:start;align-items:end}
   #scope,#bal,#meas,#prodBox{grid-column:1/-1}
   
-  #detail{max-height:calc(100vh - 68px - 12px);overflow-y:auto}
+  #detail{max-height:calc(100vh - 68px - 12px);max-height:calc(100svh - 68px - 12px);overflow-y:auto}
 }
 @media (prefers-reduced-motion:reduce){
   #ybars i,#detail,#dMix i,#dir > button,#yslide .fill,#yslide .knob{transition:none}
 }
 </style>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://sametapaydin.github.io/tr/panolar/dis-ticaret-haritasi/">
-<link rel="alternate" hreflang="tr" href="https://sametapaydin.github.io/tr/panolar/dis-ticaret-haritasi/">
-<link rel="alternate" hreflang="en" href="https://sametapaydin.github.io/en/dashboards/foreign-trade-map/">
-<link rel="alternate" hreflang="x-default" href="https://sametapaydin.github.io/tr/panolar/dis-ticaret-haritasi/">
+<meta name="theme-color" content="#ffffff">
+<script>try{if(localStorage.getItem('trr-theme')==='dark')document.querySelector('meta[name="theme-color"]').setAttribute('content','#0e1012')}catch(e){}</script><link rel="canonical" href="https://sametapaydin.github.io/tr/panolar/dis-ticaret-haritasi/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Makro Risk Akademi">
+<meta property="og:title" content="Türkiye’nin dış ticaret haritası · Makro Risk Akademi">
+<meta property="og:description" content="Türkiye kime ne satıyor, kimden ne alıyor: partnere ve ürün grubuna göre.">
+<meta property="og:url" content="https://sametapaydin.github.io/tr/panolar/dis-ticaret-haritasi/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://sametapaydin.github.io/assets/img/share-tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Makro Risk Akademi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/css/tokens.css" as="style">
+<link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/shell.css">
 <link rel="stylesheet" href="/assets/css/dash.css">
-<link rel="icon" href="/assets/img/favicon-ipc.ico">
+<link rel="icon" href="/assets/img/favicon-ipc.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon-ipc.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body>
 
+<a class="mra skip" href="#main" lang="tr">İçeriğe geçin</a>
 <header class="mra sb" lang="tr" data-hd>
   <div class="sb-left">
     <a class="sb-brand" href="/tr/">
@@ -464,7 +490,6 @@ a{color:inherit}
     <span class="sb-pg"><span aria-hidden="true">/</span> Türkiye’nin dış ticaret haritası</span>
   </div>
   <nav class="sb-nav" aria-label="Site">
-    <span class="nav-pill" aria-hidden="true"></span>
     <a href="/tr/">Ana sayfa</a><a href="/tr/panolar/" aria-current="page">Veri panoları</a><a href="/tr/program/">Jeopolitik Risk Akademisi</a><a href="/tr/biz-kimiz/">Biz kimiz</a><a href="/tr/iletisim/">İletişim</a>
   </nav>
   <div class="sb-utils">
@@ -482,7 +507,7 @@ a{color:inherit}
 
 </div>
 <script>(function(){var r=document.querySelector('.sb-row'),s=document.documentElement.style,h=-1;function m(){var n=r.offsetHeight;if(n!==h){var f=h<0;h=n;s.setProperty('--map-row',n+'px');if(!f)dispatchEvent(new Event('resize'))}}m();if(window.ResizeObserver)new ResizeObserver(m).observe(r)})()</script>
-<script src="/assets/js/site.js?v=c7514eabf4" defer></script>
+<script src="/assets/js/site.js?v=9031a1708c" defer></script>
 
 <noscript><p class="mra sb-noscript" lang="tr">Bu pano JavaScript ile çalışır. Tarayıcınızda JavaScript’i açın ya da <a href="/tr/panolar/">panoların listesine</a> ve <a href="/tr/panolar/yontem/">yöntem sayfasına</a> bakın.</p></noscript>
 
@@ -492,13 +517,13 @@ a{color:inherit}
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Temayı değiştirin">◐</button>
 </header>
 
-<main>
+<main id="main">
 <h1 class="sr">Türkiye’nin dış ticaret haritası</h1>
 <div id="dir" role="group" aria-label="Yön">
-  <p id="scope"></p>
+  <p id="scope"><span class="pl">&nbsp;</span></p>
   <button type="button" data-d="exp" aria-pressed="true"><span class="k">İhracat</span><span class="n" id="nExp">–</span></button>
   <button type="button" data-d="imp" aria-pressed="false"><span class="k">İthalat</span><span class="n" id="nImp">–</span></button>
-  <p id="bal"></p>
+  <p id="bal"><b class="hold">&nbsp;</b></p>
   <div id="meas" role="group" aria-label="Ölçü"></div>
   <div id="prodBox"><label for="prod">Ürün grubu</label><select id="prod"></select></div>
 </div>
@@ -507,7 +532,7 @@ a{color:inherit}
 <p id="kbd" class="sr" aria-live="polite"></p>
 <div id="labels" aria-hidden="true"><svg id="lks"></svg></div>
 <div id="fade" aria-hidden="true"></div>
-<div id="loading">Harita yükleniyor</div>
+<div id="loading" role="status">Harita yükleniyor</div>
 </div>
 
 <section id="years" aria-label="Yıl">
@@ -619,7 +644,7 @@ a{color:inherit}
   const FULL = years.reduce((k, y, i) => part(i) ? k : i, 0);  
   const yLab = (i = yi) => years[i] + (part(i) ? ' (' + part(i) + ')' : '');
   let yi = years.indexOf(+qs.get('y')); if (yi < 0) yi = FULL;
-  let sel = null, hover = null, hoverK = null;   
+  let sel = null, hover = null, hoverK = null, tipOff = null;   
   let litK = null;                                
   
   let prod = data.order.includes(qs.get('p')) ? qs.get('p') : null;
@@ -764,11 +789,11 @@ a{color:inherit}
   const THEMES = {
     light: { bg: 0xffffff, sea: 0xffffff, cls: ['#a3b2c5', '#7e96b5', '#5a7aa4', '#375e93', '#104281'], neutral: '#e1e3e5', none: '#e9ebec', lid: '#e3e6ea',
       line: [0xffffff, 0.9], sel: 0x0b0b0b,
-      tr: [0x3a3631, 0x000000], trLine: [0xffffff, 0.75], halo: false, arc: [0x55534f, 0.8], arcSel: 0x0b0b0b, hair: '#ffffff', mute: '#ffffff',
+      tr: [0x3a3631, 0x000000], trLine: [0xffffff, 0.75], arc: [0x55534f, 0.8], arcSel: 0x0b0b0b, hair: '#ffffff', mute: '#ffffff',
       hemi: [0xffffff, 0x9a9a95, 0.78], sun: 0.3, sunCol: 0xffffff, hover: 0x101010 },
     dark: { bg: 0x0e1012, sea: 0x0e1012, cls: ['#34465f', '#476081', '#5b7ca4', '#7098c9', '#86b6ef'], neutral: '#1b1f26', none: '#14171c', lid: '#3a3e46',
       line: [0x050506, 0.6], sel: 0xf5f5f2,
-      tr: [0xcfcac0, 0x24221e], trLine: [0xffffff, 0.55], halo: true, arc: [0xcfccc3, 0.85], arcSel: 0xf5f5f2, hair: '#0e1012', mute: '#2c3038',
+      tr: [0xcfcac0, 0x24221e], trLine: [0xffffff, 0.55], arc: [0xcfccc3, 0.85], arcSel: 0xf5f5f2, hair: '#0e1012', mute: '#2c3038',
       hemi: [0xe4e9f2, 0x0b0b0d, 0.52], sun: 0.6, sunCol: 0xfff4e6, hover: 0x1c1c1c }
   };
   
@@ -864,19 +889,6 @@ a{color:inherit}
   const TR = C['792'];
   TR.mesh.scale.z = BASE + 0.25;
   TR.lines.material = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
-  
-  let halo;
-  {
-    const cv = document.createElement('canvas'); cv.width = cv.height = 128;
-    const g2 = cv.getContext('2d'), gr = g2.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(255,248,232,0.2)'); gr.addColorStop(0.4, 'rgba(255,246,228,0.08)'); gr.addColorStop(1, 'rgba(255,246,228,0)');
-    g2.fillStyle = gr; g2.fillRect(0, 0, 128, 128);
-    halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
-      map: new THREE.CanvasTexture(cv), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false }));
-    halo.rotation.x = -Math.PI / 2; halo.scale.set(TR.size * 2.4, TR.size * 1.9, 1);
-    halo.position.set(TR.ax, TR.mesh.scale.z + 0.02, TR.az); halo.renderOrder = 1;
-    scene.add(halo);
-  }
   const partners = Object.values(C).filter(c => !c.tr);
   
   const dmax = d3.max(partners, c => Math.hypot(c.ax - TR.ax, c.az - TR.az));
@@ -1038,12 +1050,15 @@ a{color:inherit}
   const cam = { tx: 0, tz: 0, dist: 150, az: 0, el: 0.75, ox: 0, oy: 0 };
   let W = canvas.clientWidth || innerWidth, H = canvas.clientHeight || innerHeight;
   const TANV = Math.tan(THREE.MathUtils.degToRad(FOV) / 2);
+  
+  function setRoom(px) { $('detail').style.setProperty('--room', px + 'px'); $('top').style.setProperty('--room', px + 'px'); }
   function freeRect(withDetail) {
     const panel = withDetail ? $('detail') : $('top');       
     if (stacked()) return { x: 0, y: 0, w: W, h: H };        
     if (narrow()) {
       const top = $('dir').getBoundingClientRect().bottom + 4, yt = $('years').getBoundingClientRect().top;
       $('detail').style.bottom = $('top').style.bottom = (H - yt) + 'px';
+      setRoom(yt - $('dir').getBoundingClientRect().top - 4);
       const bottom = panel ? yt - panel.offsetHeight : yt;
       return { x: 0, y: top, w: W, h: Math.max(160, bottom - top) };
     }
@@ -1418,6 +1433,8 @@ a{color:inherit}
   }
   function paintNote() {
     
+    try { history.replaceState(null, '', srcHref(data.src) + location.hash); } catch (e) {}
+    
     const other = data.src === 'tuik' ? 'baci' : 'tuik';
     const sw = `Kaynak: <span class="sw"><span class="on">${SRCN[data.src]}</span> ` +
       `<a class="go" href="${srcHref(other)}">${other === 'tuik' ? "TÜİK’e geçin" : "BACI’ye geçin"}</a> ` +
@@ -1440,10 +1457,14 @@ a{color:inherit}
   
   function fitNote() {
     
-    $('years').style.bottom = narrow() ? '' : ($('note').offsetHeight + 30) + 'px';
-    $('years').style.paddingBottom = sheets() ? ($('note').offsetHeight + 16) + 'px' : '';
+    $('years').style.bottom = narrow() ? '' : 'calc(' + ($('note').offsetHeight + 30) + 'px + env(safe-area-inset-bottom, 0px))';
+    $('years').style.paddingBottom = sheets() ? 'calc(' + ($('note').offsetHeight + 16) + 'px + env(safe-area-inset-bottom, 0px))' : '';
     
-    if (sheets()) $('detail').style.bottom = $('top').style.bottom = (innerHeight - $('years').getBoundingClientRect().top) + 'px';
+    if (sheets()) {
+      const yt = $('years').getBoundingClientRect().top;
+      $('detail').style.bottom = $('top').style.bottom = (innerHeight - yt) + 'px';
+      setRoom(yt - $('dir').getBoundingClientRect().top - 4);
+    }
   }
   
   
@@ -1484,7 +1505,7 @@ a{color:inherit}
     const rows = tAll ? list.map((id, i) => [id, i]).filter(([id]) => !q || fold(data.byId[id].n).split(/[\s,.()\-]+/).some(w => w.startsWith(q))) : list.slice(0, 10).map((id, i) => [id, i]);
     const row = id => C[id] ? `<li data-id="${id}"><button type="button" class="row"><em>`
       : `<li class="ns" data-id="${id}" title="${data.byId[id].info || 'Haritada yok'}"><div class="row"><em>`;
-    $('tList').innerHTML = rows.length ? rows.map(([id, i]) => `${row(id)}${i + 1}</em><span>${data.byId[id].n}${C[id] ? '' : '<small>haritada yok</small>'}</span>${cells(id)}<i><u style="width:${(mv(id) / mx * 100).toFixed(1)}%"></u></i>${C[id] ? '</button>' : '</div>'}</li>`).join('')
+    $('tList').innerHTML = rows.length ? rows.map(([id, i]) => `${row(id)}${i + 1}</em><span${C[id] ? ` title="${data.byId[id].n}"` : ''}>${data.byId[id].n}${C[id] ? '' : '<small>haritada yok</small>'}</span>${cells(id)}<i><u style="width:${(mv(id) / mx * 100).toFixed(1)}%"></u></i>${C[id] ? '</button>' : '</div>'}</li>`).join('')
       : '<li class="none">Bu adla bir partner yok</li>';
     $('tMore').textContent = tAll ? "İlk 10’a dönün" : `Tüm partnerler (${list.length})`;
     $('tMore').setAttribute('aria-expanded', String(tAll));
@@ -1726,12 +1747,12 @@ a{color:inherit}
     if (e.key === 'Escape') { e.stopPropagation(); $('tQ').value = ''; fillTop(); }
   });
   
-  let lDrag = false;
+  let lDrag = null;
   const lineYear = x => { const r = $('dSvg').getBoundingClientRect(); return THREE.MathUtils.clamp(Math.round((x - r.left) / r.width * LAST), 0, LAST); };
-  $('dSvg').addEventListener('pointerdown', e => { lDrag = true; $('dSvg').setPointerCapture(e.pointerId); toYear(lineYear(e.clientX), false); e.preventDefault(); });
-  $('dSvg').addEventListener('pointermove', e => { lineHover(lineYear(e.clientX)); if (lDrag) toYear(lineYear(e.clientX), true); });
-  $('dSvg').addEventListener('pointerleave', () => { if (!lDrag) lineHover(null); });
-  ['pointerup', 'pointercancel'].forEach(t => $('dSvg').addEventListener(t, e => { lDrag = false; if (e.pointerType !== 'mouse') lineHover(null); }));
+  $('dSvg').addEventListener('pointerdown', e => { if (lDrag != null) return; lDrag = e.pointerId; $('dSvg').setPointerCapture(e.pointerId); toYear(lineYear(e.clientX), false); e.preventDefault(); });
+  $('dSvg').addEventListener('pointermove', e => { if (lDrag != null && e.pointerId !== lDrag) return; lineHover(lineYear(e.clientX)); if (lDrag != null) toYear(lineYear(e.clientX), true); });
+  $('dSvg').addEventListener('pointerleave', () => { if (lDrag == null) lineHover(null); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => $('dSvg').addEventListener(t, e => { if (e.pointerId !== lDrag) return; lDrag = null; if (e.pointerType !== 'mouse') lineHover(null); }));
   
   const pickGroup = k => { setProduct(k === prod ? null : k); const li = $('dKey').querySelector(`[data-k="${k}"]`); if (li && document.activeElement && document.activeElement.closest('#dKey')) li.focus(); };
   ['dKey', 'dMix'].forEach(n => $(n).addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t) pickGroup(t.dataset.k); }));
@@ -1753,16 +1774,35 @@ a{color:inherit}
     if (!sel && !userMoved) requestAnimationFrame(() => glide(defaultView(), 1.1));      
   }));
   
-  let yDrag = false;
+  let yDrag = null;
   const yAt = x => { const r = ybars.getBoundingClientRect(); return THREE.MathUtils.clamp(Math.floor((x - r.left) / r.width * years.length), 0, LAST); };
   const toYear = (i, fast) => { if (i !== yi) setData(dir, i, { d: fast ? 0.45 : 0.7, spread: fast ? 0.12 : 0.22, arcDelay: fast ? 0.05 : 0.2 }); };
-  ybars.addEventListener('pointerdown', e => { yDrag = true; ybars.setPointerCapture(e.pointerId); toYear(yAt(e.clientX), false); e.preventDefault(); });
-  ybars.addEventListener('pointermove', e => { if (yDrag) toYear(yAt(e.clientX), true); });
-  ['pointerup', 'pointercancel'].forEach(t => ybars.addEventListener(t, () => { yDrag = false; }));
   
-  yslide.addEventListener('pointerdown', e => { yDrag = true; yslide.setPointerCapture(e.pointerId); yslide.classList.add('drag'); toYear(yAt(e.clientX), false); e.preventDefault(); yslide.focus(); });
-  yslide.addEventListener('pointermove', e => { if (yDrag) toYear(yAt(e.clientX), true); });
-  ['pointerup', 'pointercancel'].forEach(t => yslide.addEventListener(t, () => { yDrag = false; yslide.classList.remove('drag'); }));
+  let yWait = null;
+  const yHold = (el, e) => { if (e.pointerType !== 'touch' || !stacked()) return false; yWait = { el, id: e.pointerId, x: e.clientX, y: e.clientY, far: 0 }; return true; };
+  const yWaitMove = e => {
+    if (!yWait || e.pointerId !== yWait.id) return false;
+    const dx = e.clientX - yWait.x, dy = e.clientY - yWait.y; yWait.far = Math.max(yWait.far, Math.hypot(dx, dy));
+    if (Math.abs(dx) >= 8 && Math.abs(dx) > Math.abs(dy)) { const el = yWait.el; yWait = null; (el === ybars ? barsDown : slideDown)(e); }
+    return true;
+  };
+  const yWaitEnd = e => {
+    if (!yWait || e.pointerId !== yWait.id) return false;
+    const tap = e.type === 'pointerup' && yWait.far < 10 && Math.hypot(e.clientX - yWait.x, e.clientY - yWait.y) < 10, el = yWait.el; yWait = null;
+    if (tap) { toYear(yAt(e.clientX), false); if (el === yslide) yslide.focus(); }
+    return true;
+  };
+  const barsDown = e => { yDrag = e.pointerId; ybars.setPointerCapture(e.pointerId); toYear(yAt(e.clientX), false); };
+  const slideDown = e => { yDrag = e.pointerId; yslide.setPointerCapture(e.pointerId); yslide.classList.add('drag'); toYear(yAt(e.clientX), false); yslide.focus(); };
+  ybars.addEventListener('pointerdown', e => { if (yDrag != null || yWait) return; if (yHold(ybars, e)) return; barsDown(e); e.preventDefault(); });
+  ybars.addEventListener('pointermove', e => { if (yWaitMove(e)) return; if (e.pointerId === yDrag) toYear(yAt(e.clientX), true); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => ybars.addEventListener(t, e => { if (e.type === 'lostpointercapture' && e.target !== ybars) return; if (yWaitEnd(e)) return; if (e.pointerId === yDrag) yDrag = null; }));
+  
+  yslide.addEventListener('pointerdown', e => { if (yDrag != null || yWait) return; if (yHold(yslide, e)) return; slideDown(e); e.preventDefault(); });
+  yslide.addEventListener('pointermove', e => { if (yWaitMove(e)) return; if (e.pointerId === yDrag) toYear(yAt(e.clientX), true); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => yslide.addEventListener(t, e => { if (e.type === 'lostpointercapture' && e.target !== yslide) return; if (yWaitEnd(e)) return; if (e.pointerId === yDrag) { yDrag = null; yslide.classList.remove('drag'); } }));
+  
+  addEventListener('blur', () => { yDrag = lDrag = yWait = null; yslide.classList.remove('drag'); });
   yslide.addEventListener('keydown', e => {
     const k = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
     const i = k ? yi + k : e.key === 'Home' ? 0 : e.key === 'End' ? LAST : null;
@@ -1778,7 +1818,8 @@ a{color:inherit}
     $('dMore').textContent = on ? 'Daha az gösterin' : `Ürün grupları ve ${years[0]}–${years[LAST]} seyri`;
     if (sel) { fillDetail(); requestAnimationFrame(() => glide(viewFor(sel), 0.6)); }
   });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('method').open) select(null); });
+  
+  addEventListener('keydown', e => { if (e.key !== 'Escape' || $('method').open) return; if (sel) select(null); else if (hover) { tipOff = hover; tip.classList.remove('on'); } });
   
   $('note').addEventListener('click', e => { if (e.target.id === 'mOpen') $('method').showModal(); });
   $('method').querySelector('.x').addEventListener('click', () => $('method').close());
@@ -1843,31 +1884,34 @@ a{color:inherit}
     if (hoverK !== k) { hoverK = k; lightLayer(k); }
     if (hover !== id) {
       if (hover && C[hover]) C[hover].mat.emissive.setHex(0x000000);
-      hover = id;
+      hover = id; tipOff = null;
       if (hover) C[hover].mat.emissive.setHex(TH.hover);
       canvas.classList.toggle('hot', !!hover);
       invalidate();
     }
-    if (hover) {
+    if (hover && hover !== tipOff) {
       if (k) {
         const s = data.mixOf(hover, dir, yi)[k];
         tip.innerHTML = `<b>${data.families[k].n}</b>${C[hover].n} · ${s < 0.005 ? '%0,5 altı' : pct(s)} · ${fmt(data.byId[hover].m[dir][FI(k)][yi])}`;
       } else tip.innerHTML = `<b>${C[hover].n}</b>${meas === 's' ? mText(hover) + ' · ' : ''}${fmt(val(hover))}`;
       const tw = tip.offsetWidth, th = tip.offsetHeight;
-      const tx = x + 16 + tw > W - 8 ? x - tw - 14 : x + 16, ty = Math.max(52, y - th - 10);
+      
+      const tx = Math.max(8, x + 16 + tw > W - 8 ? x - tw - 14 : x + 16), ty = y - th - 10 < 52 ? y + 18 : y - th - 10;
       tip.style.transform = `translate(${tx}px,${ty}px)`;
       tip.classList.add('on');
     } else tip.classList.remove('on');
   }
   let down = null, userMoved = false;
   canvas.addEventListener('pointerdown', e => {
+    if (down) return;                               
     down = { x: e.clientX, y: e.clientY, tx: cam.tx, tz: cam.tz, moved: false, id: e.pointerId };
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', e => {
     if (down) {
+      if (e.pointerId !== down.id) return;
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
-      if (!down.moved && Math.hypot(dx, dy) > 6) { down.moved = true; if (camTween) camTween.kill(); canvas.classList.add('drag'); setHover(null); }
+      if (!down.moved && Math.hypot(dx, dy) > 6) { down.moved = true; if (camTween) camTween.kill(); down.tx = cam.tx; down.tz = cam.tz; canvas.classList.add('drag'); setHover(null); }
       if (down.moved) {
         const upp = 2 * cam.dist * TANV / H, ca = Math.cos(cam.az), sa = Math.sin(cam.az);
         const gx = -dx * upp, gz = -dy * upp / Math.sin(cam.el);
@@ -1880,13 +1924,14 @@ a{color:inherit}
     if (HOVER && e.pointerType === 'mouse') { const h = pickHit(e.clientX, e.clientY); setHover(h && h.object.userData.id, e.clientX, e.clientY, layerOf(h)); }
   });
   canvas.addEventListener('pointerup', e => {
-    if (!down) return;
+    if (!down || e.pointerId !== down.id) return;
     const was = down; down = null; canvas.classList.remove('drag');
     if (was.moved) return;
     const id = pick(e.clientX, e.clientY);
     select(id && id !== '792' ? id : null);
   });
-  canvas.addEventListener('pointercancel', () => { down = null; canvas.classList.remove('drag'); });
+  const dropPan = e => { if (down && (e.type === 'blur' || e.pointerId === down.id)) { down = null; canvas.classList.remove('drag'); } };
+  ['pointercancel', 'lostpointercapture'].forEach(t => canvas.addEventListener(t, dropPan)); addEventListener('blur', dropPan);
   canvas.addEventListener('pointerleave', () => { if (!down) setHover(null); });
   canvas.addEventListener('wheel', e => {
     if (stacked()) return;                          
@@ -1916,7 +1961,6 @@ a{color:inherit}
     lineMat.color.setHex(TH.line[0]); lineMat.opacity = TH.line[1]; lineSel.color.setHex(TH.sel);
     TR.mat.color.setHex(TH.tr[0]); TR.mat.emissive.setHex(TH.tr[1]);
     TR.lines.material.color.setHex(TH.trLine[0]); TR.lines.material.opacity = TH.trLine[1];
-    halo.visible = TH.halo;
     arcMat.color.setHex(TH.arc[0]); arcMat.opacity = TH.arc[1]; arcSelMat.color.setHex(TH.arcSel);
     paintLayerMats();
     if (hover) setHover(null);
@@ -1955,7 +1999,8 @@ a{color:inherit}
   if (data.src === 'baci') setTimeout(() => loadShare().then(() => { if (sel) fillDetail(); }).catch(() => {}), REDUCE ? 0 : 1200);
   const qc = qs.get('c');
   if (qc && data.byId[qc]) setTimeout(() => select(qc, { d: 1.6 }), REDUCE ? 0 : 500);
-})();
+
+})().catch(() => { document.getElementById('loading').textContent = 'Harita yüklenemedi'; });
 </script>
 
 <div class="mra consent" lang="tr" id="consent" role="region" aria-labelledby="consent-h">

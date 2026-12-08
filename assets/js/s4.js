@@ -291,7 +291,7 @@
   }
 
   var S = { cam: null, i: 0, mode: 'hold', move: null, holdLeft: HOLD };
-  var ovIn = null, ovOut = null, raf = 0, last = 0, suspended = false, paused = false, dirty = true, fx = 0;
+  var ovIn = null, ovOut = null, raf = 0, last = 0, suspended = false, paused = false, held = false, dirty = true, fx = 0;
 
   function makeMove(from, to) {
     var t = T(), theta = Math.acos(clamp(dot(from, to), -1, 1)) / rad;
@@ -329,7 +329,7 @@
   function busy() { return S.mode === 'move' || (ovIn && ovIn.t < 1) || (ovOut && ovOut.a > 0) || S.mode === 'hold'; }
   function tick(ts) {
     raf = 0;
-    if (suspended || paused) return;
+    if (suspended || paused || held) return;
     var dt = last ? Math.min(100, ts - last) : 16; last = ts;
     var t = T() * 1000;
     if (S.mode === 'move') {
@@ -350,13 +350,19 @@
       dirty = true;
     }
     if (dirty) { frame(S.cam, ovIn, ovOut); dirty = false; }
-    if (busy()) raf = requestAnimationFrame(tick); else last = 0;
+    if (busy()) { if (!raf) raf = requestAnimationFrame(tick); } else last = 0;
   }
-  function kick() { if (!raf && !suspended && !paused) { raf = requestAnimationFrame(tick); } }
+  function kick() { if (!raf && !suspended && !paused && !held) { raf = requestAnimationFrame(tick); } }
 
   function setSuspended(v) { suspended = v; if (!v) { last = 0; dirty = true; kick(); } }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { setSuspended(!es[0].isIntersecting); }).observe(ground);
   document.addEventListener('visibilitychange', function () { setSuspended(document.hidden); });
+
+  var capList = hero.querySelector('.s4-caps');
+  if (capList) {
+    capList.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+    capList.addEventListener('pointerleave', function () { if (held) { held = false; last = 0; dirty = true; kick(); } });
+  }
 
   function redraw() { readColours(); baseKey = null; dirty = true; if (!raf) frame(S.cam, ovIn, ovOut); }
   new MutationObserver(redraw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });

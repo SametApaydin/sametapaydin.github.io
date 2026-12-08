@@ -190,11 +190,11 @@ svg text{font-family:var(--body)}
 .axis text{font-size:11px;fill:var(--ink3)}
 .axis line,.axis path{stroke:var(--rule2)}
 .dot{cursor:pointer}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink3);font-size:14px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;padding:0 16px;text-align:center;color:var(--ink3);font-size:14px}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 @media (max-width:900px){
-  html,body{overflow-x:hidden}
+  html,body{overflow-x:hidden;overflow-x:clip}
   .top{padding:0 16px;gap:10px}
   .top .name{display:none}
   .theme-toggle{margin-left:auto}
@@ -210,27 +210,51 @@ svg text{font-family:var(--body)}
   .head .def{max-width:none}
   .stagebar{display:contents}
   .mlegend{position:absolute;z-index:3;bottom:6px;left:10px;max-width:calc(100% - 20px)}
-  .skey{display:none}
+  .skey{left:16px;bottom:76px}
   .switches{position:absolute;z-index:3;top:6px;left:12px;right:12px;gap:4px 12px;flex-wrap:wrap;justify-content:flex-end}
-  .card{position:fixed;left:0;right:0;bottom:58px;z-index:30;border-radius:var(--r) var(--r) 0 0;max-height:min(40vh,380px);overflow:auto;box-shadow:0 -6px 24px rgba(0,0,0,.14)}
+  .card{position:fixed;left:0;right:0;bottom:58px;z-index:30;border-radius:var(--r) var(--r) 0 0;max-height:min(40vh,380px);max-height:min(40svh,380px);overflow:auto;box-shadow:0 -6px 24px rgba(0,0,0,.14)}
   
   .app.slim .band{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--bg);transition:none}
   .app > .rankT{order:4;padding:14px 16px 6px}
   body:has(.app.slim){padding-bottom:58px}
   .foot{padding:8px 16px;height:auto;white-space:normal;flex-wrap:wrap}
+  
+  .app:has(#loading) .meas{min-height:32px}
+  .app:has(#loading) .head{min-height:101px}
+  .app:has(#loading) .side>.rankT{display:none}
 }
+
+@media (max-width:422px){.app:has(#loading) .head{min-height:126px}}
+
+@media (max-width:759px){.stage{height:calc(min(62vw,520px) + 44px);min-height:364px}.mlegend{bottom:50px}.stage:has(.skey:empty) .mlegend{bottom:6px}.skey{display:flex;align-items:flex-end;gap:10px;bottom:6px}.skey .t{margin:0}}
 </style>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://sametapaydin.github.io/en/dashboards/world-risk-map/">
-<link rel="alternate" hreflang="tr" href="https://sametapaydin.github.io/tr/panolar/dunya-risk-haritasi/">
-<link rel="alternate" hreflang="en" href="https://sametapaydin.github.io/en/dashboards/world-risk-map/">
-<link rel="alternate" hreflang="x-default" href="https://sametapaydin.github.io/tr/panolar/dunya-risk-haritasi/">
+<meta name="theme-color" content="#ffffff">
+<script>try{if(localStorage.getItem('trr-theme')==='dark')document.querySelector('meta[name="theme-color"]').setAttribute('content','#0e1012')}catch(e){}</script><link rel="canonical" href="https://sametapaydin.github.io/tr/panolar/dunya-risk-haritasi/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Macro Risk Academy">
+<meta property="og:title" content="World trade risk map · Macro Risk Academy">
+<meta property="og:description" content="Import and export risk of 87 economies, the world median and Türkiye’s rank.">
+<meta property="og:url" content="https://sametapaydin.github.io/tr/panolar/dunya-risk-haritasi/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://sametapaydin.github.io/assets/img/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Macro Risk Academy">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/css/tokens.css" as="style">
+<link rel="preload" href="/assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/shell.css">
 <link rel="stylesheet" href="/assets/css/dash.css">
-<link rel="icon" href="/assets/img/favicon-ipc.ico">
+<link rel="icon" href="/assets/img/favicon-ipc.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon-ipc.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body>
 
+<a class="mra skip" href="#main" lang="en">Skip to content</a>
 <header class="mra sb" lang="en" data-hd>
   <div class="sb-left">
     <a class="sb-brand" href="/en/">
@@ -240,7 +264,6 @@ svg text{font-family:var(--body)}
     <span class="sb-pg"><span aria-hidden="true">/</span> World trade risk map</span>
   </div>
   <nav class="sb-nav" aria-label="Site">
-    <span class="nav-pill" aria-hidden="true"></span>
     <a href="/en/">Home</a><a href="/en/dashboards/" aria-current="page">Data dashboards</a><a href="/en/programme/">Geopolitical Risk Academy</a><a href="/en/who-we-are/">Who we are</a><a href="/en/contact/">Contact</a>
   </nav>
   <div class="sb-utils">
@@ -258,7 +281,7 @@ svg text{font-family:var(--body)}
 <aside class="mra sb-note" lang="en" aria-label="In Turkish for now" data-note><p>This dashboard is in Turkish; the English version is in preparation.</p><button type="button" data-note-close aria-label="Close"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button></aside>
 </div>
 <script>(function(){var r=document.querySelector('.sb-row'),s=document.documentElement.style,h=-1;function m(){var n=r.offsetHeight;if(n!==h){var f=h<0;h=n;s.setProperty('--map-row',n+'px');if(!f)dispatchEvent(new Event('resize'))}}m();if(window.ResizeObserver)new ResizeObserver(m).observe(r)})()</script>
-<script src="/assets/js/site.js?v=c7514eabf4" defer></script>
+<script src="/assets/js/site.js?v=9031a1708c" defer></script>
 
 <noscript><p class="mra sb-noscript" lang="en">This dashboard needs JavaScript. Turn it on in your browser, or see <a href="/en/dashboards/">the list of dashboards</a> and <a href="/en/dashboards/method/">the method page</a>.</p></noscript>
 
@@ -269,7 +292,7 @@ svg text{font-family:var(--body)}
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 1a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
   </button>
 </header>
-<main class="app">
+<main id="main" class="app">
   <h1 class="sr">Dünya ticaret riski haritası</h1>
   <aside class="side">
     <div class="meas" id="meas" role="group" aria-label="Ölçü"></div>
@@ -284,7 +307,7 @@ svg text{font-family:var(--body)}
     </div>
     <div class="skey" id="skey" aria-hidden="true"></div>
     <svg id="stageSvg" role="img" aria-label="87 ekonominin dünya haritası; aynı veri klavyeyle sıralı listede"></svg>
-    <div class="loading" id="loading">Harita yükleniyor</div>
+    <div class="loading" id="loading" role="status">Harita yükleniyor</div>
   </div>
   <div class="band" id="band">
     <div class="bandL">
@@ -312,6 +335,9 @@ svg text{font-family:var(--body)}
   
   
   const D = window.RISK, T5 = window.RISK5, NSRC = 5;
+  const FAIL = 'Harita yüklenemedi; bağlantıyı denetleyip sayfayı yenileyin';
+  
+  if (!window.d3 || !D || !T5) { document.getElementById('loading').textContent = FAIL; return; }
   
   
   D.eco.forEach(e => {
@@ -367,6 +393,20 @@ svg text{font-family:var(--body)}
   
   
   const ramp = (m = st.m) => PAL[theme][m.startsWith('cn') ? 'cn' : m.startsWith('us') ? 'us' : m === 'exp' ? 'exp' : 'ramp'], orbCol = o => PAL[theme].orb[o];
+  
+  
+  
+  const lum = c => { const k = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, { r, g, b } = d3.rgb(c).clamp(); return .2126 * k(r) + .7152 * k(g) + .0722 * k(b); };
+  const rims = {};
+  function rim(fill) {
+    const key = theme + fill; if (key in rims) return rims[key];
+    const land = lum(getComputedStyle(document.documentElement).getPropertyValue('--land').trim()) + .05, c = d3.lab(fill), up = theme === 'dark';
+    const cr = () => up ? (lum(c) + .05) / land : land / (lum(c) + .05);
+    if (cr() >= 3) return rims[key] = null;
+    while (cr() < 3.1 && c.l > 0 && c.l < 100) c.l += up ? .5 : -.5;
+    return rims[key] = c.formatHex();
+  }
+  const sw = c => `background:${c}` + (rim(c) ? `;box-shadow:inset 0 0 0 1px ${rim(c)}` : '');
   const ORB = { c: 'Çin', u: 'ABD', e: 'AB beşlisi', o: 'Diğer' };
   const ORB_T = { e: 'Almanya, Fransa, İtalya, İspanya veya Hollanda' };
   const ORB_ORDER = ['c', 'u', 'e', 'o'];
@@ -514,19 +554,21 @@ svg text{font-family:var(--body)}
     h += `<br><span class="m">${YEARS[y]} · ${bill[0]} ${bill[1] != null ? fbn(bill[1]) : 'veri yok'}${e.small ? ' · küçük ekonomi' : ''}</span>`;
     tip.innerHTML = h; tip.style.opacity = 1; moveTip(ev);
   }
+  
   function moveTip(ev) {
-    const w = tip.offsetWidth, x = ev.clientX + 14 + w > innerWidth ? ev.clientX - w - 14 : ev.clientX + 14;
-    tip.style.left = x + 'px'; tip.style.top = (ev.clientY + 14) + 'px';
+    const w = tip.offsetWidth, h = tip.offsetHeight, x = ev.clientX + 14 + w > innerWidth ? ev.clientX - w - 14 : ev.clientX + 14;
+    tip.style.left = Math.max(4, Math.min(x, innerWidth - w - 4)) + 'px';
+    tip.style.top = (ev.clientY + 14 + h > innerHeight - 4 ? ev.clientY - h - 14 : ev.clientY + 14) + 'px';
   }
   const hideTip = () => { tip.style.opacity = 0; };
 
   
+  
   function rollTo(el, to, fmt) {
-    const from = +el.dataset.v;
-    el.dataset.v = to;
-    if (reduced || !isFinite(from) || from === to) { el.textContent = fmt(to); return; }
+    const from = parseFloat(el.dataset.v);  
+    if (reduced || !isFinite(from) || from === to) { d3.select(el).interrupt(); el.dataset.v = to; el.textContent = fmt(to); return; }
     d3.select(el).transition().duration(450).ease(d3.easeCubicOut)
-      .tween('n', () => { const i = d3.interpolateNumber(from, to); return t => { el.textContent = fmt(i(t)); }; });
+      .tween('n', () => { const i = d3.interpolateNumber(from, to); return t => { const v = i(t); el.dataset.v = v; el.textContent = fmt(v); }; });
   }
   function renderMeasures() {
     const box = $('#meas');
@@ -562,18 +604,18 @@ svg text{font-family:var(--body)}
     
     const lg = $('#legend');
     let row = '';
-    if (M[st.m].cat) for (const o of ORB_ORDER) row += `<span class="sw cat"><i style="background:${orbCol(o)}"></i>${ORB[o]}</span>`;
+    if (M[st.m].cat) for (const o of ORB_ORDER) row += `<span class="sw cat"><i style="${sw(orbCol(o))}"></i>${ORB[o]}</span>`;
     else if (M[st.m].duo) {
       
       
       const vs = D.eco.filter(visible).map(e => val(e)).filter(v => v != null), nC = vs.filter(v => v > 0).length, nU = vs.filter(v => v < 0).length, nE = vs.length - nC - nU;
-      row += `<span class="sw cat"><i style="background:${orbCol('c')}"></i>Çin’in payı daha yüksek: ${nC}</span><span class="sw cat"><i style="background:${orbCol('u')}"></i>ABD’nin payı daha yüksek: ${nU}</span>`
-        + (nE ? `<span class="sw cat"><i style="background:${orbCol('o')}"></i>eşit: ${nE}</span>` : '')
+      row += `<span class="sw cat"><i style="${sw(orbCol('c'))}"></i>Çin’in payı daha yüksek: ${nC}</span><span class="sw cat"><i style="${sw(orbCol('u'))}"></i>ABD’nin payı daha yüksek: ${nU}</span>`
+        + (nE ? `<span class="sw cat"><i style="${sw(orbCol('o'))}"></i>eşit: ${nE}</span>` : '')
         + `<span class="sw cat"><i style="background:var(--nodata)"></i>Çin ve ABD (kendi payı yok)</span>`;
     }
     else {
       const br = M[st.m].breaks, f = M[st.m].pct ? (v => '%' + v) : (v => v);
-      ramp().forEach((c, i) => { row += `<span class="sw"><i style="background:${c}"></i>${i === 0 ? '< ' + f(br[0]) : f(br[i - 1]) + '+'}</span>`; });
+      ramp().forEach((c, i) => { row += `<span class="sw"><i style="${sw(c)}"></i>${i === 0 ? '< ' + f(br[0]) : f(br[i - 1]) + '+'}</span>`; });
     }
     const empty = D.eco.filter(e => visible(e) && YEARS.some((_, i) => val(e, st.m, i) == null));
     const ndc = M[st.m].cat || M[st.m].duo ? 'sw cat nd' : 'sw nd';
@@ -955,16 +997,35 @@ svg text{font-family:var(--body)}
   }
   function wireBand() {
     const tr = $('#track');
-    let drag = false, raf = 0, want = null;
+    let drag = null, raf = 0, want = null;          
+    let wait = null;                                
     const idx = ev => { const r = tr.getBoundingClientRect(), B = band; return Math.max(0, Math.min(NY - 1, Math.floor((ev.clientX - r.left - B.m.l) / B.step))); };
     const go = i => { want = i; if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (want !== st.yi) { st.yi = want; update(false); } }); };
-    tr.addEventListener('pointerdown', ev => { if (ev.button) return; setPlay(false); drag = true; tr.classList.add('drag'); tr.setPointerCapture(ev.pointerId); go(idx(ev)); ev.preventDefault(); tr.focus({ preventScroll: true }); });
+    const grab = ev => { setPlay(false); drag = ev.pointerId; tr.classList.add('drag'); tr.setPointerCapture(ev.pointerId); go(idx(ev)); tr.focus({ preventScroll: true }); };
+    tr.addEventListener('pointerdown', ev => {
+      if (ev.button || drag != null || wait) return;
+      if (ev.pointerType === 'touch') { wait = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, far: 0 }; return; }
+      grab(ev); ev.preventDefault();
+    });
     tr.addEventListener('pointermove', ev => {
-      if (drag) return go(idx(ev));
+      if (wait && ev.pointerId === wait.id) {
+        const dx = ev.clientX - wait.x, dy = ev.clientY - wait.y; wait.far = Math.max(wait.far, Math.hypot(dx, dy));
+        if (Math.abs(dx) >= 8 && Math.abs(dx) > Math.abs(dy)) { wait = null; grab(ev); }
+        return;
+      }
+      if (drag != null) { if (ev.pointerId === drag) go(idx(ev)); return; }
       if (ev.pointerType === 'mouse') { const i = idx(ev); if (i !== band.hover) { band.hover = i; moveBand(); } }
     });
-    const end = () => { drag = false; tr.classList.remove('drag'); };
-    tr.addEventListener('pointerup', end); tr.addEventListener('pointercancel', end);
+    const end = ev => {
+      if (ev.type === 'lostpointercapture' && ev.target !== tr) return;
+      if (wait && (ev.type === 'blur' || ev.pointerId === wait.id)) {
+        const tap = ev.type === 'pointerup' && wait.far < 10 && Math.hypot(ev.clientX - wait.x, ev.clientY - wait.y) < 10; wait = null;
+        if (tap) { setPlay(false); go(idx(ev)); tr.focus({ preventScroll: true }); }
+        return;
+      }
+      if (ev.type !== 'blur' && ev.pointerId !== drag) return; drag = null; tr.classList.remove('drag');
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => tr.addEventListener(t, end)); addEventListener('blur', end);
     tr.addEventListener('pointerleave', () => { if (band.hover != null) { band.hover = null; moveBand(); } });
     tr.addEventListener('keydown', ev => {
       const s = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -5, PageUp: 5 }[ev.key];
@@ -985,17 +1046,18 @@ svg text{font-family:var(--body)}
     '480': [57.55, -20.25], '446': [113.55, 22.17], '344': [114.17, 22.32], '702': [103.82, 1.35] };
   const LANES = { c: .3, u: .48, e: .66, o: .84 };
   let world;
+  const coarse = matchMedia('(pointer: coarse)');
   const Map_ = {
     async mount(svg, w, h) {
       if (!world) world = await d3.json('/assets/vendor/world-atlas-2.0.2-countries-50m.json');
       svg.selectAll('*').remove();
-      Object.assign(this, { w, h, cache: {}, first: true, lastView: null });
+      Object.assign(this, { w, h, svgNode: svg.node(), cache: {}, first: true, lastView: null });
       const phone = w < 760;
       const frame = { type: 'MultiPoint', coordinates: [[-170, -55], [180, -55], [-170, 80], [180, 80], [0, -55], [0, 80], [-100, 80], [100, 80], [60, 80],
         [-168, 0], [179, 0], [-168, 30], [179, 30], [-168, -30], [179, -30]] };
       
       const tight = w < 600 && innerWidth <= 900;
-      const proj = d3.geoEqualEarth().fitExtent([[10, tight ? 58 : 46], [w - 10, h - (tight ? 66 : innerWidth <= 900 ? 44 : 8)]], frame);
+      const proj = d3.geoEqualEarth().fitExtent([[10, tight ? 58 : 46], [w - 10, h - (tight ? 110 : innerWidth <= 900 ? (phone ? 88 : 44) : 8)]], frame);
       const defs = svg.append('defs');
       defs.append('pattern').attr('id', 'nd').attr('width', 5).attr('height', 5).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)')
         .append('rect').attr('width', 2).attr('height', 5).attr('fill', 'var(--nodata)');
@@ -1043,6 +1105,15 @@ svg text{font-family:var(--body)}
     enter(ev, e) {
       if (quiet) return;
       if (this.hovered !== e.c) { this.hover(e.c); showTip(ev, e); } else moveTip(ev);
+    },
+    
+    
+    near(ev) {
+      if (!this.pos) return null;
+      const [x, y] = d3.pointer(ev, this.svgNode), reach = ev.pointerType === 'touch' || (!ev.pointerType && coarse.matches) ? 22 : 12;
+      let best = null, bd = reach;
+      this.pos.forEach((p, c) => { const d = Math.hypot(p.x - x, p.y - y); if (p.r < reach && d <= bd) { bd = d; best = c; } });
+      return best == null ? null : this.nodes.find(n => n.e.c === best).e;
     },
     
     rOf(d, yi) { const v = (expSide() ? d.e.xb : d.e.ib)[yi]; return v == null ? 4 : Math.max(3.5, this.rs(v)); },
@@ -1186,8 +1257,9 @@ svg text{font-family:var(--body)}
       
       
       const idCol = M[st.m].cat && st.sel && !toRank;
-      this.dots.attr('fill', d => idCol && partners.has(d.e.c) && d.e.c !== st.sel ? orbCol(orbOf(d.e.c)) : colour(d.e) || (na(d.e) ? 'var(--nodata)' : 'url(#nd)')).style('pointer-events', d => P(d) ? null : 'none')
-        .attr('stroke', d => d.e.c === TR ? 'var(--ink)' : 'var(--bg)').attr('stroke-width', d => d.e.c === TR ? 2.25 : 1);
+      const col = d => idCol && partners.has(d.e.c) && d.e.c !== st.sel ? orbCol(orbOf(d.e.c)) : colour(d.e);
+      this.dots.attr('fill', d => col(d) || (na(d.e) ? 'var(--nodata)' : 'url(#nd)')).style('pointer-events', d => P(d) ? null : 'none')
+        .attr('stroke', d => d.e.c === TR ? 'var(--ink)' : col(d) && rim(col(d)) || 'var(--bg)').attr('stroke-width', d => d.e.c === TR ? 2.25 : col(d) && rim(col(d)) ? 1.5 : 1);
       this.dots.filter(d => d.e.c === TR).raise();
       if (go && this.lastView !== null && this.lastView !== st.view) {
         
@@ -1398,14 +1470,25 @@ svg text{font-family:var(--body)}
     $('#vSwitch').onclick = () => { st.view = st.view === 'map' ? 'rank' : 'map'; update(true); };
     $('#hSwitch').onclick = () => { st.hide = !st.hide; update(true); };
     svg.on('click', ev => { if (ev.target === svg.node()) select(null); });
+    
+    let ringed = null;
+    const ring = ev => {
+      if (ev.target.classList.contains('dot')) { ringed = null; return; }
+      const e = Map_.near(ev);
+      if (e) { ringed = e.c; ev.stopImmediatePropagation(); if (ev.type === 'click') select(st.sel === e.c ? null : e.c); else Map_.enter(ev, e); }
+      else if (ringed != null) { ringed = null; Map_.hover(null); hideTip(); }
+    };
+    ['pointerenter', 'pointermove', 'click'].forEach(t => svg.node().addEventListener(t, ring, true));
+    svg.node().addEventListener('pointerleave', () => { if (ringed != null) { ringed = null; Map_.hover(null); hideTip(); } });
     wireBand();
-    addEventListener('keydown', ev => { if (ev.key === 'Escape' && st.sel) select(null, true); });
+    
+    addEventListener('keydown', ev => { if (ev.key === 'Escape') { if (st.sel) select(null, true); else hideTip(); } });
     let t, last = [w, h];
     new ResizeObserver(() => { size(); clearTimeout(t); t = setTimeout(async () => { [w, h] = size(); if (w === last[0] && h === last[1]) return; last = [w, h]; await Map_.mount(svg, w, h); update(false); }, 120); }).observe(stage);
     new ResizeObserver(() => drawBand()).observe($('#track'));
     update(false);
     if (st.sel) announce();
-  }).catch(() => { $('#loading').textContent = 'Harita yüklenemedi; bağlantıyı denetleyip sayfayı yenileyin'; });
+  }).catch(() => { $('#loading').textContent = FAIL; });
 })();
 </script>
 

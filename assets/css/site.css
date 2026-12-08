@@ -6,6 +6,8 @@ main{display:block}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
 .measure{max-width:var(--measure)}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
+h4,h5,h6{text-wrap-style:balance}
+p,li,dd,figcaption,blockquote{text-wrap-style:pretty}
 h1{font-size:clamp(2rem,1.2rem + 3vw,3.5rem);margin-top:2.5rem}
 h2{font-size:1.5rem;margin-top:2.2rem}
 h3{font-size:1.25rem;margin-top:1.6rem}

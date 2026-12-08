@@ -20,9 +20,9 @@
 .hat-bead{fill:var(--ink)}
 .hat-dot{fill:var(--ink);opacity:.62}
 
-.hat-txt h3{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.25;letter-spacing:-.012em}
+.hat-txt h3{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.25;letter-spacing:0}
 .hat-txt p{margin:.25rem 0 0;font-size:.9375rem;line-height:1.4;color:var(--ink2);max-width:22em}
-.hat-disc{list-style:none;margin:0;padding:0;font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.012em}
+.hat-disc{list-style:none;margin:0;padding:0;font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:0}
 .hat-disc li+li{position:relative;margin-top:.4rem;padding-top:.4rem}
 .hat-disc li+li::before{content:"";position:absolute;left:0;top:0;width:1.05em;height:1px;background:var(--ink);opacity:calc(.5*var(--hat-bar,1))}
 .hat-txt .hat-disc+p{margin-top:.7rem}

@@ -59,7 +59,7 @@
     }
     function paint(now) {
       if (!x) return;
-      var T = calm ? 0 : (now - t00) / 1000, sp = calm ? 1 : start ? clamp((now - start) / 2600, 0, 1) : 0, i, n, q, ti, px, py;
+      var T = calm ? 0 : ((start ? Math.min(now, start + REST) : now) - t00) / 1000, sp = calm ? 1 : start ? clamp((now - start) / 2600, 0, 1) : 0, i, n, q, ti, px, py;
       ptr.f += ((ptr.on ? 1 : 0) - ptr.f) * .12;
       x.clearRect(0, 0, W, H);
       for (i = 0; i < noise.length; i++) {
@@ -73,14 +73,15 @@
         dot(x, q[0], q[1], n.s * (.9 + .6 * ti), (n.a + (1 - n.a) * ti) * (ti < 1 ? edge(q[0], q[1]) * (1 - ti) + ti : 1), 0);
       }
     }
-    function loop(now) { raf = 0; paint(now); if (vis && !d.hidden && !calm) raf = requestAnimationFrame(loop); }
+    var REST = 4500;
+    function loop(now) { raf = 0; paint(now); if (vis && !d.hidden && !calm && (!start || now < start + REST || ptr.on || ptr.f > .01)) raf = requestAnimationFrame(loop); }
     function go() { if (!raf) raf = requestAnimationFrame(loop); }
     redrawHero = go;
     new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis) { if (!start) start = performance.now() + 350; go(); } }, { threshold: .15 }).observe(box);
     d.addEventListener('visibilitychange', function () { if (!d.hidden && vis) go(); });
     var hero = box.closest('.pg-hero');
-    hero.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.on = true; });
-    hero.addEventListener('pointerleave', function () { ptr.on = false; });
+    hero.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.on = true; go(); });
+    hero.addEventListener('pointerleave', function () { ptr.on = false; go(); });
     if (window.ResizeObserver) { var w0 = 0, h0 = 0; new ResizeObserver(function () { var r = box.getBoundingClientRect(); if (Math.abs(r.width - w0) > 1 || Math.abs(r.height - h0) > 1) { w0 = r.width; h0 = r.height; build(); } }).observe(box); }
     else build();
   })();
@@ -300,9 +301,10 @@
     P.counted = true;
     P.nums.forEach(function (el, j) {
       var to = +el.getAttribute('data-n'), a = from ? from[j] : 0;
+      cancelAnimationFrame(el.pgRaf);
       if (instant || calm || a === to) { el.textContent = to; return; }
       var t0 = performance.now(), dur = 520 + 60 * Math.abs(to - a);
-      (function step(now) { var t = clamp((now - t0) / dur, 0, 1); el.textContent = Math.round(a + (to - a) * out(t)); if (t < 1) requestAnimationFrame(step); })(t0);
+      (function step(now) { var t = clamp((now - t0) / dur, 0, 1); el.textContent = Math.round(a + (to - a) * out(t)); if (t < 1) el.pgRaf = requestAnimationFrame(step); })(t0);
     });
   }
   function placeTab(now) {
@@ -325,7 +327,7 @@
     if (was && P.mods[prev.on] && P.mods[prev.on].getAttribute('data-fig') === was.getAttribute('data-fig')) keep = prev.on;
     pick(P, wide.matches ? keep : -1, { instant: o.instant, keep: true });
     if (!o.instant) {
-      count(P, prev && prev.counted ? prev.nums.map(function (el) { return +el.getAttribute('data-n'); }) : null);
+      count(P, prev && prev.counted ? prev.nums.map(function (el) { return +el.textContent; }) : null);
       if (!calm) { P.el.classList.remove('pg-enter'); P.el.offsetWidth; P.el.classList.add('pg-enter'); }
       if (history.replaceState) history.replaceState(null, '', '#' + P.id);
     }

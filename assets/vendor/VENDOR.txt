@@ -1,6 +1,18 @@
 Third-party files used by this site, served from here so that visitors' browsers contact no outside host.
-Unchanged from their publishers' releases.
+Unchanged from their publishers' releases (checked against the publishers' copies on December 8, 2026).
 
-- d3 7.9.0 (ISC), topojson-client 3.1.0 (ISC), world-atlas 2.0.2 countries-50m (ISC), three.js r128 (MIT)
-- gsap 3.12.5 (GreenSock standard licence; see gsap.com/licensing)
-- flag-icons 7.2.3 (MIT), flags/4x3 only
+In this folder
+- d3 7.9.0 (d3-7.9.0.min.js). Copyright 2010-2023 Mike Bostock. ISC licence, LICENSE-d3.txt
+- topojson-client 3.1.0 (topojson-client-3.1.0.min.js). Copyright 2012-2019 Michael Bostock. ISC licence, LICENSE-topojson-client.txt
+- world-atlas 2.0.2 countries-50m (world-atlas-2.0.2-countries-50m.json). Copyright 2013-2019 Michael Bostock. ISC licence,
+  LICENSE-world-atlas.txt. The shapes are Natural Earth's 1:50m country boundaries (version 4.1.0), in the public domain.
+- three.js r128 (three-r128.min.js). Copyright 2010-2021 three.js authors. MIT licence, LICENSE-three.txt
+- GSAP 3.12.5 (gsap-3.12.5.min.js). Copyright 2024 GreenSock. Standard "No Charge" GSAP License, now granted by Webflow:
+  https://gsap.com/standard-license. Not an open-source licence; the notice at the head of the file stays as published.
+- flag-icons 7.2.3, 4x3 set only (flags/). Copyright 2013 Panayiotis Lipiridis. MIT licence, flags/LICENSE-flag-icons.txt
+
+Elsewhere on the site
+- The home page globe (land dots and Türkiye's outline) is computed once from world-atlas 2.0.2 above.
+- Fonts in ../fonts/: Instrument Sans (Copyright 2022 The Instrument Sans Project Authors) and Source Serif 4
+  (Copyright 2014 The Source Serif 4 Project Authors), SIL Open Font License 1.1, subset to Latin and Latin Extended.
+  Licence texts beside them: InstrumentSans-LICENSE.txt, OFL-SourceSerif4.txt
