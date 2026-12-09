@@ -196,6 +196,20 @@
       for (j = 1; j <= 16; j++) { u = j / 17; o.push([X[2] + (X[4] - X[2]) * u, y - b * 3.6 - Math.sin(u * Math.PI) * H * .36, b * .5, .5, 0]); }
       return o;
     },
+    mega: function (W, H, b) {
+      var o = [], mx = W * .07, n = 26, k, i, u, y, R = rng(7);
+      function at(k, u) { return H * (.8 - k * .17) - H * (.12 + k * .05) * (u * u * (3 - 2 * u)); }
+      for (k = 0; k < 3; k++) for (i = 0; i < n; i++) {
+        u = i / (n - 1);
+        o.push([mx + u * (W - 2 * mx), at(k, u), i === n - 1 ? b * 1.6 : b * .85, .35 + .55 * u, i === n - 1 ? 1 : 0]);
+      }
+      for (i = 0; i < 42; i++) {
+        k = i % 3; u = Math.pow(R(), 1.6) * .62;
+        y = at(k, u) + (R() - .5) * H * .2 * (1 - u / .62);
+        o.push([mx + u * (W - 2 * mx), y, b * .55, .5 * (1 - u / .62) + .08, 0]);
+      }
+      return o;
+    },
     shock: function (W, H, b) {
       var o = [], mx = W * .07, i, u;
       for (i = 0; i < 14; i++) o.push([mx + i * (W * .36 - mx) / 13, H * .36 + Math.sin(i * 1.7) * H * .008, b, .9, 0]);
@@ -274,6 +288,7 @@
   var tabs = [].slice.call(page.querySelectorAll('.pg-tabs [role=tab]')), tpill = page.querySelector('.pg-tabs-pill'), curT = -1;
 
   function movePill(P, now) {
+    if (!P.pill) return;
     var li = P.mods[P.on], s = P.pill.style;
     if (!li || !wide.matches) { s.opacity = 0; return; }
     if (now) s.transition = 'none';
@@ -281,6 +296,7 @@
     if (now) { P.pill.offsetWidth; s.transition = ''; }
   }
   function pick(P, i, o) {
+    if (!P.mods.length) return;
     o = o || {};
     var w = wide.matches;
     if (!w && !o.keep && i === P.on) i = -1;
@@ -325,7 +341,7 @@
     if (prev && prev.stages) prev.stages.classList.remove('is-in');
     var keep = 0, was = prev && prev.mods[prev.on];
     if (was && P.mods[prev.on] && P.mods[prev.on].getAttribute('data-fig') === was.getAttribute('data-fig')) keep = prev.on;
-    pick(P, wide.matches ? keep : -1, { instant: o.instant, keep: true });
+    if (P.mods.length) pick(P, wide.matches ? keep : -1, { instant: o.instant, keep: true });
     if (!o.instant) {
       count(P, prev && prev.counted ? prev.nums.map(function (el) { return +el.textContent; }) : null);
       if (!calm) { P.el.classList.remove('pg-enter'); P.el.offsetWidth; P.el.classList.add('pg-enter'); }
@@ -349,7 +365,8 @@
         e.preventDefault(); btns[to].focus();
       });
     });
-    new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting && !P.counted) count(P, null); }, { threshold: .6 }).observe(P.el.querySelector('.pg-counts'));
+    var pc = P.el.querySelector('.pg-counts');
+    if (pc) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting && !P.counted) count(P, null); }, { threshold: .6 }).observe(pc);
     if (P.stages) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) P.stages.classList.add('is-in'); }, { threshold: .5 }).observe(P.stages);
     if (!calm) P.nums.forEach(function (el) { el.textContent = '0'; });
   });

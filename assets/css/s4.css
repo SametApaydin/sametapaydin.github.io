@@ -44,13 +44,18 @@ main .num,.s4-fig{font-variant-numeric:tabular-nums lining-nums}
 .s4-arc{display:none}
 .s4-js .s4-arc{display:block;float:right;width:100%;shape-margin:1.5rem}
 .s4-js .s4-col{padding-bottom:1rem}
-.s4-js .s4-flow .s4-h1,.s4-js .s4-flow .s4-defs p{max-width:none;text-wrap:wrap;text-align:justify;text-align-last:left;hyphens:auto}
+.s4-js .s4-flow .s4-defs p{max-width:none;text-wrap:wrap;text-align:justify;text-align-last:left;hyphens:auto}
+.s4-js .s4-flow .s4-h1{max-width:none;text-wrap:balance;text-align:left;hyphens:none}  
 .s4-h1{font-size:clamp(1.5rem,1.05rem + 1vw,1.75rem);font-weight:500;line-height:1.18;letter-spacing:-.024em;margin:0;max-width:24em;text-wrap:pretty}
 
+.s4-sub{font-size:1.125rem;line-height:1.45;color:var(--ink2);margin:.75rem 0 0;max-width:30em;text-wrap:pretty}
 .s4-defs{margin-top:clamp(1.25rem,3.5vh,2.5rem)}
 .s4-defs h2{font-size:1.0625rem;font-weight:600;line-height:1.25;letter-spacing:0;margin:0 0 .3rem}
 .s4-defs p{font-size:.9375rem;line-height:1.55;color:var(--ink2);margin:0 0 clamp(1rem,2.4vh,1.5rem);max-width:33em}
 .s4-defs p:last-child{margin-bottom:0}
+.s4-defs p.s4-item{margin-bottom:.6rem}.s4-defs p.s4-item:last-child{margin-bottom:0}
+.s4-item strong{font-weight:600;color:var(--ink)}
+.s4-defs h2.s4-hl{margin-bottom:.7rem}
 
 .s4-panel{position:absolute;z-index:1;right:var(--edge);top:calc(var(--s4-hh) - clamp(1.25rem,3vh,2rem));transform:translateY(-100%);width:14.75rem;text-align:right;--veil:color-mix(in srgb,var(--bg) 62%,transparent);background:var(--veil);box-shadow:0 0 18px 14px var(--veil)}
 
@@ -171,6 +176,7 @@ main:has(.s4-hero)+.ft{margin-top:clamp(3.5rem,9vh,6rem);padding-top:0}
   .s4-js .s4-arc{display:none}
   .s4-h1,.s4-caps,.s4-defs{padding-left:var(--gutter);padding-right:var(--gutter)}
   .s4-h1{order:1;padding-top:1.5rem;font-size:1.375rem;max-width:none}
+  .s4-sub{order:1;padding:0 var(--gutter);font-size:1rem;max-width:none}
   .s4-ground{order:2;position:relative;bottom:auto;height:min(86vw,540px);margin:.75rem 0 .25rem}
   .home .s4-ground{left:auto;right:auto;margin-left:var(--gutter);margin-right:var(--gutter)}
   .s4-caps{order:4}

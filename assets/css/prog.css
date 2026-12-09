@@ -30,6 +30,7 @@ html:not(.pg-js) .pg-track{padding-top:clamp(3rem,8vh,5rem)}
 .pg-th{font-size:clamp(1.5rem,1.2rem + .9vw,2rem);font-weight:500;line-height:1.1;letter-spacing:-.028em;margin:0 0 1rem}
 .pg-intro-t p{margin:0 0 .9rem;max-width:36em}
 .pg-intro-t p:last-child{margin-bottom:0}
+.pg-report .pg-intro-t{grid-column:1/-1}.pg-report .pg-intro-t p,.pg-report .pg-after p{max-width:none}
 .pg-intro-n{grid-column:8/13;min-width:0}
 .pg-counts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.25rem}
 .pg-counts li{display:flex;flex-direction:column;gap:.45rem;min-width:0}
@@ -45,6 +46,8 @@ html:not(.pg-js) .pg-track{padding-top:clamp(3rem,8vh,5rem)}
 .pg-stages li{position:relative;padding:1.45rem 0 0;min-width:0}
 .pg-stages li::before{content:"";position:absolute;z-index:1;left:0;top:0;width:9px;height:9px;background:var(--ink)}
 .pg-stage-k{display:block;font-size:.875rem;line-height:1.3;color:var(--ink2);margin:0 0 .25rem}
+.pg-stages-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg-after{margin-top:clamp(1.75rem,4vh,2.5rem)}.pg-after p{margin:0;max-width:36em;color:var(--ink2)}
 .pg-stage-t{display:block;font-size:1.0625rem;font-weight:500;line-height:1.3;letter-spacing:-.012em;max-width:19em;padding-right:1rem}
 
 .pg-mods{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s4-gap);align-items:start;margin-top:clamp(2.75rem,7vh,4.5rem)}
@@ -83,8 +86,10 @@ html:not(.pg-js) .pg-mods-l{grid-column:1/10}
 }
 
 .pg-apply{margin-top:clamp(3rem,8vh,5rem)}
+.pg-apply::before{content:"";display:block;height:1px;width:70%;margin:0 auto clamp(2.25rem,5vh,3rem);background:linear-gradient(90deg,transparent,var(--rule2) 50%,transparent)}
+@media (max-width:640px){.pg-apply::before{width:85%}}
 .pg-apply h2{font-size:1.5rem;font-weight:500;line-height:1.15;letter-spacing:-.024em;margin:0 0 .6rem}
-.pg-apply p{margin:0 0 .9rem;max-width:36em}
+.pg-apply p{margin:0 0 .9rem;max-width:none}
 .pg-apply p:last-child{margin:1.4rem 0 0}
 
 @media (prefers-reduced-motion:no-preference){
@@ -96,6 +101,7 @@ html:not(.pg-js) .pg-mods-l{grid-column:1/10}
   .pg-js .pg-stages.is-in li>span{opacity:1}
   .pg-js .pg-stages.is-in li:nth-child(2)::before,.pg-js .pg-stages.is-in li:nth-child(2)>span{transition-delay:calc(var(--t)*.36)}
   .pg-js .pg-stages.is-in li:nth-child(3)::before,.pg-js .pg-stages.is-in li:nth-child(3)>span{transition-delay:calc(var(--t)*.72)}
+  .pg-js .pg-stages.is-in li:nth-child(4)::before,.pg-js .pg-stages.is-in li:nth-child(4)>span{transition-delay:calc(var(--t)*1.08)}
   .pg-track.pg-enter{animation:pg-in calc(var(--t)*.3) var(--ease) both}
 }
 @keyframes pg-in{from{opacity:0}to{opacity:1}}
@@ -105,7 +111,7 @@ html:not(.pg-js) .pg-mods-l{grid-column:1/10}
   .pg-hero-f{min-height:0;height:11rem;margin-top:1.75rem}
   .pg-intro-n{margin-top:2rem}
   .pg-counts{max-width:30rem}
-  .pg-stages{grid-template-columns:minmax(0,1fr);row-gap:1.4rem}
+  .pg-stages,.pg-stages-4{grid-template-columns:minmax(0,1fr);row-gap:1.4rem}
   .pg-stages::before,.pg-stages::after{left:4px;right:auto;top:4px;bottom:1.4rem;width:1px;height:auto}
   .pg-stages::after{transform-origin:50% 0}
   .pg-stages li{padding:0 0 0 1.6rem}
