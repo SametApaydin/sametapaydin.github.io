@@ -6,7 +6,7 @@
 
 
 <!doctype html>
-<html data-theme="light" lang="tr">
+<html data-theme="light" lang="en">
 <head><script>try{localStorage.setItem('trr-lang','en')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -58,7 +58,7 @@ button{font:inherit}
 .cap .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
 .cap h1,.cap h2{font-family:var(--display);font-weight:600;line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
 .cap h1{font-size:clamp(36px,5.8vw,76px)}
-.cap h2{font-size:clamp(28px,3.7vw,46px)}
+.cap h2{font-size:clamp(26px,2.9vw,38px)}
 .cap p{margin:0;color:var(--ink2);font-size:clamp(15px,1.25vw,18px);max-width:29rem}
 .cap.center{left:50%;text-align:center;max-width:min(46rem,calc(100vw - 32px))}
 .cap.center p{margin:0 auto}
@@ -67,7 +67,7 @@ button{font:inherit}
 .counter .k{font-size:13px;color:var(--ink3);letter-spacing:.05em}
 .counter .v{font-size:clamp(44px,7vw,104px);font-weight:600;letter-spacing:-.035em;line-height:1}
 .counter .v.s{font-size:clamp(34px,4.8vw,68px)}
-.counter .u{font-size:clamp(16px,1.7vw,24px);color:var(--ink2);font-weight:500;letter-spacing:0;margin-left:5px}
+.counter .u{font-size:clamp(16px,1.7vw,24px);color:var(--ink2);font-weight:500;letter-spacing:0;margin-left:5px}.counter .u.p{margin-left:0;margin-right:2px}
 .counter .n{font-size:13px;color:var(--ink3);margin-top:6px}
 .counter .acc{color:var(--accent)}
 .counter .note{flex-basis:100%;font-size:13px;color:var(--ink3);margin-top:-6px}
@@ -80,7 +80,7 @@ button{font:inherit}
 @media (prefers-reduced-motion:reduce){.roll .dg,.roll .st{transition:none}}
 .c-mid{top:49vh;top:49svh}
 .counter.c-cls .v{font-size:clamp(34px,4.8vw,68px)}
-@media (min-width:1101px){.cap.wide{max-width:min(50rem,calc(100vw - 420px))}.cap.wide p{max-width:50rem}}
+@media (min-width:1101px){.cap.wide{max-width:min(72rem,calc(100vw - 480px))}.cap.wide p{max-width:none}}
 .c-low{bottom:8vh;bottom:8svh}
 
 #tip{position:absolute;left:0;top:0;z-index:5;max-width:260px;padding:9px 12px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--rule);box-shadow:0 6px 22px rgba(0,0,0,.10);font-size:13px;line-height:1.4;color:var(--ink2);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;font-variant-numeric:tabular-nums}
@@ -198,17 +198,21 @@ summary{cursor:pointer;color:var(--ink);font-family:var(--display);font-size:18p
 @media (max-width:700px) and (min-height:600px) and (max-height:780px){.exper button{height:46px}}
 
 @media (max-width:700px) and (max-height:780px),(max-width:1100px) and (max-height:560px){.cap.live p{display:none}}
+@media (max-width:379px){.cap:not(.center) p{display:none}} 
 </style>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<script>try{if(localStorage.getItem('trr-theme')==='dark')document.querySelector('meta[name="theme-color"]').setAttribute('content','#0e1012')}catch(e){}</script><link rel="canonical" href="https://sametapaydin.github.io/tr/panolar/savunma-ticareti/">
-
+<script>try{if(localStorage.getItem('trr-theme')==='dark')document.querySelector('meta[name="theme-color"]').setAttribute('content','#0e1012')}catch(e){}</script><link rel="canonical" href="https://sametapaydin.github.io/en/dashboards/defence-trade/">
+<link rel="alternate" hreflang="tr" href="https://sametapaydin.github.io/tr/panolar/savunma-ticareti/">
+<link rel="alternate" hreflang="en" href="https://sametapaydin.github.io/en/dashboards/defence-trade/">
+<link rel="alternate" hreflang="x-default" href="https://sametapaydin.github.io/tr/panolar/savunma-ticareti/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Macro Risk Academy">
 <meta property="og:title" content="Türkiye’s defense trade · Macro Risk Academy">
 <meta property="og:description" content="How Türkiye became an arms and drone exporter, in ten scenes.">
-<meta property="og:url" content="https://sametapaydin.github.io/tr/panolar/savunma-ticareti/">
+<meta property="og:url" content="https://sametapaydin.github.io/en/dashboards/defence-trade/">
 <meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:image" content="https://sametapaydin.github.io/assets/img/share-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -238,7 +242,7 @@ summary{cursor:pointer;color:var(--ink);font-family:var(--display);font-size:18p
     <a href="/en/">Home</a><a href="/en/dashboards/" aria-current="page">Data dashboards</a><a href="/en/programme/">Geopolitical Risk Training Program</a><a href="/en/who-we-are/">Who we are</a><a href="/en/contact/">Contact</a>
   </nav>
   <div class="sb-utils">
-    <span class="sb-notice">In Turkish for now</span>
+    
     <a class="sb-btn" href="/tr/panolar/savunma-ticareti/" hreflang="tr" lang="tr" data-lang="tr" title="Türkçeye geçin">TR</a>
     <button class="sb-btn" type="button" data-theme-toggle aria-label="Switch theme" data-l-light="Light theme" data-l-dark="Dark theme"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
     <button class="sb-btn" type="button" data-menu aria-controls="sb-more" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M2.5 6h13M2.5 12h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -249,7 +253,7 @@ summary{cursor:pointer;color:var(--ink);font-family:var(--display);font-size:18p
   </div>
 </header>
 
-<aside class="mra sb-note" lang="en" aria-label="In Turkish for now" data-note><p>This dashboard is in Turkish; the English version is in preparation.</p><button type="button" data-note-close aria-label="Close"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button></aside>
+
 
 <script src="/assets/js/site.js?v=953b2825b4" defer></script>
 
@@ -259,7 +263,7 @@ summary{cursor:pointer;color:var(--ink);font-family:var(--display);font-size:18p
 <div class="top"><span class="brand">IPM, Savunma</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Temayı değiştirin">◐</button></div>
 
 <main id="main">
-<noscript><div style="max-width:40rem;margin:18vh auto;padding:0 16px"><h1 style="font-family:var(--display)">Alıcıdan satıcıya</h1><p>Türkiye’nin savunma ticareti, 1995–2025. Bu sayfadaki grafikler kaydırmayla ilerler ve JavaScript gerektirir; lütfen tarayıcınızda JavaScript’i açın.</p></div></noscript>
+<noscript><div style="max-width:40rem;margin:18vh auto;padding:0 16px"><h1 style="font-family:var(--display)">İthalatçıdan ihracatçıya</h1><p>Türkiye’nin konvansiyonel silah sistemleri ithalatı ve ihracatı, 1995–2025. Bu sayfadaki grafikler kaydırmayla ilerler ve JavaScript gerektirir; lütfen tarayıcınızda JavaScript’i açın.</p></div></noscript>
 <div id="track">
   <div id="stage">
     <canvas id="cv" role="img" aria-label="Grafik"></canvas>
@@ -287,40 +291,58 @@ const DATA = {"built":"12 Kasım 2026","milexYears":[1995,2025],"tivYears":[1992
 (function(){
 "use strict";
 
-const nf=(v,d=0)=>v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+const LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='tr')return q;return localStorage.getItem('trr-lang')==='en'?'en':'tr';}catch(e){return 'tr';}})(),EN=LANG==='en',tx=(a,b)=>EN?b:a;
+const nf=(v,d=0)=>v.toLocaleString(EN?'en-US':'tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const sstep=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
 const frac=v=>v-Math.floor(v);
 const rad=Math.PI/180;
-const cap1=s=>s.charAt(0).toLocaleUpperCase('tr-TR')+s.slice(1);
+const cap1=s=>s.charAt(0).toLocaleUpperCase(EN?'en-US':'tr-TR')+s.slice(1);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let CSS={};const css=v=>CSS[v]||(CSS[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim());
-const mlr=v=>nf(v/1000,1)+' mlr $';
-const money=v=>v>=1000?nf(v/1000,2)+' mlr $':nf(v,v<100?1:0)+' mn $';
+const bnS=s=>EN?'$'+s+'bn':s+' mlr $',mnS=s=>EN?'$'+s+'m':s+' mn $',pc=s=>EN?s+'%':'%'+s; 
+const ordE=n=>n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+const rkS=n=>EN?ordE(n):n+'.'; 
+const mlr=v=>bnS(nf(v/1000,1));
+const money=v=>v>=1000?bnS(nf(v/1000,2)):mnS(nf(v,v<100?1:0));
 const tiv=v=>nf(v)+' TIV';
 
 const UNIT={0:['ı',0,0],1:['e',0,0],2:['i',1,0],3:['ü',0,1],4:['ö',0,1],5:['e',0,1],6:['ı',1,0],7:['i',1,0],8:['i',0,0],9:['u',0,0]};
 const TENS={1:['o',0,0],2:['i',1,0],3:['u',0,0],4:['ı',0,1],5:['i',1,0],6:['ı',0,1],7:['i',0,1],8:['e',0,0],9:['a',0,0]};
 function lastWord(str){const d=String(str).replace(/[^0-9,]/g,'');const [ip,dp]=d.split(',');const t=dp&&+dp?dp:ip.replace(/\./g,'');
   const n=+t;if(!n)return UNIT[0];if(n%10)return UNIT[n%10];if(n%100)return TENS[(n%100)/10];if(n%1000)return ['ü',0,0];if(n%1e6)return ['i',0,0];return ['o',0,0];}
-function sfx(str,kind){const [v,endV,hard]=lastWord(str),back='aıou'.includes(v);let x;
+function sfx(str,kind){if(EN)return str;const [v,endV,hard]=lastWord(str),back='aıou'.includes(v);let x;
   if(kind==='loc')x=(hard?'t':'d')+(back?'a':'e');else if(kind==='abl')x=(hard?'t':'d')+(back?'a':'e')+'n';
   else if(kind==='dat')x=(endV?'y':'')+(back?'a':'e');else x=(endV?'s':'')+({a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'}[v]);
   return str+"’"+x;}
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 
+
+if(EN){const EK={AZE:'Azerbaijan',ARG:'Argentina',AUS:'Australia',AUT:'Austria',BEL:'Belgium',BIH:'Bosnia and Herzegovina',BRA:'Brazil',BGR:'Bulgaria',BLR:'Belarus',CAN:'Canada',LKA:'Sri Lanka',COL:'Colombia',HRV:'Croatia',CYP:'Cyprus',CZE:'Czechia',DNK:'Denmark',EST:'Estonia',FIN:'Finland',FRA:'France',DEU:'Germany',GRC:'Greece',HKG:'Hong Kong',HUN:'Hungary',IDN:'Indonesia',IRN:'Iran',ISR:'Israel',ITA:'Italy',CIV:'Côte d’Ivoire',JPN:'Japan',KOR:'South Korea',LBN:'Lebanon',LBR:'Liberia',LTU:'Lithuania',LUX:'Luxembourg',MWI:'Malawi',MEX:'Mexico',S19:'Taiwan',NLD:'Netherlands',NOR:'Norway',PAK:'Pakistan',PER:'Peru',PHL:'Philippines',POL:'Poland',PRT:'Portugal',QAT:'Qatar',ROU:'Romania',VCT:'St. Vincent',SAU:'Saudi Arabia',SRB:'Serbia',IND:'India',SGP:'Singapore',SVK:'Slovakia',SVN:'Slovenia',ZAF:'South Africa',ZA1:'South Africa',ESP:'Spain',SUR:'Suriname',SWE:'Sweden',CHE:'Switzerland',SYR:'Syria',THA:'Thailand',ARE:'UAE',UKR:'Ukraine',EGY:'Egypt',GBR:'United Kingdom',SCG:'Serbia and Montenegro',ZMB:'Zambia',MYS:'Malaysia',VNM:'Vietnam',
+  Turkiye:'Türkiye',"Cote d'Ivoire":'Côte d’Ivoire','Bosnia-Herzegovina':'Bosnia and Herzegovina','Viet Nam':'Vietnam','United States':'US','United Arab Emirates':'UAE'},en=k=>EK[k]||k;
+  const walk=(o,key)=>{if(Array.isArray(o)){o.forEach(v=>walk(v));return;}if(!o||typeof o!=='object')return;if(typeof o.tr==='string')o.tr=en(o.k||key);for(const kk in o)if(kk!=='tr'&&o[kk]&&typeof o[kk]==='object')walk(o[kk],kk);};
+  ['places','mx','c93','uavc'].forEach(k=>walk(DATA[k]));
+  const MO=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  DATA.built=DATA.built.replace(/^(\d+) (\S+) (\d+)$/,(m,d,mo,y)=>MO.includes(mo)?`${ME[MO.indexOf(mo)]} ${d}, ${y}`:m);}
+const THE=new Set(['US','UAE','United Kingdom','Netherlands','Philippines']),nmP=k=>EN&&THE.has(nm(k))?'the '+nm(k):nm(k); 
 const P=DATA.places, TRD=DATA.tr, M0=DATA.milexYears[0], T0=DATA.tivYears[0];
 const nm=k=>(P[k]&&P[k].tr)||k;
 const WINS=DATA.wins, RK=DATA.rank;
 const GROUPS=['aircraft','ships','missiles','armour','drone','other'];
 const GOF={aircraft:'aircraft',ships:'ships',missiles:'missiles',armour:'armour',drone:'drone',artillery:'other',sensors:'other',engines:'other',other:'other'};
 const GNAME={aircraft:'uçak ve helikopter',ships:'gemi',missiles:'füze ve torpido',armour:'zırhlı araç',drone:'İHA',other:'diğer'};
+const GPL={aircraft:'uçak ve helikopterler',ships:'gemiler',missiles:'füze ve torpidolar',armour:'zırhlı araçlar',drone:'İHA’lar',other:'diğer sistemler'}; 
+const GKEY={aircraft:'uçak ve helikopter',ships:'gemiler',missiles:'füze ve torpidolar',armour:'zırhlı araçlar',drone:'insansız hava araçları',other:'diğer sistemler'}; 
 const GNOTE={other:'topçu, radar ve sensör, motor'};
+if(EN){Object.assign(GNAME,{aircraft:'aircraft and helicopters',ships:'ships',missiles:'missiles and torpedoes',armour:'armored vehicles',drone:'drones',other:'other'});
+  Object.assign(GPL,{aircraft:'aircraft and helicopters',ships:'ships',missiles:'missiles and torpedoes',armour:'armored vehicles',drone:'drones',other:'other systems'});
+  Object.assign(GKEY,{aircraft:'aircraft and helicopters',ships:'ships',missiles:'missiles and torpedoes',armour:'armored vehicles',drone:'unmanned aerial vehicles',other:'other systems'});GNOTE.other='artillery, radars and sensors, engines';}
 const vec=(lon,lat)=>{const l=lon*rad,p=lat*rad;return [Math.cos(p)*Math.cos(l),Math.cos(p)*Math.sin(l),Math.sin(p)];};
 const TRV=vec(...TRD.ll);
 const PV={};for(const k in P)if(P[k].ll)PV[k]=vec(...P[k].ll);
@@ -350,7 +372,7 @@ const DY0=2019,DY1=2025,DU=DP.length,DB=Object.keys(BUY).length,DMAX=Math.max(..
 
 const IN0=Object.keys(DATA.inW).map(k=>[k,DATA.inW[k][0]]).filter(x=>x[1]>0&&PV[x[0]]).sort((a,b)=>b[1]-a[1]);
 const IN0T=IN0.reduce((s,x)=>s+x[1],0);
-const pct=v=>'%'+nf(v*100,0);
+const pct=v=>pc(nf(v*100,0));
 const CROSS=(()=>{for(let y=1996;y<=2025;y++)if(yr(TRD.exp,y,T0)>yr(TRD.imp,y,T0))return y;return null;})();
 const WYR=DATA.wins.map(w=>[+w.slice(0,4),+w.slice(5)]), CROSSW=WYR.findIndex(([a,b])=>wsum(TRD.exp,T0,a,b)>wsum(TRD.imp,T0,a,b)); 
 
@@ -363,22 +385,28 @@ const share=(y)=>{const i=y-M0;const a=Math.max(T0,y-4);
 const NC=DATA.newcust.map(w=>({lab:`${w.from}–${w.to}`,names:w.names.filter(k=>PV[k])}));
 
 
+const ORDW={1:'birinci',2:'ikinci',3:'üçüncü',4:'dördüncü',5:'beşinci',6:'altıncı',7:'yedinci',8:'sekizinci',9:'dokuzuncu',10:'onuncu'},ordw=n=>EN?(['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'][n]||ordE(n)):ORDW[n]||n+'.';
+const NUMW=['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'],numw=n=>EN?(['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n]||nf(n)):NUMW[n]||nf(n);
+const trn=bn=>EN?(bn>=1000?nf(bn/1000,2)+' trillion':nf(Math.round(bn))+' billion'):bn>=1000?`${Math.floor(bn/1000)} trilyon ${nf(Math.round(bn%1000))} milyar`:`${nf(Math.round(bn))} milyar`; 
+
+function wrapT(x,t,X,Y,maxW,lh){const ws=t.split(' ');let line='',n=0;for(const w of ws){const tt=line?line+' '+w:w;if(line&&x.measureText(tt).width>maxW){x.fillText(line,X,Y+n*lh);n++;line=w;}else line=tt;}if(line){x.fillText(line,X,Y+n*lh);n++;}return n;}
 const g0=TRD.g[0],g1=TRD.g[TRD.g.length-1];
 const S1=share(1995),S2=share(2025);
-const L={
-  chapters:['Giriş','Dünya','Harcama','Tedarikçiler','Dönüşüm','Ne alıp ne satıyor','Gümrük','İHA','İHA sınıfları','Yeni alıcılar','Sıralama','Keşfedin'],
+const L_TR={
+  chapters:['Giriş','Ölçü','Dünya','Harcama','Tedarikçiler','Dönüşüm','Ne alıp ne satıyor','Gümrük','İHA','İHA sınıfları','Yeni alıcılar','Sıralama','Keşfedin'],
   caps:[
-    {cls:'center',eyebrow:'Türkiye’nin savunma ticareti, 1995–2025',h1:'Alıcıdan satıcıya',p:'Otuz yılda silah alan bir ülkeden silah satan bir ülkeye.'},
-    {eyebrow:'Dünyadaki yeri',h:`Türkiye, dünya askerî harcamasının ${sfx(pct(S2.m),'poss')}ni yapıyor`,p:`2025’te dünya ${nf(S2.wm/1000,0)}\u00a0milyar\u00a0dolar harcadı (sabit 2024 ABD doları). Silah ticaretinde ise tablo tersine döndü: Türkiye’nin ithalattaki payı düştü, ihracattaki payı yükseldi.`},
-    {eyebrow:'Askerî harcama',h:`Askerî harcama son on yılda ${nf(TRD.m[30]/TRD.m[20],1)} katına çıktı`,p:`Yirmi yıl yatay seyrettikten sonra: 1995’ten bu yana toplam artış ${nf(TRD.m[30]/TRD.m[0],1)} kat, sabit 2024 ABD dolarıyla. Bütçe büyüdü, ekonomideki payı küçüldü: GSYH içindeki pay ${sfx('%'+nf(g0,1),'abl')} ${sfx('%'+nf(g1,1),'dat')} indi.`},
-    {eyebrow:'Tedarikçiler, 1996–2000',h:`Türkiye ${sfx(WINS[0],'loc')} dünyanın ${({1:'en',2:'ikinci',3:'üçüncü',4:'dördüncü',5:'beşinci'})[RK.im[0]]||RK.im[0]+'.'} büyük silah ithalatçısıydı`,p:`1990’ların sonunda Türkiye’ye gelen büyük konvansiyonel silahların ${sfx(pct(IN0[0][1]/IN0T),'poss')} ${nm(IN0[0][0])}, ${sfx(pct(IN0[1][1]/IN0T),'poss')} ${nm(IN0[1][0])} kaynaklıydı. Kürede her ışık noktası, teslim edilen silah hacminden bir parçayı gösteriyor.`},
-    {eyebrow:'Gelen ve giden',h:`${DATA.wins[CROSSW]} döneminde ihracat ithalatı geçti`,p:`Beş yıllık dönem toplamlarıyla ithalat (gri) ve ihracat (mavi); kürede aynı dönemin gelen ve giden silahları. Yıllık veride ihracat ilk kez ${sfx(String(CROSS),'loc')} öne geçti; o yıl ithalat otuz yılın en düşük düzeyindeydi.`},
-    {eyebrow:'Ne alıyor, ne satıyor: 1996–2025',h:`Türkiye en çok ${GNAME[topG(CIN)]} aldı, en çok ${GNAME[topG(COUT)]} sattı`,p:'Her kare 25 TIV. Türler, SIPRI kaydındaki silah tanımlarından anahtar kelimeyle ayrıldı; yaklaşık bir dağılımdır.'},
-    {eyebrow:'Gümrük verisi',h:`Gümrük verisinde silah ve mühimmat ihracatında ${sfx(String(DATA.customs93.years[DATA.customs93.years.length-1]),'loc')} ${DATA.customs93.rank[DATA.customs93.rank.length-1]}. sıra`,p:`Gümrükte 93. fasıl ihracatı, cari ABD doları, CEPII BACI tahminleriyle. SIPRI’den farklı bir kaynak: büyük platformları değil, hafif silahları, mühimmatı ve av ile spor tüfeklerini kapsar. Türkiye ${sfx(String(DATA.customs93.years[0]),'loc')} ${DATA.customs93.rank[0]}. sıradaydı; sıra yıldan yıla oynar.`},
-    {eyebrow:'İnsansız hava araçları',h:`Türkiye ${DY1-DY0+1} yılda ${DB} ülkeye yaklaşık ${nf(DU)} İHA teslim etti`,p:`Her ışık noktası teslim edilmiş bir silahlı ya da keşif İHA’sı. Adetler SIPRI’nin tahminidir ve çoğu kesin değildir. Aynı dönemde teslim edilen ${nf(DLM)} dolanan mühimmat burada gösterilmiyor. SIPRI silah transferleri kaydı.`},
-    {cls:'wide',eyebrow:'Gümrük verisi: İHA sınıfları, 2024',h:'İHA sınıfına göre lider ülke değişiyor',p:`İnsansız hava aracı ihracatının tamamında Türkiye ${DATA.uavc.all.tr_rank}. sırada; küçük sınıflarda Çin önde. 150 kg üzerindeki en ağır sınıfta ise dünya ihracatının ${sfx('%'+nf(DATA.uavc.cls[4].tr_s,0),'poss')} Türkiye’den. Bu sınıfı askerî kullanımla ilişkilendiren yorum bize ait; gümrük kaydı yalnızca ağırlığa göre ayırır.`},
-    {eyebrow:'Yeni alıcılar',h:`Son beş yılda ${DATA.newcust[DATA.newcust.length-1].names.length} yeni alıcı`,p:`Türkiye’den ilk kez büyük konvansiyonel silah teslim alan ülkeler, ilk teslimat yılına göre: ${NC[0].lab} döneminde ${DATA.newcust[0].names.length}, ${NC[NC.length-1].lab} döneminde ${DATA.newcust[DATA.newcust.length-1].names.length}.`},
-    {eyebrow:'Silah ihracatında sıralama',h:`Silah ihracatında ${RK.ex[0]}. sıradan ${RK.ex[5]}. sıraya`,p:`Beş yıllık dönemlerde teslim edilen silahların SIPRI TIV toplamına göre, devletler arasında. Aynı dönemde ithalatçılar arasında ${RK.im[0]}. sıradan ${RK.im[5]}. sıraya indi.`},
+    {cls:'center',eyebrow:'Türkiye’nin konvansiyonel silah sistemleri ithalatı ve ihracatı, 1995–2025',h1:'İthalatçıdan ihracatçıya',p:'Otuz yılda Türkiye, konvansiyonel silah sistemlerinde ithalatçı konumundan ihracatçı konumuna geçti.'},
+    {eyebrow:'Ölçü birimi',h:'TIV satış fiyatı değil, silah hacmidir',p:'Stockholm Uluslararası Barış Araştırmaları Enstitüsü (SIPRI), dünyadaki silah transferlerini ve askerî harcamaları izleyen bağımsız bir araştırma kurumudur. Teslim edilen her silaha üretim maliyetine dayanan sabit bir değer biçer: eğilim göstergesi değeri (TIV). Değerler milyon TIV’dir, ABD doları değildir; gümrük verisi sahneleri ise ABD doları kullanır.'},
+    {eyebrow:'Türkiye’nin dünya ölçeğindeki yeri',h:`Türkiye’nin dünya askerî harcamalarındaki payı ${pct(S2.m)}`,p:`2025 yılında dünya genelinde askerî harcamalar, 2024 yılı fiyatlarıyla ${trn(S2.wm/1000)} dolara ulaştı. Konvansiyonel silah sistemlerinde ise Türkiye’nin küresel ithalattaki payı gerilerken ihracattaki payı yükseldi.`},
+    {eyebrow:'Askerî harcamalar',h:`Türkiye’nin askerî harcamaları son on yılda ${nf(TRD.m[30]/TRD.m[20],1)} katına çıktı`,p:`Uzun süre büyük ölçüde yatay seyreden askerî harcamalar, 1995’ten bu yana ${nf(TRD.m[30]/TRD.m[0],1)} kat arttı (2024 yılı ABD dolarıyla). Askerî harcamalar tutar olarak artarken GSYH içindeki payı ise geriledi; ${sfx('%'+nf(g0,1),'abl')} ${sfx('%'+nf(g1,1),'dat')} düştü.`},
+    {eyebrow:'Tedarikçiler',h:`Türkiye, ${WINS[0]} döneminde konvansiyonel silah sistemleri ithalatında dünyada ${ordw(RK.im[0])} sıradaydı`,p:`1990’ların ikinci yarısında Türkiye’nin dışarıdan satın aldığı konvansiyonel silah sistemlerinin ${sfx(pct(IN0[0][1]/IN0T),'poss')} ${nm(IN0[0][0])}, ${sfx(pct(IN0[1][1]/IN0T),'poss')} ise ${nm(IN0[1][0])} kaynaklıydı. Küre üzerindeki her ışık noktası, Türkiye’ye yapılan silah sistemi teslimatlarının hacminden bir parçayı temsil ediyor.`},
+    {eyebrow:'Dış ticaretin seyri: ithalattan ihracata',h:`${DATA.wins[CROSSW]} döneminde Türkiye’nin silah sistemleri ihracatı, ithalatını aştı`,p:`Beş yıllık dönemler itibarıyla Türkiye’nin silah sistemleri ithalatı (gri) ve ihracatı (mavi). Küre üzerindeki noktalar, aynı dönemlerde Türkiye’ye yapılan ve Türkiye’den gerçekleştirilen silah sistemi transferlerini gösteriyor. Yıllık verilere göre Türkiye’nin silah sistemleri ihracatı, aynı alandaki ithalatı ilk kez ${CROSS} yılında geçti. Bahsi geçen yılda ithalat, son 30 yılın en düşük düzeyine geriledi.`},
+    {cls:'wide',eyebrow:'Türkiye’nin silah sistemleri ithalatı ve ihracatı: ne alıyor, ne satıyor? 1996–2025',h:`Türkiye en fazla ${GNAME[topG(CIN)]} ithal ederken, ihracatında ${GPL[topG(COUT)]} ilk sırada yer aldı`,p:'Her bir kare 25 TIV’lik silah hacmini temsil ediyor. Silah sistemleri, SIPRI kayıtlarındaki tanımlarda yer alan anahtar kelimelere göre kategorilere ayrıldı. Bu nedenle dağılım yaklaşık değerlerden oluşuyor.'},
+    {eyebrow:'Gümrük istatistikleri',h:`Türkiye, silah ve mühimmat ihracatında ${DATA.customs93.years[DATA.customs93.years.length-1]} yılında dünyada ${ordw(DATA.customs93.rank[DATA.customs93.rank.length-1])} sırada`,p:`Gümrük istatistiklerine göre 93. fasıl kapsamındaki ürünlerin ihracatı (cari ABD doları olarak). Veriler, CEPII BACI veri tabanındaki tahminlere dayanmaktadır. SIPRI verilerinden farklı olarak bu kapsam, büyük silah sistemlerini değil; hafif silahları, mühimmatı, av tüfeklerini ve spor amaçlı ateşli silahları içerir. Türkiye, ${DATA.customs93.years[0]} yılında dünya sıralamasında ${DATA.customs93.rank[0]}. sıradaydı. Ülkenin sıralaması yıllar içinde değişiklik gösteriyor.`},
+    {eyebrow:'İnsansız hava araçları',h:`Türkiye, ${numw(DY1-DY0+1)} yılda ${DB} ülkeye yaklaşık ${nf(DU)} İHA ihraç etti`,p:`Her ışık noktası, teslim edilmiş bir silahlı veya keşif amaçlı İHA’yı temsil ediyor. Verilen adetler SIPRI tahminlerine dayanıyor ve kesinlik taşımıyor. Aynı dönemde teslim edilmiş olan ${nf(DLM)} adet dolanan mühimmat bu görselleştirmeye dâhil edilmemiştir. Kaynak: SIPRI Silah Transferleri Veritabanı.`},
+    {cls:'wide',eyebrow:'Gümrük verisi: İHA sınıfları, 2024',h:'İHA sınıfına göre ihracatta lider ülke değişiyor',p:`İHA ihracatının toplamında Türkiye dünyada ${DATA.uavc.all.tr_rank}. sırada yer alıyor. Daha hafif sınıflarda Çin ön plana çıkarken, 150 kg üzerindeki en ağır sınıfta dünya ihracatının ${sfx('%'+nf(DATA.uavc.cls[4].tr_s,0),'poss')} Türkiye’den yapılıyor. Bu sınıfın ağırlıklı olarak askerî amaçlı İHA’ları kapsadığı yönündeki değerlendirme bize ait. Gümrük kayıtları ürünleri kullanım amacına göre değil, ağırlıklarına göre sınıflandırıyor.`},
+    {eyebrow:'Yeni alıcılar',h:`Son beş yılda ${DATA.newcust[DATA.newcust.length-1].names.length} yeni ülke Türkiye’den silah sistemi teslim aldı`,p:`Türkiye’den ilk kez büyük konvansiyonel silah sistemleri teslim alan ülkeler, ilk teslimatın yapıldığı beş yıllık döneme göre gösteriliyor. ${NC[0].lab} döneminde ${DATA.newcust[0].names.length} olan yeni alıcı ülke sayısı, ${NC[NC.length-1].lab} döneminde ${sfx(String(DATA.newcust[DATA.newcust.length-1].names.length),'dat')} yükseldi.`},
+    {eyebrow:'Silah ihracatında sıralama',h:`Türkiye, büyük konvansiyonel silah sistemleri ihracatında ${RK.ex[0]}. sıradan ${RK.ex[5]}. sıraya yükseldi`,p:`Beş yıllık dönemler itibarıyla Türkiye’nin büyük konvansiyonel silah sistemleri ihracatındaki dünya sıralaması, teslimatların SIPRI TIV toplamına göre belirlenmiştir. Aynı dönemde Türkiye, ithalatçı ülkeler sıralamasında ${RK.im[0]}. sıradan ${RK.im[5]}. sıraya gerilemiştir.`},
     {cls:'live',eyebrow:'',h:'Kendiniz keşfedin',p:'Bir sayıya, çubuğa, renge ya da ülkeye tıklayın.',
      extra:`<div class="exwrap"><div class="exa"><div class="exdir" id="exDir" role="group" aria-label="yön"></div><div class="exper" id="exPer" role="group" aria-label="dönem"></div></div><div class="exb"><div class="exlab" id="exMixL"></div><div class="exmix" id="exMix" role="group" aria-label="silah türü"></div><div class="exkey" id="exKey"></div><div id="exList" aria-live="polite"></div></div></div>`}
   ],
@@ -397,6 +425,40 @@ const L={
   ],
   src:`Kaynak: Stockholm Uluslararası Barış Araştırmaları Enstitüsü (SIPRI), https://www.sipri.org/databases: SIPRI Military Expenditure Database 1949–2025 v1.2 (doi:10.55163/CQGC9685) ve SIPRI Arms Transfers Database (doi:10.55163/SAFC1241; tablolar ve kayıt 11 Eylül ve 12 Kasım 2026’da üretildi). CEPII BACI V202601 (gümrükte 93. fasıl, HS92; İHA’da HS 8806 pozisyonu, HS22): Gaulier ve Zignago (2010), CEPII Working Paper 2010-23. Derleme ${DATA.built}.`
 };
+const L_EN={
+  chapters:['Introduction','Unit','World','Spending','Suppliers','Shift','What it buys and sells','Customs','Drones','Drone classes','New buyers','Rank','Explore'],
+  caps:[
+    {cls:'center',eyebrow:'Türkiye’s imports and exports of conventional weapon systems, 1995–2025',h1:'From importer to exporter',p:'In thirty years, Türkiye went from importer to exporter of conventional weapon systems.'},
+    {eyebrow:'Unit of measure',h:'TIV is not a sales price but a volume of weapons',p:'The Stockholm International Peace Research Institute (SIPRI) is an independent research institute that tracks arms transfers and military spending worldwide. It gives every delivered weapon a fixed value based on its production cost: the trend-indicator value (TIV). Values are in millions of TIV, not US dollars; the customs data scenes use US dollars.'},
+    {eyebrow:'Türkiye’s place in the world',h:`Türkiye accounts for ${pct(S2.m)} of world military spending`,p:`In 2025, world military spending reached $${trn(S2.wm/1000)} at 2024 prices. In conventional weapon systems, Türkiye’s share of global imports fell while its share of exports rose.`},
+    {eyebrow:'Military spending',h:`Türkiye’s military spending grew ${nf(TRD.m[30]/TRD.m[20],1)}-fold in the last ten years`,p:`After staying largely flat for a long time, military spending has grown ${nf(TRD.m[30]/TRD.m[0],1)}-fold since 1995 (in 2024 US dollars). While spending rose in value, its share of GDP fell, from ${pc(nf(g0,1))} to ${pc(nf(g1,1))}.`},
+    {eyebrow:'Suppliers',h:`In ${WINS[0]}, Türkiye ranked ${ordw(RK.im[0])} in the world in imports of conventional weapon systems`,p:`In the second half of the 1990s, ${pct(IN0[0][1]/IN0T)} of the conventional weapon systems Türkiye bought abroad came from ${nmP(IN0[0][0])} and ${pct(IN0[1][1]/IN0T)} from ${nmP(IN0[1][0])}. Each point of light on the globe stands for a part of the volume of weapon system deliveries to Türkiye.`},
+    {eyebrow:'Trade over time: from imports to exports',h:`In ${DATA.wins[CROSSW]}, Türkiye’s exports of weapon systems overtook its imports`,p:`Türkiye’s imports (gray) and exports (blue) of weapon systems in five-year periods. The points on the globe show weapon system transfers to and from Türkiye in the same periods. In annual data, Türkiye’s exports of weapon systems first exceeded its imports in ${CROSS}. That year, imports fell to their lowest level in 30 years.`},
+    {cls:'wide',eyebrow:'Türkiye’s imports and exports of weapon systems: what does it buy, what does it sell? 1996–2025',h:`Türkiye imported mostly ${GPL[topG(CIN)]}, while ${GPL[topG(COUT)]} led its exports`,p:'Each square stands for 25 TIV of weapons volume. Weapon systems were grouped into categories by keywords in the descriptions in SIPRI’s records, so the breakdown is approximate.'},
+    {eyebrow:'Customs statistics',h:`In ${DATA.customs93.years[DATA.customs93.years.length-1]}, Türkiye ranked ${ordw(DATA.customs93.rank[DATA.customs93.rank.length-1])} in the world in exports of arms and ammunition`,p:`Exports of products in Chapter 93, according to customs statistics (in current US dollars). The data are estimates from the CEPII BACI database. Unlike the SIPRI data, this scope covers not major weapon systems but small arms, ammunition, hunting guns and sporting firearms. In ${DATA.customs93.years[0]}, Türkiye ranked ${ordE(DATA.customs93.rank[0])} in the world. Its rank has changed over the years.`},
+    {eyebrow:'Unmanned aerial vehicles',h:`Türkiye exported about ${nf(DU)} drones to ${DB} countries in ${numw(DY1-DY0+1)} years`,p:`Each point of light stands for one delivered armed or reconnaissance drone. The numbers are SIPRI estimates and are not exact. The ${nf(DLM)} loitering munitions delivered in the same period are not included in this visualization. Source: SIPRI Arms Transfers Database.`},
+    {cls:'wide',eyebrow:'Customs data: drone classes, 2024',h:'The export leader changes with the drone class',p:`In total drone exports, Türkiye ranks ${ordE(DATA.uavc.all.tr_rank)} in the world. China leads in the lighter classes, while in the heaviest class, above 150 kg, ${pc(nf(DATA.uavc.cls[4].tr_s,0))} of world exports come from Türkiye. The view that this class consists mainly of military drones is ours; customs records classify products by weight, not by intended use.`},
+    {eyebrow:'New buyers',h:`${DATA.newcust[DATA.newcust.length-1].names.length} new countries received weapon systems from Türkiye in the last five years`,p:`Countries receiving major conventional weapon systems from Türkiye for the first time, shown by the five-year period of their first delivery. The number of new buyer countries rose from ${DATA.newcust[0].names.length} in ${NC[0].lab} to ${DATA.newcust[DATA.newcust.length-1].names.length} in ${NC[NC.length-1].lab}.`},
+    {eyebrow:'Rank in arms exports',h:`Türkiye rose from ${ordE(RK.ex[0])} to ${ordE(RK.ex[5])} place in exports of major conventional weapon systems`,p:`Türkiye’s world rank in exports of major conventional weapon systems in five-year periods, based on the SIPRI TIV total of deliveries. Over the same period, Türkiye fell from ${ordE(RK.im[0])} to ${ordE(RK.im[5])} place among importers.`},
+    {cls:'live',eyebrow:'',h:'Explore for yourself',p:'Click a number, a bar, a color or a country.',
+     extra:`<div class="exwrap"><div class="exa"><div class="exdir" id="exDir" role="group" aria-label="direction"></div><div class="exper" id="exPer" role="group" aria-label="period"></div></div><div class="exb"><div class="exlab" id="exMixL"></div><div class="exmix" id="exMix" role="group" aria-label="weapon type"></div><div class="exkey" id="exKey"></div><div id="exList" aria-live="polite"></div></div></div>`}
+  ],
+  limits:[
+    'TIV (SIPRI’s trend-indicator value): a common unit for comparing the volume of delivered weapons. It is not a sales price or US dollars.',
+    'SIPRI covers major conventional weapons only; small arms, ammunition, spare parts and services are left out. The customs scene shows part of this gap.',
+    'Period totals by recipient and supplier come from SIPRI’s annual tables. For the breakdown by weapon type, deliveries in the record were split evenly across years; this breakdown is approximate. “Missiles and torpedoes” includes air defense systems.',
+    'Drone counts are SIPRI estimates; most of the record marks the number as uncertain. Loitering munitions were not counted as drones.',
+    'BACI is an estimate that reconciles exporter and importer reports; it may differ from Türkiye’s own customs declarations. Chapter 93 also includes hunting and sporting guns. The drone rankings include re-exports through hubs such as Hong Kong and the Netherlands.',
+    'SIPRI’s military spending figure for Türkiye excludes military pensions.',
+    'Weapon types were separated by keywords in the record’s descriptions; borderline records may be in the wrong class.',
+    `Drone classes are customs weight ranges (HS heading 8806, HS 2022; this split exists only for 2022–2024); the class names are our interpretation. The heaviest class is a small market ($${nf(DATA.uavc.cls[4].world/1000,2)} billion in 2024), and Türkiye’s share rests on a few contracts: ${DATA.uavc.b5yrs.map(q=>`${ordE(q.r)} in ${q.y} (${nf(q.s,1)}%)`).join(', ')}.`,
+    'Flight lines show only the supplier and the recipient, not the actual shipping route.',
+    'Rankings are among states; non-state recipients and international organizations are excluded.',
+    '2025 military spending may be a preliminary SIPRI estimate; world trade shares were calculated as five-year moving totals (the data start in 1992, so the 1995 value covers four years).'
+  ],
+  src:`Source: Stockholm International Peace Research Institute (SIPRI), https://www.sipri.org/databases: SIPRI Military Expenditure Database 1949–2025 v1.2 (doi:10.55163/CQGC9685) and SIPRI Arms Transfers Database (doi:10.55163/SAFC1241; tables and register generated on September 11 and November 12, 2026). CEPII BACI V202601 (customs: Chapter 93, HS92; drones: HS heading 8806, HS22): Gaulier and Zignago (2010), CEPII Working Paper 2010-23. Compiled ${DATA.built}.`
+};
+const L=EN?L_EN:L_TR;
 
 
 const NARROW=matchMedia('(max-width:1100px)'),PHONE=matchMedia('(max-width:700px)'); 
@@ -460,9 +522,9 @@ function labels(c,list,alpha,maxX,avoid){
 
 let HITS=[],TIPK=null;const TOUCH=matchMedia('(hover:none)').matches;
 function hit(P,r,title,lines){if(P&&lines&&lines.length)HITS.push({x:P[0],y:P[1],r:Math.max(r||0,7),t:title,l:lines.filter(Boolean)});}
-function cue(c,g,op){if(c.narrow||op<=0)return;const x=c.cx,t=TOUCH?'ayrıntı için bir ülkeye dokunun':'ayrıntı için bir ülkenin üzerine gelin';x.save();x.globalAlpha=op;x.font=`12px ${css('--body')}`;x.fillStyle=css('--ink2');
+function cue(c,g,op){if(c.narrow||op<=0)return;const x=c.cx,t=TOUCH?tx('ayrıntı için bir ülkeye dokunun','tap a country for details'):tx('ayrıntı için bir ülkenin üzerine gelin','hover over a country for details');x.save();x.globalAlpha=op;x.font=`12px ${css('--body')}`;x.fillStyle=css('--ink2');
   x.fillText(t,clamp(g.x-x.measureText(t).width/2,12,c.W-x.measureText(t).width-12),Math.min(c.H-14,g.y+g.R+22));x.restore();}
-const ratio=(a,b)=>a>=b?`Türkiye’nin ${nf(a/b,a/b<10?1:0)} katı`:`Türkiye’nin ${sfx('%'+nf(100*a/b,0),'poss')} kadar`;
+const ratio=(a,b)=>EN?(a>=b?`${nf(a/b,a/b<10?1:0)} times Türkiye’s`:`${pc(nf(100*a/b,0))} of Türkiye’s`):(a>=b?`Türkiye’nin ${nf(a/b,a/b<10?1:0)} katı`:`Türkiye’nin ${sfx('%'+nf(100*a/b,0),'poss')} kadar`);
 const gutter=c=>c.phone?16:clamp(c.W*.06,16,96);
 const SCI=id=>SC.find(q=>q.id===id);
 const capBot=(id,gap)=>{const s=SC.find(q=>q.id===id),r=s&&s.capEl&&s.capEl.getBoundingClientRect();return r&&r.height?r.bottom+gap:0;}; 
@@ -475,6 +537,8 @@ const XN={y:.835,R:.275,ty:.835,tR:.275,set:false};
 const SC=[
  {id:'intro',len:95,still:0,pre:n=>({x:.5,y:n?1.3:1.42,R:n?.62:.7,a:0,lon:-25,lat:18}),cam:n=>({x:.5,y:n?.72:.7,R:n?.44:.42,a:.3,lon:30,lat:34}),cam2:n=>({x:.5,y:n?.7:.68,R:n?.44:.42,a:.3,lon:35,lat:38}),arrive:.75,
   draw(t,c,g,b){drawIntro(t,c);}},
+ {id:'tiv',len:110,cam:n=>({x:n?.5:.77,y:n?.87:.5,R:n?.24:.34,a:0,lon:-45,lat:28}),
+  draw(t,c){drawTiv(t,c);}},
  {id:'world',len:115,cam:n=>({x:n?.5:.77,y:n?.87:.5,R:n?.24:.34,a:n?.45:.55,lon:-45,lat:28}),cam2:n=>({x:n?.5:.77,y:n?.87:.5,R:n?.24:.34,a:n?.45:.55,lon:80,lat:28}),
   counter:'c-mid',draw(t,c,g,b){drawWorld(t,c,g,b);}},
  {id:'spend',len:110,cam:n=>({x:n?.5:.77,y:n?.88:.5,R:n?.3:.36,a:n?.45:.5,lon:38,lat:n?36:39}),cam2:n=>({x:n?.5:.77,y:n?.88:.5,R:n?.3:.38,a:n?.45:.5,lon:40,lat:n?36:39}),
@@ -529,11 +593,48 @@ function drawIntro(t,c){
   line(IMW,inc,3);line(EXW,acc,3.5);
   const lab=(t1,v,X0,Y0,col,right)=>{x.font=`13px ${body}`;x.fillStyle=css('--ink2');const a=t1,b2=nf(v);x.font=`600 ${ph?16:20}px ${body}`;const wv=x.measureText(b2).width;x.font=`13px ${body}`;const wl=x.measureText(a).width,xx=right?X0+12:X0-12-Math.max(wv,wl);
     x.fillStyle=css('--ink2');x.fillText(a,xx,Y0-4);x.font=`600 ${ph?16:20}px ${body}`;x.fillStyle=col;x.fillText(b2,xx,Y0+(ph?14:18));};
-  x.globalAlpha=op;lab('ithalat',IMW[0],X(0),Y(IMW[0])+4,css('--ink'),false);lab('ihracat',EXW[0],X(0),Y(EXW[0])-18,css('--accent2'),false);
+  x.globalAlpha=op;lab(tx('ithalat','imports'),IMW[0],X(0),Y(IMW[0])+4,css('--ink'),false);lab(tx('ihracat','exports'),EXW[0],X(0),Y(EXW[0])-18,css('--accent2'),false);
   const e=clamp((u-.9)/.1);if(e>0){x.globalAlpha=op*e;const yi=Y(IMW[5]),ye=Y(EXW[5]),gap=ph?34:42,mid=(yi+ye)/2,up=ye<yi;
-    lab('ihracat',EXW[5],X(5),Math.abs(yi-ye)<gap?mid+(up?-gap/2:gap/2):ye,css('--accent2'),true);lab('ithalat',IMW[5],X(5),Math.abs(yi-ye)<gap?mid+(up?gap/2:-gap/2):yi,css('--ink'),true);}
+    lab(tx('ihracat','exports'),EXW[5],X(5),Math.abs(yi-ye)<gap?mid+(up?-gap/2:gap/2):ye,css('--accent2'),true);lab(tx('ithalat','imports'),IMW[5],X(5),Math.abs(yi-ye)<gap?mid+(up?gap/2:-gap/2):yi,css('--ink'),true);}
   x.globalAlpha=op;x.font=`13px ${body}`;x.fillStyle=css('--ink2');x.fillText(WINS[0],x0,y1+24);const wl=x.measureText(WINS[5]).width;x.globalAlpha=op*(.4+.6*e);x.fillText(WINS[5],x1-wl,y1+24);
-  x.globalAlpha=op;x.font=`12px ${body}`;const nt=ph?'beş yıllık dönem toplamı, SIPRI TIV':'Türkiye’nin silah ithalatı ve ihracatı, beş yıllık dönem toplamı, SIPRI TIV';x.fillText(nt,(c.W-x.measureText(nt).width)/2,y1+48);
+  x.globalAlpha=op;x.font=`12px ${body}`;const nt=ph?tx('beş yıllık dönem toplamı, SIPRI TIV','five-year period totals, SIPRI TIV'):tx('Türkiye’nin konvansiyonel silah sistemleri ithalat ve ihracatının beş yıllık dönemler itibarıyla toplam hacmi (SIPRI TIV)','Total volume of Türkiye’s imports and exports of conventional weapon systems in five-year periods (SIPRI TIV)');x.fillText(nt,(c.W-x.measureText(nt).width)/2,y1+48);
+  x.restore();
+}
+
+const TIVF=31,TIVB=2.4,TIVN=Math.round(TIVF/TIVB); 
+function wrapLines(x,str,w,first){const out=[];let line='',lw=w-(first||0);
+  str.split(' ').forEach(wd=>{const tr=line?line+' '+wd:wd;if(line&&x.measureText(tr).width>lw){out.push(line);line=wd;lw=w;}else line=tr;});if(line)out.push(line);return out;}
+function drawTiv(t,c){
+  const op=layer(t);if(op<=0)return;
+  const x=c.cx,n=c.narrow,ph=c.phone,body=css('--body'),acc=css('--accent'),fs=ph?13:14,lh=ph?18:20;
+  let x0,x1;if(n){x0=gutter(c);x1=Math.min(c.W-gutter(c),x0+520);}else{x0=c.W*.52;x1=Math.min(c.W*.92,x0+480);}
+  const W=x1-x0,S=v=>W*v/TIVF;
+  const rules=EN?[['Not a price.',`Whatever price was paid, every TB2 in the record counts as ${nf(TIVB,1)}.`],['Second hand.','It counts as 40% of the new value: a new Akıncı is 4.5, a second-hand one 1.8.'],['Year of delivery.','The value is entered in the year of delivery, not of the order: the 24 TB2s Poland ordered in 2021 go to 2022–2024.']]:[['Fiyat değil.',`Ödenen fiyat ne olursa olsun, kayıttaki her TB2 ${nf(TIVB,1)} sayılır.`],
+    ['İkinci el.','Yeni değerin %40’ı sayılır: Akıncı yeni 4,5, ikinci el 1,8.'],
+    ['Teslim yılı.','Değer sipariş yılına değil teslimata yazılır: Polonya’nın 2021’de sipariş ettiği 24 TB2, 2022–2024’e.']];
+  x.save();x.font=`${fs}px ${body}`;
+  const RL=rules.map(([k,v])=>{x.font=`600 ${fs}px ${body}`;const kw=x.measureText(k+' ').width;x.font=`${fs}px ${body}`;return {k,kw,lines:wrapLines(x,v,W,kw)};});
+  const tot=EN?`On this scale, Türkiye’s arms exports in 2021–2025 come to ${nf(Math.round(EXW[5]))} TIV: the volume of about ${nf(Math.round(EXW[5]/TIVF))} F-16s.`:`Bu ölçekle Türkiye’nin 2021–2025 silah ihracatı ${nf(Math.round(EXW[5]))} TIV: yaklaşık ${nf(Math.round(EXW[5]/TIVF))} F-16’lık hacim.`,TL=wrapLines(x,tot,W,0);
+  const H=22+44+44+30+16+RL.reduce((s,r)=>s+r.lines.length*lh+8,0)+12+TL.length*lh;
+  let y0=n?(ph?Math.max(c.H*.43,capBot('tiv',30)):Math.max(c.H*.25,capBot('tiv',48))):Math.max(c.H*.17+8,(c.H-H)/2);
+  if(n&&y0+H>c.H-12)y0=Math.max(capBot('tiv',20),c.H-12-H);
+  let y=y0;x.globalAlpha=op;x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(tx('bir adedin değeri, milyon SIPRI TIV, aynı ölçekte','value of one unit, million SIPRI TIV, on the same scale'),x0,y);y+=22;
+  
+  const u1=ease(clamp((t-.08)/.16));x.globalAlpha=op*u1;x.font=`600 ${fs}px ${body}`;x.fillStyle=css('--ink');x.fillText('1 F-16C Block 50',x0,y+8);
+  const v1=nf(TIVF);x.fillText(v1,x1-x.measureText(v1).width,y+8);x.fillStyle=`rgb(${css('--inflow')})`;x.fillRect(x0,y+16,S(TIVF)*u1,12);y+=44;
+  
+  const u2=clamp((t-.18)/.26);x.globalAlpha=op*sstep(0,.15,u2);x.font=`600 ${fs}px ${body}`;x.fillStyle=css('--ink');x.fillText(`${TIVN} Bayraktar TB2`,x0,y+8);
+  const v2=`${TIVN} × ${nf(TIVB,1)} = ${nf(TIVN*TIVB,1)}`;x.font=`${fs}px ${body}`;x.fillStyle=css('--accent2');x.fillText(v2,x1-x.measureText(v2).width,y+8);
+  x.fillStyle=acc;for(let i=0;i<TIVN;i++){const a=clamp(u2*TIVN*1.15-i);if(a<=0)break;x.globalAlpha=op*a;x.fillRect(x0+S(TIVB)*i,y+16,S(TIVB)-2,12);}y+=44;
+  
+  const u3=sstep(.42,.52,t);x.globalAlpha=op*u3;x.font=`600 ${ph?16:18}px ${body}`;x.fillStyle=css('--ink');x.fillText(tx(`Bir F-16 ≈ ${TIVN} TB2`,`One F-16 ≈ ${TIVN} TB2s`),x0,y+12);y+=30;
+  x.globalAlpha=op*u3;x.strokeStyle=css('--rule');x.lineWidth=1;x.beginPath();x.moveTo(x0,y+.5);x.lineTo(x1,y+.5);x.stroke();y+=16;
+  
+  RL.forEach((r,i)=>{const a=sstep(.5+i*.04,.6+i*.04,t);x.globalAlpha=op*a;
+    r.lines.forEach((ln,j)=>{const yy=y+12+j*lh;if(j===0){x.font=`600 ${fs}px ${body}`;x.fillStyle=css('--ink');x.fillText(r.k,x0,yy);x.font=`${fs}px ${body}`;x.fillStyle=css('--ink2');x.fillText(ln,x0+r.kw,yy);}
+      else{x.font=`${fs}px ${body}`;x.fillStyle=css('--ink2');x.fillText(ln,x0,yy);}});y+=r.lines.length*lh+8;});
+  
+  y+=12;x.globalAlpha=op*sstep(.64,.74,t);x.font=`${fs}px ${body}`;x.fillStyle=css('--accent2');TL.forEach((ln,j)=>x.fillText(ln,x0,y+12+j*lh));
   x.restore();
 }
 let TOT=0;SC.forEach(s=>{s.a0=TOT;TOT+=s.len;});SC.forEach(s=>{s.a=s.a0/TOT;s.b=(s.a0+s.len)/TOT;});
@@ -580,7 +681,7 @@ function drawBubbles(c,g,b,fy,op,o){
   if(T){x.globalAlpha=op*.85;x.fillStyle=acc;x.beginPath();x.arc(T.P[0],T.P[1],T.r,0,Math.PI*2);x.fill();
     if(o.ring){const r0=Math.max(1.1,k*Math.sqrt(T.q.m[0]/ref));x.globalAlpha=op;x.setLineDash([3,3]);x.strokeStyle=T.r>r0+2?css('--bg'):acc;x.beginPath();x.arc(T.P[0],T.P[1],r0,0,Math.PI*2);x.stroke();x.setLineDash([]);}}
   const lab=[],big=v=>nf(v/1000,v<9950?1:0),xMax=c.W-(c.narrow?10:40),pre=i=>rk?`${rk.get(i.q.k)}. `:'';
-  if(T)lab.push([T.P[0]+T.r-6,T.P[1],pre(T)+(o.tLab?o.tLab(T.yv):`Türkiye ${nf(T.yv/1000,1)} mlr $`),true]);
+  if(T)lab.push([T.P[0]+T.r-6,T.P[1],pre(T)+(o.tLab?o.tLab(T.yv):`Türkiye ${bnS(nf(T.yv/1000,1))}`),true]);
   its.filter(i=>!i.T&&i.P[2]>(BIG3[i.q.k]?.15:.35)&&(!o.only||o.only.includes(i.q.k))&&i.P[0]>0&&i.P[0]<xMax&&i.P[1]>0&&i.P[1]<c.H).filter(i=>!rk||!BIG3[i.q.k]||rk.get(i.q.k)<=15).sort((a,z)=>(rk?0:(!!BIG3[z.q.k]-!!BIG3[a.q.k]))||z.v-a.v).slice(0,o.nLab)
     .forEach(i=>lab.push([i.P[0]+i.r-6,i.P[1],pre(i)+(c.narrow&&!o.vals?i.q.tr:o.lab?o.lab(i):`${i.q.tr} ${big(i.yv)}`),false]));
   const ch=!c.narrow&&document.querySelector('#chapters button.on span'),cr=ch&&ch.getBoundingClientRect(); 
@@ -594,23 +695,23 @@ function drawBubbles(c,g,b,fy,op,o){
 function drawWorld(t,c,g,b){
   const op=layer(t);if(op<=0)return;const k=clamp((t-.2)/.6),y=Math.round(1995+k*30);const s=share(y);
   const x=c.cx,n=c.narrow,ph=c.phone,body=css('--body');const bx=n?{x0:gutter(c),x1:c.W-gutter(c),y0:c.H*(ph?.5:.47)}:{x0:c.W*.06,x1:c.W*.42,y0:c.H*.665};
-  {const ce=SC[1].cntEl;if(ce){if(n)ce.style.top='';else{ce.style.top=Math.max(c.H*.49,capBot('world',20))+'px';const r=ce.getBoundingClientRect();if(r.height)bx.y0=Math.max(bx.y0,r.bottom+30);}}}
-  const rows=[['askerî harcama',s.m,S1.m,'--accent'],['silah ithalatı',s.im,S1.im,'--inflow'],['silah ihracatı',s.ex,S1.ex,'--accent']];
+  {const ce=SCI('world').cntEl;if(ce){if(n)ce.style.top='';else{ce.style.top=Math.max(c.H*.49,capBot('world',20))+'px';const r=ce.getBoundingClientRect();if(r.height)bx.y0=Math.max(bx.y0,r.bottom+30);}}}
+  const rows=[[tx('askerî harcama','military spending'),s.m,S1.m,'--accent'],[tx('silah ithalatı','arms imports'),s.im,S1.im,'--inflow'],[tx('silah ihracatı','arms exports'),s.ex,S1.ex,'--accent']];
   const max=.1,X=v=>bx.x0+(bx.x1-bx.x0)*clamp(v/max),rh=ph?42:56,bh=ph?12:18,bot=bx.y0+rows.length*rh-(rh-bh-20);
   x.save();x.globalAlpha=op;x.strokeStyle=css('--grid');x.lineWidth=1;
-  [0,.025,.05,.075,.1].forEach(v=>{x.beginPath();x.moveTo(X(v),bx.y0+12);x.lineTo(X(v),bot);x.stroke();const tt='%'+nf(v*100,1);x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.globalAlpha=op;x.fillText(tt,v?X(v)-x.measureText(tt).width/(v===max?1:2):X(v),bot+17);});
+  [0,.025,.05,.075,.1].forEach(v=>{x.beginPath();x.moveTo(X(v),bx.y0+12);x.lineTo(X(v),bot);x.stroke();const tt=pc(nf(v*100,1));x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.globalAlpha=op;x.fillText(tt,v?X(v)-x.measureText(tt).width/(v===max?1:2):X(v),bot+17);});
   rows.forEach(([lab,v,v0,col],i)=>{const yy=bx.y0+i*rh;x.globalAlpha=op;
     x.fillStyle=css('--ink2');x.font=`${ph?13:14}px ${body}`;x.fillText(lab,bx.x0,yy+8);const lw=x.measureText(lab).width;
-    x.fillStyle=col==='--inflow'?css('--ink'):css('--accent2');x.font=`600 ${ph?14:15}px ${body}`;x.fillText('%'+nf(v*100,1),bx.x0+lw+8,yy+8);
+    x.fillStyle=col==='--inflow'?css('--ink'):css('--accent2');x.font=`600 ${ph?14:15}px ${body}`;x.fillText(pc(nf(v*100,1)),bx.x0+lw+8,yy+8);
     x.fillStyle=col==='--inflow'?`rgb(${css('--inflow')})`:css(col);x.fillRect(bx.x0,yy+16,Math.max(2,X(v)-bx.x0),bh);
     
     x.strokeStyle=css('--ink');x.lineWidth=1.5;x.beginPath();x.moveTo(X(v0),yy+12);x.lineTo(X(v0),yy+20+bh);x.stroke();
     if(i===1){x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText('1995',X(v0)+5,yy+8);}});
-  x.globalAlpha=op;x.fillStyle=css('--ink2');x.font=`12px ${body}`;x.fillText(ph?'dünya toplamındaki pay; ticaret: beş yıllık toplam, SIPRI TIV':'dünya toplamındaki pay; çizgi: 1995; ticarette beş yıllık hareketli toplam, SIPRI TIV',bx.x0,bot+38);
+  x.globalAlpha=op;x.fillStyle=css('--ink2');x.font=`12px ${body}`;x.fillText(ph?tx('dünya toplamındaki pay; ticaret: beş yıllık toplam, SIPRI TIV','share of world total; trade: five-year total, SIPRI TIV'):tx('dünya toplamındaki pay; çizgi: 1995; ticarette beş yıllık hareketli toplam, SIPRI TIV','share of world total; line: 1995; trade as five-year moving totals, SIPRI TIV'),bx.x0,bot+38);
   x.restore();
   
-  drawBubbles(c,g,b,k*30,SCI('world').raw<1?sstep(0,.1,t):0,{lop:op,nop:op,nLab:n?3:5,note:n?'':`daire alanı ve sayı: askerî harcama, mlr $ (sabit 2024 fiyatlarıyla), ${y}; ayrıntı için bir ülkenin üzerine gelin`,
-    tip:it=>{const tv=TRD.m[y-M0];return [`${y}: ${mlr(it.yv)}`,`dünya askerî harcamasının ${sfx('%'+nf(100*it.yv/s.wm,it.yv/s.wm<.1?1:0),'poss')}`,it.T?null:ratio(it.yv,tv)];}});
+  drawBubbles(c,g,b,k*30,SCI('world').raw<1?sstep(0,.1,t):0,{lop:op,nop:op,nLab:n?3:5,note:n?'':tx(`daire alanı ve sayı: askerî harcama, mlr $ (sabit 2024 fiyatlarıyla), ${y}; ayrıntı için bir ülkenin üzerine gelin`,`circle area and number: military spending, $bn (constant 2024 prices), ${y}; hover over a country for details`),
+    tip:it=>{const tv=TRD.m[y-M0];return [`${y}: ${mlr(it.yv)}`,tx(`dünya askerî harcamasının ${sfx('%'+nf(100*it.yv/s.wm,it.yv/s.wm<.1?1:0),'poss')}`,`${pc(nf(100*it.yv/s.wm,it.yv/s.wm<.1?1:0))} of world military spending`),it.T?null:ratio(it.yv,tv)];}});
   setC('w-y',String(y));setC('w-v',nf(s.wm/1000,0));
 }
 
@@ -618,8 +719,8 @@ function drawSpend(t,c,g,gb){
   const op=layer(t),k=clamp((t-.2)/.6),fy=k*30,mil=TRD.m,x=c.cx;
   
   {const fb=t<.2?30*(1-ease(clamp(t/.17))):fy,yb=Math.min(30,Math.round(fb));
-  drawBubbles(c,g,gb,fb,SCI('spend').raw<0?0:1-sstep(.94,1,t),{lop:op,nop:op,only:NEIGH,nLab:c.narrow?5:8,ring:true,vals:true,note:c.narrow?'':`Türkiye ve çevresi, askerî harcama ${M0+yb}; kesikli halka: Türkiye 1995, mlr $; ayrıntı için bir ülkenin üzerine gelin`,
-    tip:it=>{const tv=mil[yb],y15=it.q.m[20],yN=it.q.m[30];return [`${M0+yb}: ${mlr(it.yv)}`,it.T?`dünyada ${TRD.mRank[yb]}. sırada`:ratio(it.yv,tv),y15&&yN?`2015–2025: ${nf(yN/y15,1)} katı`:null];}});}
+  drawBubbles(c,g,gb,fb,SCI('spend').raw<0?0:1-sstep(.94,1,t),{lop:op,nop:op,only:NEIGH,nLab:c.narrow?5:8,ring:true,vals:true,note:c.narrow?'':tx(`Türkiye ve çevresi, askerî harcama ${M0+yb}; kesikli halka: Türkiye 1995, mlr $; ayrıntı için bir ülkenin üzerine gelin`,`Türkiye and its neighbors, military spending ${M0+yb}; dashed ring: Türkiye 1995, $bn; hover over a country for details`),
+    tip:it=>{const tv=mil[yb],y15=it.q.m[20],yN=it.q.m[30];return [`${M0+yb}: ${mlr(it.yv)}`,it.T?tx(`dünyada ${TRD.mRank[yb]}. sırada`,`${ordE(TRD.mRank[yb])} in the world`):ratio(it.yv,tv),y15&&yN?tx(`2015–2025: ${nf(yN/y15,1)} katı`,`2015–2025: ${nf(yN/y15,1)} times`):null];}});}
   if(op<=0)return;
   const ph=c.phone,body=css('--body'),b=c.narrow?{x0:gutter(c),x1:c.W-gutter(c)-(ph?104:130),y0:c.H*(ph?.4:.36),y1:c.H*(ph?.62:.6)}:{x0:c.W*.06,x1:c.W*.42,y0:c.H*.47,y1:c.H*.82};b.y0=Math.max(b.y0,capBot('spend',38));if(!c.narrow)b.y1=Math.min(c.H*.9,Math.max(b.y1,b.y0+170));b.y0=Math.min(b.y1-90,b.y0);
   const max=30000,X=i=>b.x0+(b.x1-b.x0)*i/30,Y=v=>b.y1-(b.y1-b.y0)*v/max;
@@ -630,17 +731,17 @@ function drawSpend(t,c,g,gb){
   x.beginPath();x.moveTo(P[0][0],b.y1);const Lp=monoTo(x,P,fy,true);x.lineTo(Lp[0],b.y1);x.closePath();
   x.fillStyle=css('--accent');x.globalAlpha=op*.12;x.fill();x.globalAlpha=op;
   x.beginPath();monoTo(x,P,fy);x.strokeStyle=css('--accent');x.lineWidth=3;x.lineJoin='round';x.stroke();
-  [10,20,30].forEach(v=>axisLab(x,`${v} mlr $`,b.x0+4,Y(v*1000)+15,op*(v===10?clamp(fy/3):1))); 
+  [10,20,30].forEach(v=>axisLab(x,bnS(v),b.x0+4,Y(v*1000)+15,op*(v===10?clamp(fy/3):1))); 
   
   if(fy>=20){const a=op*clamp((fy-20)/1.5);x.globalAlpha=a;x.fillStyle=css('--bg');x.strokeStyle=css('--ink');x.lineWidth=1.5;x.beginPath();x.arc(X(20),Y(mil[20]),5,0,Math.PI*2);x.fill();x.stroke();
-    x.font=`12px ${body}`;x.fillStyle=css('--ink2');const t1='2015',t2=nf(mil[20]/1000,1)+' mlr $';x.fillText(t1,X(20)-x.measureText(t1).width/2,Y(mil[20])-26);x.font=`600 13px ${body}`;x.fillStyle=css('--ink');x.fillText(t2,X(20)-x.measureText(t2).width/2,Y(mil[20])-11);}
+    x.font=`12px ${body}`;x.fillStyle=css('--ink2');const t1='2015',t2=bnS(nf(mil[20]/1000,1));x.fillText(t1,X(20)-x.measureText(t1).width/2,Y(mil[20])-26);x.font=`600 13px ${body}`;x.fillStyle=css('--ink');x.fillText(t2,X(20)-x.measureText(t2).width/2,Y(mil[20])-11);}
   const yi0=Math.min(30,Math.round(fy)),lx=Lp[0]+11;x.globalAlpha=op;x.fillStyle=css('--accent');x.beginPath();x.arc(Lp[0],Lp[1],5,0,Math.PI*2);x.fill();
-  x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(String(M0+yi0),lx,Lp[1]-8);x.font=`600 ${ph?16:19}px ${body}`;x.fillStyle=css('--accent2');x.fillText(nf(mil[yi0]/1000,1)+' mlr $',lx,Lp[1]+(ph?10:12));
-  if(TRD.mRank[yi0]){x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(`dünyada ${TRD.mRank[yi0]}.`,lx,Lp[1]+(ph?27:30));x.fillText(`GSYH payı %${nf(TRD.g[yi0],1)}`,lx,Lp[1]+(ph?43:46));}
-  x.globalAlpha=op;x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText('askerî harcama, sabit 2024 ABD doları (SIPRI)',b.x0,b.y1+42);
+  x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(String(M0+yi0),lx,Lp[1]-8);x.font=`600 ${ph?16:19}px ${body}`;x.fillStyle=css('--accent2');x.fillText(bnS(nf(mil[yi0]/1000,1)),lx,Lp[1]+(ph?10:12));
+  if(TRD.mRank[yi0]){x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(tx(`dünyada ${TRD.mRank[yi0]}.`,`${ordE(TRD.mRank[yi0])} in the world`),lx,Lp[1]+(ph?27:30));x.fillText(tx(`GSYH payı %${nf(TRD.g[yi0],1)}`,`GDP share ${nf(TRD.g[yi0],1)}%`),lx,Lp[1]+(ph?43:46));}
+  x.globalAlpha=op;x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(tx('askerî harcama, sabit 2024 ABD doları (SIPRI)','military spending, constant 2024 US dollars (SIPRI)'),b.x0,b.y1+42);
   x.restore();
   const yi=Math.min(30,Math.round(fy)),v=mil[yi]; 
-  setC('s-y',String(M0+yi));setC('s-v',nf(v/1000,1));setC('s-r',TRD.mRank[yi]?`dünyada ${TRD.mRank[yi]}. sırada, GSYH payı %${nf(TRD.g[yi],1)}`:'');
+  setC('s-y',String(M0+yi));setC('s-v',nf(v/1000,1));setC('s-r',TRD.mRank[yi]?tx(`dünyada ${TRD.mRank[yi]}. sırada, GSYH payı %${nf(TRD.g[yi],1)}`,`${ordE(TRD.mRank[yi])} in the world, GDP share ${nf(TRD.g[yi],1)}%`):'');
 }
 
 const SUPP=(()=>{const out=[];IN0.forEach(([k,v])=>{const n=Math.max(1,Math.round(v/22));const o=om(PV[k],TRV);for(let i=0;i<n;i++)out.push({k,v:PV[k],o,f:rnd()});});return out;})();
@@ -649,14 +750,14 @@ function drawSupList(t,c,op){
   const b=n?{x0:gutter(c),x1:c.W-gutter(c),y0:c.H*(ph?.43:.4)}:{x0:c.W*.06,x1:c.W*.42,y0:c.H*.47},inc=`rgb(${css('--inflow')})`;
   b.y0=Math.max(b.y0,capBot('suppliers',34));
   
-  let K=ph?4:6,rh=ph?32:38;const room=c.H-16-(b.y0+22+12);rh=Math.max(31,Math.min(rh,room/(K+1)));while(K>2&&(K+1)*rh>room)K--;const bh=ph||rh<34?8:10;
+  let K=ph?4:6,rh=ph?32:38;const room=c.H-32-(b.y0+22+12);rh=Math.max(31,Math.min(rh,room/(K+1)));while(K>2&&(K+1)*rh>room)K--;const bh=ph||rh<34?8:10;
   const rows=IN0.slice(0,K).map(([k,v])=>[nm(k),v]),rest=IN0.slice(K);
-  if(rest.length)rows.push([`diğer ${rest.length} ülke`,rest.reduce((a,q)=>a+q[1],0)]);x.save();x.globalAlpha=op;x.font=`13px ${body}`;x.fillStyle=css('--ink2');x.fillText(`${WINS[0]}: ${nf(Math.round(IN0T))} TIV, ${IN0.length} tedarikçi ülke`,b.x0,b.y0);
+  if(rest.length)rows.push([tx(`Diğer ${numw(rest.length)} ülke`,`Other ${numw(rest.length)} countries`),rest.reduce((a,q)=>a+q[1],0)]);x.save();x.globalAlpha=op;x.font=`13px ${body}`;x.fillStyle=css('--ink2');x.fillText(tx(`${WINS[0]}: ${nf(Math.round(IN0T))} TIV, ${IN0.length} tedarikçi ülke`,`${WINS[0]}: ${nf(Math.round(IN0T))} TIV, ${IN0.length} supplier countries`),b.x0,b.y0);
   rows.forEach(([lab,v],i)=>{const u=ease(clamp((t-.1-i*.035)/.16));if(u<=0)return;const yy=b.y0+22+i*rh,w=(b.x1-b.x0-(ph?0:0))*v/rows[0][1];x.globalAlpha=op*u;
     x.font=`${i<2?600:400} ${ph?13:14}px ${body}`;x.fillStyle=css(i<2?'--ink':'--ink2');x.fillText(lab,b.x0,yy+8);
     const tv=`${pct(v/IN0T)}`;x.font=`600 ${ph?13:14}px ${body}`;x.fillStyle=css('--ink');x.fillText(tv,b.x1-x.measureText(tv).width,yy+8);
     x.fillStyle=inc;x.globalAlpha=op*u*(i<2?1:.7);x.fillRect(b.x0,yy+14,Math.max(2,w*u),bh);});
-  x.globalAlpha=op*sstep(.3,.45,t);x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText('teslim edilen silah hacmindeki pay, SIPRI TIV (satış fiyatı değildir)',b.x0,b.y0+22+rows.length*rh+12);
+  x.globalAlpha=op*sstep(.3,.45,t);x.font=`12px ${body}`;x.fillStyle=css('--ink2');wrapT(x,tx('Paylar, Türkiye’ye yapılan toplam konvansiyonel silah sistemleri teslimat hacmi içindeki oranları göstermektedir','Shares of the total volume of conventional weapon system deliveries to Türkiye'),b.x0,b.y0+22+rows.length*rh+12,b.x1-b.x0,16);
   x.restore();
 }
 
@@ -666,7 +767,7 @@ function supGlobe(tt,c,g,b,op,own,tr){
   IN0.forEach(([k,v])=>arcPath(c,g,b,PV[k],TRV,om(PV[k],TRV),inc,Math.max(.6,Math.sqrt(v)/14),op*.35*grow));
   SUPP.forEach((q,i)=>{if(i/SUPP.length>grow)return;const u=frac(tt*2.6+q.f);particle(c,g,b,q.v,TRV,q.o,ease(u),inc,inc,op*.9,1.6);});
   const lab=[];IN0.forEach(([k,v],i)=>{const r=2+Math.sqrt(v)/9;const P=dotAt(c,g,b,PV[k],r,inc,op*.85);if(!P)return;if(i<(c.narrow?3:5))lab.push([P[0],P[1],nm(k),true]);
-    if(own)hit(P,r,nm(k),[`${WINS[0]}: ${nf(Math.round(v))} TIV`,`Türkiye’nin silah ithalatının ${sfx(pct(v/IN0T),'poss')}`,`tedarikçiler arasında ${i+1}. sırada`]);});if(own)cue(c,g,op);
+    if(own)hit(P,r,nm(k),[`${WINS[0]}: ${nf(Math.round(v))} TIV`,tx(`Türkiye’nin silah ithalatının ${sfx(pct(v/IN0T),'poss')}`,`${pct(v/IN0T)} of Türkiye’s arms imports`),tx(`tedarikçiler arasında ${i+1}. sırada`,`${ordE(i+1)} among suppliers`)]);});if(own)cue(c,g,op);
   const tb=tr?drawTR(c,g,b,true):null;labels(c,lab,op,c.narrow?0:c.W-110,tb?[tb]:[]);x.restore();
 }
 function drawSuppliers(t,c,g,b){
@@ -707,8 +808,8 @@ function drawRevChart(c,op,pos){
   if(Math.abs(yi-ye)<gap){const mid=(yi+ye)/2,up=yi<ye;yi=mid+(up?-gap/2:gap/2);ye=mid+(up?gap/2:-gap/2);}
   {const over=Math.max(yi,ye)-(b.y1-(ph?17:19));if(over>0){yi-=over;ye-=over;}} 
   const tip=(lab,v,y,col)=>{x.globalAlpha=op;x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(lab,lx,y-3);x.font=`600 ${ph?15:17}px ${body}`;x.fillStyle=col;x.fillText(nf(v),lx,y+(ph?13:15));};
-  tip('ithalat',IMW[li],yi,css('--ink'));tip('ihracat',EXW[li],ye,css('--accent2'));
-  x.globalAlpha=op;x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(ph?'dönem toplamı, SIPRI TIV; satış fiyatı değildir':'beş yıllık dönem toplamı, SIPRI TIV (ortak silah hacmi birimi; satış fiyatı değildir)',b.x0,b.y1+42);
+  tip(tx('ithalat','imports'),IMW[li],yi,css('--ink'));tip(tx('ihracat','exports'),EXW[li],ye,css('--accent2'));
+  x.globalAlpha=op;x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(ph?tx('dönem toplamı, SIPRI TIV; satış fiyatı değildir','period total, SIPRI TIV; not a sales price'):tx('beş yıllık dönem toplamı, SIPRI TIV (ortak silah hacmi birimi; satış fiyatı değildir)','five-year period total, SIPRI TIV (a common unit of weapons volume; not a sales price)'),b.x0,b.y1+42);
   x.restore();
 }
 function drawReversal(t,c,g,b){
@@ -726,7 +827,7 @@ function drawReversal(t,c,g,b){
     const m=Math.min(f.ps.length,Math.round(val/45)||1);
     for(let i=0;i<m;i++){const u=frac(t*5+f.ps[i]);particle(c,g,b,a,bb,f.o,ease(u),col,out?head:col,op*.85,1.5);}
     const P=dotAt(c,g,b,f.v,1.6+Math.sqrt(val)/8,col,op*.8);if(P&&named.has(f))lab.push([P[0],P[1],nm(f.k),out]);
-    if(P){const vi=(DATA.inW[f.k]||[])[wn]||0,vo=(DATA.outW[f.k]||[])[wn]||0;hit(P,1.6+Math.sqrt(val)/8,nm(f.k),[WINS[wn],vi>=.5?`Türkiye’ye sattı: ${nf(Math.round(vi))} TIV`:null,vo>=.5?`Türkiye’den aldı: ${nf(Math.round(vo))} TIV`:null,vi<.5&&vo<.5?'bu dönemde teslimat yok':null]);}}
+    if(P){const vi=(DATA.inW[f.k]||[])[wn]||0,vo=(DATA.outW[f.k]||[])[wn]||0;hit(P,1.6+Math.sqrt(val)/8,nm(f.k),[WINS[wn],vi>=.5?tx(`Türkiye’ye sattı: ${nf(Math.round(vi))} TIV`,`Sold to Türkiye: ${nf(Math.round(vi))} TIV`):null,vo>=.5?tx(`Türkiye’den aldı: ${nf(Math.round(vo))} TIV`,`Bought from Türkiye: ${nf(Math.round(vo))} TIV`):null,vi<.5&&vo<.5?tx('bu dönemde teslimat yok','no deliveries in this period'):null]);}}
   cue(c,g,op);
   const tb=drawTR(c,g,b,true);labels(c,lab,op,c.narrow?0:c.W-110,tb?[tb]:[]);x.restore();
 }
@@ -737,8 +838,8 @@ const MIX=(()=>{const side=o=>{const cells=[];GROUPS.forEach(gk=>{const n=Math.r
 function drawMix(t,c){
   const op=layer(t);if(op<=0)return;const x=c.cx,n=c.phone;
   const cols=40,step=n?Math.max(5,Math.floor((c.W-32)/cols)):Math.max(7,Math.floor(c.W*(c.narrow?.34:.38)/cols)),sz=step-1.5;
-  const blocks=n?[{key:'in',x0:16,y0:c.H*.38,lab:'aldıkları'},{key:'out',x0:16,y0:0,lab:'sattıkları'}]
-                :[{key:'in',x0:gutter(c),y0:c.H*.5,lab:'aldıkları'},{key:'out',x0:c.narrow?c.W*.5:c.W*.52,y0:c.H*.5,lab:'sattıkları'}];
+  const blocks=n?[{key:'in',x0:16,y0:c.H*.38,lab:tx('ithalat','imports')},{key:'out',x0:16,y0:0,lab:tx('ihracat','exports')}]
+                :[{key:'in',x0:gutter(c),y0:c.H*.5,lab:tx('ithalat','imports')},{key:'out',x0:c.narrow?c.W*.5:c.W*.52,y0:c.H*.5,lab:tx('ihracat','exports')}];
   let stepF=step;{const cb=capBot('mix',n?34:56);blocks.forEach(bl=>{if(bl.y0)bl.y0=Math.max(bl.y0,cb);});if(!n)stepF=Math.max(6,Math.min(step,Math.floor((c.H*.94-blocks[0].y0-44)/Math.ceil(MIX.in.length/cols))));}
   if(n)blocks[1].y0=blocks[0].y0+Math.ceil(MIX.in.length/cols)*step+84;
   const szF=stepF-1.5;x.save();
@@ -751,7 +852,7 @@ function drawMix(t,c){
     const right=bl.x0+cols*stepF;let kx=bl.x0,ky=bl.y0+Math.ceil(N/cols)*stepF+20;
     x.font=`12px ${css('--body')}`;x.globalAlpha=op*sstep(.5,.62,t);
     GROUPS.slice().sort((a,b)=>tot[b]-tot[a]).forEach(gk=>{const p=tot[gk]/sum;if(p<.005)return;
-      const lab=`${GNAME[gk]} %${nf(p*100,0)}`,w=x.measureText(lab).width+24;
+      const lab=`${GNAME[gk]} ${pc(nf(p*100,0))}`,w=x.measureText(lab).width+24;
       if(kx>bl.x0&&kx+w>right){kx=bl.x0;ky+=18;}
       x.fillStyle=css('--c-'+gk);x.beginPath();x.arc(kx+4,ky-4,4,0,Math.PI*2);x.fill();x.fillStyle=css('--ink2');x.fillText(lab,kx+12,ky);kx+=w;});
   }
@@ -771,15 +872,15 @@ function drawCustoms(t,c,g,gb){
   x.beginPath();monoTo(x,P,fy);x.strokeStyle=css('--accent');x.lineWidth=3;x.lineJoin='round';x.stroke();
   [max/2,max].forEach(v=>axisLab(x,money(v),b.x0+4,Y(v)+15,op));
   const yi0=Math.min(N-1,Math.round(fy)),lx=Lp[0]+11,ty=Math.max(b.y0+30,Math.min(b.y1-24,Lp[1]));x.fillStyle=css('--accent');x.beginPath();x.arc(Lp[0],Lp[1],5,0,Math.PI*2);x.fill();
-  x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(String(C93.years[yi0]),lx,ty-26);x.font=`600 ${ph?18:22}px ${body}`;x.fillStyle=css('--accent2');x.fillText(`${C93.rank[yi0]}. sıra`,lx,ty-4);
+  x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(String(C93.years[yi0]),lx,ty-26);x.font=`600 ${ph?18:22}px ${body}`;x.fillStyle=css('--accent2');x.fillText(tx(`${C93.rank[yi0]}. sıra`,ordE(C93.rank[yi0])),lx,ty-4);
   x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(money(C93.tr[yi0]),lx,ty+14);
-  x.fillText('93. fasıl ihracatı, cari ABD doları (CEPII BACI tahmini)',b.x0,b.y1+42);
+  x.fillText(tx('93. fasıl ihracatı, cari ABD doları (CEPII BACI tahmini)','Chapter 93 exports, current US dollars (CEPII BACI estimate)'),b.x0,b.y1+42);
   x.restore();
-  drawBubbles(c,g,gb,fy,op,{set:C93S,ref:300,rank:true,nLab:c.narrow?3:5,tLab:v=>`Türkiye ${nf(v,0)} mn $`,lab:i=>`${i.q.tr} ${nf(i.yv,0)}`,
-    note:c.narrow?'':`daire alanı ve sayı: gümrükte 93. fasıl ihracatı, mn $ (cari fiyatlarla), ${C93.years[Math.min(N-1,Math.round(fy))]}; ayrıntı için bir ülkenin üzerine gelin`,
-    tip:(it,rk)=>{const yi=Math.min(N-1,Math.round(fy)),tv=C93.tr[yi];return [`${C93.years[yi]}: ${money(it.yv)}`,`dünyada ${rk.get(it.q.k)}. sırada`,it.T||!tv?null:ratio(it.yv,tv)];}});
+  drawBubbles(c,g,gb,fy,op,{set:C93S,ref:300,rank:true,nLab:c.narrow?3:5,tLab:v=>`Türkiye ${mnS(nf(v,0))}`,lab:i=>`${i.q.tr} ${nf(i.yv,0)}`,
+    note:c.narrow?'':tx(`daire alanı ve sayı: gümrükte 93. fasıl ihracatı, mn $ (cari fiyatlarla), ${C93.years[Math.min(N-1,Math.round(fy))]}; ayrıntı için bir ülkenin üzerine gelin`,`circle area and number: Chapter 93 exports in customs data, $m (current prices), ${C93.years[Math.min(N-1,Math.round(fy))]}; hover over a country for details`),
+    tip:(it,rk)=>{const yi=Math.min(N-1,Math.round(fy)),tv=C93.tr[yi];return [`${C93.years[yi]}: ${money(it.yv)}`,tx(`dünyada ${rk.get(it.q.k)}. sırada`,`${ordE(rk.get(it.q.k))} in the world`),it.T||!tv?null:ratio(it.yv,tv)];}});
   const yi=Math.min(N-1,Math.round(fy));
-  setC('g-y',String(C93.years[yi]));setC('g-r',`${C93.rank[yi]}.`);setC('g-v',money(C93.tr[yi]));
+  setC('g-y',String(C93.years[yi]));setC('g-r',rkS(C93.rank[yi]));setC('g-v',money(C93.tr[yi]));
 }
 
 const D0=.14,D1=.76,DDUR=.07; 
@@ -792,7 +893,7 @@ function drawDrones(t,c,g,b){
   const lab=[];
   for(const [bb,n] of arrived){arcPath(c,g,b,TRV,bb.v,bb.om,acc,1,op*.2);
     const r=1.6+Math.sqrt(n)*(c.narrow?.7:.95);const P=dotAt(c,g,b,bb.v,r,acc,op*.9);if(P){dotAt(c,g,b,bb.v,r+4,acc,op*.22);if(n>=(c.narrow?20:14))lab.push([P[0],P[1],`${nm(bb.k)} ${nf(n)}`,false,n]);
-      const di=DINFO[bb.k];hit(P,r+3,nm(bb.k),[`${(yy=>yy>DY0?DY0+'–'+yy:DY0)(Math.min(DY1,Math.floor(DY0+clamp((t-D0)/(D1-D0))*(DY1-DY0+1))))}: ${nf(n)} İHA teslim edildi`,di?`ilk teslimat ${di.y}`:null,di?di.m:null]);}}
+      const di=DINFO[bb.k];hit(P,r+3,nm(bb.k),[`${(yy=>yy>DY0?DY0+'–'+yy:DY0)(Math.min(DY1,Math.floor(DY0+clamp((t-D0)/(D1-D0))*(DY1-DY0+1))))}: ${nf(n)} ${tx('İHA teslim edildi','drones delivered')}`,di?`${tx('ilk teslimat','first delivery')} ${di.y}`:null,di?di.m:null]);}}
   cue(c,g,op);
   lab.sort((a,b)=>b[4]-a[4]);drawTR(c,g,b,false);labels(c,lab.slice(0,c.narrow?3:6),op,c.narrow?0:c.W-110);x.restore();
   const y=Math.min(DY1,Math.floor(DY0+clamp((t-D0)/(D1-D0))*(DY1-DY0+1)));
@@ -802,23 +903,24 @@ function drawDrones(t,c,g,b){
     const rows=[...arrived].sort((a,z)=>z[1]-a[1]).slice(0,K),bh=ph||rh<34?8:10;x.save();x.globalAlpha=lo;
     x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(y>DY0?`${DY0}–${y}`:`${DY0}`,b0.x0,b0.y0);
     x.font=`600 ${ph?26:34}px ${body}`;x.fillStyle=css('--ink');const t1=nf(u);x.fillText(t1,b0.x0,b0.y0+(ph?28:36));const w1=x.measureText(t1).width;
-    x.font=`${ph?14:16}px ${body}`;x.fillStyle=css('--ink2');x.fillText(`İHA, ${nf(arrived.size)} ülkeye`,b0.x0+w1+8,b0.y0+(ph?28:36));
+    x.font=`${ph?14:16}px ${body}`;x.fillStyle=css('--ink2');x.fillText(tx(`İHA, ${nf(arrived.size)} ülkeye teslim edildi`,`drones, delivered to ${nf(arrived.size)} countries`),b0.x0+w1+8,b0.y0+(ph?28:36));
     rows.forEach(([bb,nn],i)=>{const yy=b0.y0+(ph?50:62)+i*rh;x.globalAlpha=lo;x.font=`${ph?13:14}px ${body}`;x.fillStyle=css('--ink2');x.fillText(nm(bb.k),b0.x0,yy+8);
       const tv=nf(nn);x.font=`600 ${ph?13:14}px ${body}`;x.fillStyle=css('--ink');x.fillText(tv,b0.x1-x.measureText(tv).width,yy+8);
       x.fillStyle=css('--accent');x.fillRect(b0.x0,yy+14,Math.max(2,(b0.x1-b0.x0)*nn/DMAX),bh);});
-    if(rows.length){x.globalAlpha=lo;x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText('en çok teslimat alan ülkeler, adet (SIPRI tahmini)',b0.x0,b0.y0+(ph?50:62)+K*rh+12);}
+    if(rows.length){x.globalAlpha=lo;x.font=`12px ${body}`;x.fillStyle=css('--ink2');wrapT(x,tx('en fazla İHA teslim edilen ülkeler; adet, SIPRI tahminlerine göre','countries receiving the most drones; units, based on SIPRI estimates'),b0.x0,b0.y0+(ph?50:62)+K*rh+12,b0.x1-b0.x0,16);}
     x.restore();}
 }
 
 const UC=DATA.uavc;
-const UCN=[{n:'Mini ve oyuncak',f:'mini ve oyuncak İHA’lar',w:"250 g’a kadar",sh:'quad',z:26},{n:'Tüketici',f:'tüketici İHA’ları',w:'250 g – 7 kg',sh:'quad',z:40},
+const UCN=[{n:'Mini ve oyuncak',f:'mini ve oyuncak İHA’lar',w:'250 grama kadar',sh:'quad',z:26},{n:'Tüketici tipi',f:'tüketici tipi İHA’lar',w:'250 gram–7 kg',sh:'quad',z:40},
   {n:'Profesyonel',f:'profesyonel İHA’lar',w:'7–25 kg',sh:'hexa',z:50},{n:'Tarım ve endüstri',f:'tarım ve endüstri İHA’ları',w:'25–150 kg',sh:'hexa',z:62},
   {n:'En ağır sınıf',f:'en ağır sınıf İHA',w:'150 kg üzeri',sh:'wing',z:80}];
+if(EN)[{n:'Mini and toy',f:'mini and toy drones',w:'up to 250 g'},{n:'Consumer',f:'consumer drones',w:'250 g–7 kg'},{n:'Professional',f:'professional drones',w:'7–25 kg'},{n:'Farming and industry',f:'farming and industry drones',w:'25–150 kg'},{n:'Heaviest class',f:'heaviest-class drones',w:'over 150 kg'}].forEach((o,i)=>Object.assign(UCN[i],o));
 const UST=[.3,.42,.51,.6,.69],UDUR=[.1,.08,.08,.08,.09]; 
 const uProg=(t,i)=>ease(clamp((t-UST[i])/UDUR[i]));
 const ULL={};[UC.all,...UC.cls].forEach(b=>b.top.forEach(q=>{if(q.ll)ULL[q.k]=vec(...q.ll);}));
-const USH={'Birleşik Krallık':'B. Krallık'};
-const uShare=v=>'%'+nf(v,v<1?2:1);
+const USH=EN?{'United Kingdom':'UK'}:{'Birleşik Krallık':'B. Krallık'};
+const uShare=v=>pc(nf(v,v<1?2:1));
 
 const USIL=(()=>{const N=240,Wd=200,Hd=120,out=[];
   UCN.forEach(cl=>{const oc=document.createElement('canvas');oc.width=Wd;oc.height=Hd;const o=oc.getContext('2d'),cx=Wd/2,cy=Hd/2,w=cl.z*2.2;o.fillStyle='#000';o.strokeStyle='#000';o.lineCap='round';
@@ -836,7 +938,7 @@ function drawSil(c,x0,y0,size,pos,alpha){
   x.save();x.globalAlpha=alpha;x.fillStyle=pos>3.5?css('--accent'):css('--ink2');
   for(let k=0;k<A.length;k++){const px=x0+size*lerp(A[k][0],B[k][0],f),py=y0+size*lerp(A[k][1],B[k][1],f);x.fillRect(px-d/2,py-d/2,d,d);}x.restore();}
 function uGeom(c){const n=c.narrow;
-  if(n){const S9=SC.find(s=>s.id==='classes'),x0=gutter(c),x1=c.W-gutter(c),y0=c.phone?c.H*.46:Math.max(c.H*.3,capBot('classes',72));let rh=Math.min(40,c.H*.046);
+  if(n){const S9=SC.find(s=>s.id==='classes'),x0=gutter(c),x1=c.W-gutter(c),y0=c.phone?Math.max(c.H*.46,capBot('classes',72)):Math.max(c.H*.3,capBot('classes',72));let rh=Math.min(40,c.H*.046);if(c.phone)rh=Math.max(26,Math.min(rh,(c.H-16-y0-52)/7.4)); 
     
     
     if(S9.cntEl){const ce=S9.cntEl;if(c.phone){ce.style.top='';ce.style.display='';}
@@ -855,7 +957,7 @@ const uCol=k=>k==='Turkiye'?css('--accent'):BIG3[k]?css(BIG3[k]):css('--ink3');
 function uFit(x,s,w){if(x.measureText(s).width<=w)return s;while(s.length>2&&x.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…';}
 function drawUCol(c,G,i,a,ox){ 
   const x=c.cx,cl=UC.cls[i],nm0=UCN[i],lead=cl.tr_rank===1,ink=css('--ink'),ink2=css('--ink2'),ink3=css('--ink3'),acc=css('--accent');
-  const mkt='pazar '+(cl.world>=1000?nf(cl.world/1000,2)+' mlr $':nf(cl.world,0)+' mn $');
+  const mkt=tx('pazar ','market ')+(cl.world>=1000?bnS(nf(cl.world/1000,2)):mnS(nf(cl.world,0)));
   x.save();x.globalAlpha=a;x.fillStyle=lead?acc:ink;x.font=`600 ${G.n||G.big?15:12.5}px ${css('--body')}`;x.fillText(uFit(x,nm0.n,G.cw),ox,G.y0+14);
   x.fillStyle=ink3;x.font=`${G.n||G.big?13:12}px ${css('--body')}`;
   if(G.n)x.fillText(nm0.w+', '+mkt,ox,G.y0+30);else{x.fillText(uFit(x,nm0.w,G.cw),ox,G.y0+30);x.fillText(uFit(x,mkt,G.cw),ox,G.y0+45);}
@@ -880,12 +982,12 @@ function drawClasses(t,c,g,b){
     its.sort((a,z)=>z.r-a.r).forEach(it=>{const T=it.q.k==='Turkiye',ty=uDotY(G,cl,it.q.k),m=ease(clamp(u0/.8)),rr=ease(clamp((u0-.2)/.8));
       const X=ty==null?it.P[0]:lerp(it.P[0],X0,m),Y=ty==null?it.P[1]-30*m:lerp(it.P[1],ty,m),r=lerp(it.r,T?4.5:3.5,ty==null?0:rr),a=op*(ty==null?1-m:1)*(T?.9:.55);
       x.globalAlpha=a*(T?1:.5);x.fillStyle=uCol(it.q.k);x.beginPath();x.arc(X,Y,r,0,Math.PI*2);x.fill();
-      if(u0<.08)hit([X,Y],r,it.q.tr,[`İHA ihracatı 2024: ${money(it.q.v)}`,`dünyada ${UC.all.top.indexOf(it.q)+1}. sırada, pay ${uShare(it.q.s)}`]);
+      if(u0<.08)hit([X,Y],r,it.q.tr,EN?[`Drone exports 2024: ${money(it.q.v)}`,`${ordE(UC.all.top.indexOf(it.q)+1)} in the world, share ${uShare(it.q.s)}`]:[`İHA ihracatı 2024: ${money(it.q.v)}`,`dünyada ${UC.all.top.indexOf(it.q)+1}. sırada, pay ${uShare(it.q.s)}`]);
       if(!T){x.globalAlpha=a;x.strokeStyle=uCol(it.q.k);x.lineWidth=1;x.stroke();}
-      if(u0<.05&&lab.length<(c.narrow?3:6))lab.push([X+r-6,Y,`${UC.all.top.indexOf(it.q)+1}. ${it.q.tr}${T?' '+nf(it.q.v,0)+' mn $':''}`,T]);});
+      if(u0<.05&&lab.length<(c.narrow?3:6))lab.push([X+r-6,Y,`${UC.all.top.indexOf(it.q)+1}. ${it.q.tr}${T?' '+mnS(nf(it.q.v,0)):''}`,T]);});
     labels(c,lab,op*(1-clamp(u0/.05)));
     if(u0<.05&&!c.narrow){x.globalAlpha=op*(1-clamp(u0/.05));x.fillStyle=css('--ink3');x.font=`12px ${css('--body')}`;
-      const nt='daire alanı: insansız hava aracı ihracatı 2024, tüm sınıflar (HS 8806), mn $';x.fillText(nt,clamp(g.x-x.measureText(nt).width/2,12,c.W-12),Math.min(c.H-14,g.y+g.R+22));}}
+      const nt=tx('daire alanı: insansız hava aracı ihracatı 2024, tüm sınıflar (HS 8806), mn $','circle area: drone exports 2024, all classes (HS 8806), $m');x.fillText(nt,clamp(g.x-x.measureText(nt).width/2,12,c.W-12),Math.min(c.H-14,g.y+g.R+22));}}
   
   if(ai>=0){
     if(!G.n){for(let i=0;i<=ai;i++){const p=uProg(t,i);drawUCol(c,G,i,op*(i===0?ease(clamp((u0-.55)/.45)):p),G.colX(i));}}
@@ -902,7 +1004,7 @@ function drawClasses(t,c,g,b){
     if(G.n){const sy=G.y0-44,cw=(G.cw-16)/5;x.font=`12px ${css('--body')}`;
       UC.cls.forEach((cl,i)=>{const X=G.x0+i*(cw+4),on=i===ai,seen=i<=ai;x.globalAlpha=op*(seen?(on?1:.6):.25);
         x.fillStyle=on?css('--accent'):css('--ink3');x.fillRect(X,sy+24,cw,on?3:1.5);x.fillStyle=cl.tr_rank===1&&seen?css('--accent'):css('--ink');
-        x.font=`600 15px ${css('--body')}`;x.fillText(seen?`${cl.tr_rank}.`:'–',X,sy+16);x.fillStyle=css('--ink3');x.font=`10px ${css('--body')}`;x.fillText(['≤250 g','0,25–7 kg','7–25 kg','25–150 kg','>150 kg'][i],X,sy+38);});}
+        x.font=`600 15px ${css('--body')}`;x.fillText(seen?rkS(cl.tr_rank):'–',X,sy+16);x.fillStyle=css('--ink3');x.font=`10px ${css('--body')}`;x.fillText(['≤250 g',tx('0,25–7 kg','0.25–7 kg'),'7–25 kg','25–150 kg','>150 kg'][i],X,sy+38);});}
     
     const pos=clamp(ai-1+uProg(t,ai),0,4);
     if(G.n){drawSil(c,G.x1-34,G.y0+12,64,pos,op*.9);}
@@ -910,13 +1012,14 @@ function drawClasses(t,c,g,b){
       const sx=c.W-92-120,sz=Math.min(200,(G.y0-cr.top-24)*1.4);if(sz>90&&cr.right<sx-sz/2-24)drawSil(c,sx,(cr.top+G.y0-30)/2,sz,pos,op*ease(clamp((u0-.4)/.6))*.9);}
     
     x.globalAlpha=op*clamp((u0-.6)/.4);x.fillStyle=css('--ink3');x.font=`12px ${css('--body')}`;
-    const ny=G.top+(G.n?7.4:7.6)*G.rh+18,n1='HS 8806 pozisyonu (HS 2022), 2024 ihracat payı, cari ABD doları',n2='sınıflar ağırlık aralığıdır; adlar yorum, siluetler şematiktir';
-    x.fillText(n1,G.x0,ny);x.fillText(n2,G.x0,ny+15);}
+    const ny=G.top+(G.n?7.4:7.6)*G.rh+18,n1=tx('HS 8806 pozisyonu (HS 2022), 2024 ihracat payı, cari ABD doları','HS 8806 (HS 2022), 2024 export share, current US dollars'),n2=tx('sınıflar ağırlık aralığıdır; adlar yorum, siluetler şematiktir','classes are weight ranges; names are ours, silhouettes schematic');
+    if(x.measureText(n1).width>G.x1-G.x0||x.measureText(n2).width>G.x1-G.x0)x.font=`11px ${css('--body')}`; 
+    const k1=wrapT(x,n1,G.x0,ny,G.x1-G.x0,14);wrapT(x,n2,G.x0,ny+14*k1+(G.n?0:1),G.x1-G.x0,14);}
   x.restore();
   
   const ci=UST.reduce((m,s0,i)=>uProg(t,i)>.5?i:m,-1); 
-  if(ci<0){setC('u-k',"tüm İHA’lar");roll('u-r',`${UC.all.tr_rank}.`);setC('u-s',uShare(100*UC.all.tr_v/UC.all.world));setC('u-w',nf(UC.all.world/1000,2));}
-  else{const cl=UC.cls[ci];setC('u-k',UCN[ci].f+', '+UCN[ci].w);roll('u-r',`${cl.tr_rank}.`);setC('u-s',uShare(cl.tr_s));setC('u-w',nf(cl.world/1000,2));}
+  if(ci<0){setC('u-k',tx('tüm İHA’lar','all drones'));roll('u-r',rkS(UC.all.tr_rank));setC('u-s',uShare(100*UC.all.tr_v/UC.all.world));setC('u-w',nf(UC.all.world/1000,2));}
+  else{const cl=UC.cls[ci];setC('u-k',UCN[ci].f+', '+UCN[ci].w);roll('u-r',rkS(cl.tr_rank));setC('u-s',uShare(cl.tr_s));setC('u-w',nf(cl.world/1000,2));}
   $('u-r').classList.toggle('acc',ci===4);
 }
 
@@ -927,28 +1030,28 @@ function drawNewCust(t,c,g,b){
   NC.forEach((w,i)=>{if(i>wi)return;cum+=DATA.newcust[i].names.length;const cur=i===wi;
     w.names.forEach((key,j)=>{const appear=cur?ease(clamp((fr-j/Math.max(1,w.names.length)*.6)/.25)):1;if(appear<=0)return;
       const P=dotAt(c,g,b,PV[key],cur?3.4:2.4,acc,op*(cur?1:.5)*appear);
-      if(P){const tot=(DATA.outW[key]||[]).reduce((a,q)=>a+q,0);hit(P,5,nm(key),[`ilk teslimat ${DATA.first[key]||w.lab}`,`${WINS[0].slice(0,4)}–${WINS[5].slice(5)} toplamı: ${nf(Math.round(tot))} TIV`]);}
+      if(P){const tot=(DATA.outW[key]||[]).reduce((a,q)=>a+q,0);hit(P,5,nm(key),EN?[`first delivery ${DATA.first[key]||w.lab}`,`${WINS[0].slice(0,4)}–${WINS[5].slice(5)} total: ${nf(Math.round(tot))} TIV`]:[`ilk teslimat ${DATA.first[key]||w.lab}`,`${WINS[0].slice(0,4)}–${WINS[5].slice(5)} toplamı: ${nf(Math.round(tot))} TIV`]);}
       if(P&&cur){dotAt(c,g,b,PV[key],3.4+12*(1-appear),acc,op*.25*(1-appear));lab.push([P[0],P[1],nm(key),false]);}});});
   drawTR(c,g,b,false);labels(c,lab.slice(0,c.narrow?4:8),op*.95,c.narrow?0:c.W-110);x.restore();cue(c,g,op);
   {const lo=layer(t),n=c.narrow,ph=c.phone,body=css('--body'),b0={x0:gutter(c),x1:n?c.W-gutter(c):c.W*.42,y0:n?c.H*(ph?.36:.34):c.H*.44,y1:n?c.H*(ph?.6:.58):c.H*.8};b0.y0=Math.max(b0.y0,capBot('newcust',n?28:40));
     b0.y1=n?b0.y1:Math.min(b0.y1,b0.y0+250);const cw=(b0.x1-b0.x0)/NC.length,per=ph?3:4,pit=ph?13:21,r=ph?4.5:7.5;x.save();x.globalAlpha=lo;
-    x.font=`13px ${body}`;x.fillStyle=css('--ink2');x.fillText(`toplam ${nf(cum)} alıcı ülke; ${nf(DATA.newcustPre.length)} ülke ${WYR[0][0]} öncesinden`,b0.x0,b0.y0);
+    x.font=`13px ${body}`;x.fillStyle=css('--ink2');x.fillText(tx(`Toplam ${nf(cum)} alıcı ülke`,`${nf(cum)} buyer countries in total`),b0.x0,b0.y0);x.font=`12px ${body}`;wrapT(x,tx(`${WYR[0][0]} öncesinde Türkiye’den teslimat alan ${nf(DATA.newcustPre.length)} ülke de bu toplama dâhildir.`,`The total includes the ${numw(DATA.newcustPre.length)} countries that received deliveries from Türkiye before ${WYR[0][0]}.`),b0.x0,b0.y0+17,b0.x1-b0.x0,15);
     x.strokeStyle=css('--grid');x.lineWidth=1;x.beginPath();x.moveTo(b0.x0,b0.y1+.5);x.lineTo(b0.x1,b0.y1+.5);x.stroke();
     NC.forEach((w,i)=>{const cx0=b0.x0+i*cw+(cw-per*pit)/2+pit/2,N=DATA.newcust[i].names.length,cur=i===wi,seen=i<=wi;let shown=0;
       for(let j=0;j<N;j++){const ap=!seen?0:cur?ease(clamp((fr-j/Math.max(1,N)*.6)/.25)):1;if(ap<=0)continue;shown++;
         x.globalAlpha=lo*ap*(cur?1:.45);x.fillStyle=acc;x.beginPath();x.arc(cx0+(j%per)*pit,b0.y1-10-Math.floor(j/per)*pit-(1-ap)*10,r,0,Math.PI*2);x.fill();}
       const s0=ph?`’${w.lab.slice(2,4)}–${w.lab.slice(7)}`:w.lab,tw=x.measureText(s0).width;x.globalAlpha=lo*(seen?1:.4);x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText(s0,b0.x0+i*cw+(cw-x.measureText(s0).width)/2,b0.y1+20);
       if(seen&&shown){const tv=String(shown);x.globalAlpha=lo;x.font=`600 ${ph?14:16}px ${body}`;x.fillStyle=cur?css('--accent2'):css('--ink');x.fillText(tv,b0.x0+i*cw+(cw-x.measureText(tv).width)/2,b0.y1-10-Math.ceil(N/per)*pit-6);}});
-    x.globalAlpha=lo;x.font=`12px ${body}`;x.fillStyle=css('--ink2');x.fillText('her nokta, Türkiye’den ilk kez teslimat alan bir ülke (SIPRI)',b0.x0,b0.y1+42);x.restore();}
+    x.globalAlpha=lo;x.font=`12px ${body}`;x.fillStyle=css('--ink2');wrapT(x,tx('her nokta, Türkiye’den ilk kez büyük konvansiyonel silah sistemi teslim alan bir ülkeyi temsil ediyor; kaynak: SIPRI Silah Transferleri Veritabanı','each dot is a country receiving major conventional weapon systems from Türkiye for the first time; source: SIPRI Arms Transfers Database'),b0.x0,b0.y1+42,b0.x1-b0.x0,16);x.restore();}
 }
 
 function drawRank(t,c){
   const op=sstep(.03,.18,t)*(1-sstep(.92,1,t));if(op<=0)return;const x=c.cx,n=c.narrow;
-  const g0=gutter(c),b=c.phone?{x0:40,x1:c.W-104,y0:c.H*.42,y1:c.H*.9}:n?{x0:g0+24,x1:c.W-g0-96,y0:Math.max(c.H*.3,capBot('rank',44)),y1:c.H-56}:{x0:c.W*.52,x1:c.W*.82,y0:c.H*.18,y1:c.H*.86},maxR=32;
+  const g0=gutter(c),b=c.phone?{x0:40,x1:c.W-104,y0:Math.max(c.H*.42,capBot('rank',40)),y1:c.H*.9}:n?{x0:g0+24,x1:c.W-g0-96,y0:Math.max(c.H*.3,capBot('rank',44)),y1:c.H-56}:{x0:c.W*.52,x1:c.W*.82,y0:c.H*.18,y1:c.H*.86},maxR=32;
   const X=i=>b.x0+(b.x1-b.x0)*i/5,Y=r=>b.y0+(b.y1-b.y0)*(Math.min(r,maxR)-1)/(maxR-1);
   const pos=clamp((t-.2)/.62)*5;
   x.save();x.globalAlpha=op;x.font=`12px ${css('--body')}`;x.fillStyle=css('--ink3');x.strokeStyle=css('--grid');x.lineWidth=1;
-  [1,10,20,30].forEach(r=>{x.beginPath();x.moveTo(b.x0,Y(r));x.lineTo(b.x1,Y(r));x.stroke();const s=`${r}.`;x.fillText(s,b.x0-8-x.measureText(s).width,Y(r)+4);});
+  [1,10,20,30].forEach(r=>{x.beginPath();x.moveTo(b.x0,Y(r));x.lineTo(b.x1,Y(r));x.stroke();const s=EN?String(r):`${r}.`;x.fillText(s,b.x0-8-x.measureText(s).width,Y(r)+4);});
   WINS.forEach((w,i)=>{const s=c.phone?`’${w.slice(2,4)}`:`${w.slice(0,4)}–${w.slice(7)}`;x.globalAlpha=op*(i<=pos+.01?1:.35);x.fillText(s,X(i)-x.measureText(s).width/2,b.y1+20);});
   x.globalAlpha=op;
   const path=(rs,col,dash,wd)=>{x.setLineDash(dash);x.strokeStyle=col;x.lineWidth=wd;x.beginPath();const m=Math.floor(pos),f=pos-m;
@@ -957,18 +1060,21 @@ function drawRank(t,c){
   const ie=path(RK.im,`rgba(${css('--inflow')},.6)`,[4,5],1.5);x.fillStyle=`rgb(${css('--inflow')})`;x.beginPath();x.arc(ie[0],ie[1],3,0,Math.PI*2);x.fill();
   const ee=path(RK.ex,css('--accent'),[],3);x.font=`600 12px ${css('--body')}`;
   for(let i=0;i<=Math.min(5,Math.floor(pos+.001));i++){x.fillStyle=css('--accent');x.beginPath();x.arc(X(i),Y(RK.ex[i]),4,0,Math.PI*2);x.fill();
-    const s=`${RK.ex[i]}.`;x.fillStyle=css('--accent2');x.fillText(s,i===5?X(i)-14-x.measureText(s).width:X(i)-8,Y(RK.ex[i])-10);}
+    const s=rkS(RK.ex[i]);x.fillStyle=css('--accent2');x.fillText(s,i===5?X(i)-14-x.measureText(s).width:X(i)-8,Y(RK.ex[i])-10);}
   x.fillStyle=css('--accent');x.beginPath();x.arc(ee[0],ee[1],6,0,Math.PI*2);x.fill();
   const fin=sstep(.8,.9,t);
-  x.globalAlpha=op*(1-fin);x.font=`500 12px ${css('--body')}`;x.fillStyle=css('--ink3');x.fillText('ithalatta sıra',X(0)+10,Y(RK.im[0])-8);x.globalAlpha=op;if(fin>0){x.globalAlpha=op*fin;x.font=`500 ${n?11:12}px ${css('--body')}`;
+  x.globalAlpha=op*(1-fin);x.font=`500 12px ${css('--body')}`;x.fillStyle=css('--ink3');x.fillText(tx('ithalatta sıra','rank in imports'),X(0)+10,Y(RK.im[0])-8);x.globalAlpha=op;if(fin>0){x.globalAlpha=op*fin;x.font=`500 ${n?11:12}px ${css('--body')}`;
     RK.top12.forEach((key,i)=>{const r=i+1,isT=key==='Turkiye';if(!isT&&n&&r>3&&r!==10&&r!==12)return;x.fillStyle=isT?css('--accent2'):css('--ink3');x.fillText(`${r}. ${nm(key)}`,b.x1+12,Y(r)+4);});
-    x.fillStyle=css('--ink3');x.fillText(n?'ithalat':'ithalatta sıra',ie[0]+8,ie[1]+16);}
+    x.fillStyle=css('--ink3');x.fillText(n?tx('ithalat','imports'):tx('ithalatta sıra','rank in imports'),ie[0]+8,ie[1]+16);}
   x.restore();
 }
 
 
-const CNT={
-  world:`<div><div class="k">yıl</div><div class="v s" id="w-y">1995</div></div><div><div class="k">dünya askerî harcaması</div><div class="v s"><span id="w-v">0</span><span class="u">mlr $</span></div></div>`,
+const CNT=EN?{
+  world:`<div><div class="k">year</div><div class="v s" id="w-y">1995</div></div><div><div class="k">world military spending</div><div class="v s"><span class="u p">$</span><span id="w-v">0</span><span class="u">bn</span></div></div>`,
+  classes:`<div><div class="k" id="u-k">all drones</div><div class="v"><span id="u-r">6th</span><span class="u">place</span></div></div><div><div class="k">Türkiye’s world share</div><div class="v s" id="u-s">3.8%</div></div><div><div class="k">world market</div><div class="v s"><span class="u p">$</span><span id="u-w">0</span><span class="u">bn</span></div></div>`
+}:{
+  world:`<div><div class="k">yıl</div><div class="v s" id="w-y">1995</div></div><div><div class="k">dünya genelinde askerî harcama</div><div class="v s"><span id="w-v">0</span><span class="u">mlr $</span></div></div>`,
   classes:`<div><div class="k" id="u-k">tüm İHA’lar</div><div class="v"><span id="u-r">6.</span><span class="u">sıra</span></div></div><div><div class="k">Türkiye’nin dünya payı</div><div class="v s" id="u-s">%3,8</div></div><div><div class="k">dünya pazarı</div><div class="v s"><span id="u-w">0</span><span class="u">mlr $</span></div></div>`
 };
 SC.forEach((s,i)=>{const L1=L.caps[i];const d=document.createElement('div');d.className='cap'+(L1.cls?' '+L1.cls:'');
@@ -1022,7 +1128,7 @@ function render(p){
   fade($('hint'),1-sstep(.003,.02,p),0,true);
   const past=scrollY>track.offsetTop+track.offsetHeight-innerHeight*.6,onI=on;
   [...$('chapters').children].forEach((b,i)=>b.classList.toggle('on',i===onI));
-  if(render.on!==onI){render.on=onI;const hh=SC[onI].capEl.querySelector('h1,h2');$('cv').setAttribute('aria-label','Grafik: '+(hh?hh.textContent:''));}
+  if(render.on!==onI){render.on=onI;const hh=SC[onI].capEl.querySelector('h1,h2');$('cv').setAttribute('aria-label',tx('Grafik: ','Chart: ')+(hh?hh.textContent:''));}
   $('chapters').style.opacity=past?'0':'1';$('chapters').style.pointerEvents=past?'none':'';
   [...$('segs').children].forEach((b,i)=>b.classList.toggle('on',i<=onI));
 }
@@ -1057,9 +1163,9 @@ function exBuild(){ROWS=exRows();EXV.forEach(e=>e.tgt=0);
   exPanel();exUpdate();exHash();exFit();dirty=true;}
 
 function exControls(){
-  $('exDir').innerHTML=[['out','sattı'],['in','aldı']].map(([d,l])=>`<button type="button" data-d="${d}" aria-pressed="false"><span class="k">${l}</span><span class="n"><span id="xd-${d}">0</span><small>TIV</small></span></button>`).join('');
+  $('exDir').innerHTML=[['out',tx('ihraç edilen','exported')],['in',tx('ithal edilen','imported')]].map(([d,l])=>`<button type="button" data-d="${d}" aria-pressed="false"><span class="k">${l}</span><span class="n"><span id="xd-${d}">0</span><small>TIV</small></span></button>`).join('');
   $('exDir').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(EX.dir===b.dataset.d)return;EX.dir=b.dataset.d;EX.sel=null;exBuild();});
-  const per=$('exPer');per.innerHTML=WINS.map((w,i)=>`<button type="button" data-w="${i}" aria-pressed="false" aria-label="${w}"><b class="bar" style="height:0"></b><span>${w.slice(0,4)}<small>–${w.slice(5)}</small></span></button>`).join('')+`<button type="button" class="all" data-w="all" aria-pressed="false"><span>Tümü<small>30 yıl</small></span></button>`;
+  const per=$('exPer');per.innerHTML=WINS.map((w,i)=>`<button type="button" data-w="${i}" aria-pressed="false" aria-label="${w}"><b class="bar" style="height:0"></b><span>${w.slice(0,4)}<small>–${w.slice(5)}</small></span></button>`).join('')+`<button type="button" class="all" data-w="all" aria-pressed="false"><span>${tx('Tümü','All')}<small>${tx('30 yıl','30 years')}</small></span></button>`;
   const setW=v=>{const nw=v==='all'?ALLW:[+v];if(nw.join()===EX.w.join())return;EX.w=nw;exBuild();};
   per.querySelectorAll('button').forEach(b=>b.onclick=()=>setW(b.dataset.w));
   let drag=null,wait=null;const at=x=>{for(const b of per.children){const r=b.getBoundingClientRect();if(x>=r.left-2&&x<=r.right+2)return b.dataset.w;}return null;};
@@ -1071,7 +1177,7 @@ function exControls(){
   const stop=e=>{if(e.type==='lostpointercapture'&&e.target!==per)return;if(e.type==='blur'||e.pointerId===drag)drag=null;if(wait&&(e.type==='blur'||e.pointerId===wait.id))wait=null;};['pointerup','pointercancel','lostpointercapture'].forEach(t=>per.addEventListener(t,stop));addEventListener('blur',stop);
   const setC2=g=>{EX.cat=EX.cat===g?null:g;exBuild();};
   $('exMix').innerHTML=GROUPS.map(g=>`<button type="button" data-g="${g}" aria-label="${GNAME[g]}" style="width:0"><i style="background:var(--c-${g})"></i></button>`).join('');
-  $('exKey').innerHTML=GROUPS.map(g=>`<button type="button" data-g="${g}" aria-pressed="false"><i style="background:var(--c-${g})"></i><span>${GNAME[g]}</span> <b></b></button>`).join('');
+  $('exKey').innerHTML=GROUPS.map(g=>`<button type="button" data-g="${g}" aria-pressed="false"><i style="background:var(--c-${g})"></i><span>${GKEY[g]}</span> <b></b></button>`).join('');
   $('exMix').querySelectorAll('button').forEach(b=>b.onclick=()=>setC2(b.dataset.g));
   $('exKey').querySelectorAll('button').forEach(b=>b.onclick=()=>setC2(b.dataset.g));
 }
@@ -1088,8 +1194,8 @@ function exUpdate(){
   const m=mixVals(EX.dir,sel),sum=Object.values(m).reduce((a,b)=>a+b,0)||1,mixW=$('exMix').clientWidth;
   $('exMix').classList.toggle('f',!!EX.cat);$('exKey').classList.toggle('f',!!EX.cat);
   $('exMix').querySelectorAll('button').forEach(b=>{const p=m[b.dataset.g]/sum;b.style.width=(p*100).toFixed(2)+'%';b.style.display=p<.002?'none':'';b.disabled=p*mixW<24;b.setAttribute('aria-pressed',String(EX.cat===b.dataset.g));});
-  $('exKey').querySelectorAll('button').forEach(b=>{const p=m[b.dataset.g]/sum;b.style.display=p<.005&&EX.cat!==b.dataset.g?'none':'';b.querySelector('b').textContent='%'+nf(p*100,0);b.setAttribute('aria-pressed',String(EX.cat===b.dataset.g));});
-  $('exMixL').innerHTML=EX.cat?`${who}${who?GNAME[EX.cat]:cap1(GNAME[EX.cat])} seçili; kaldırmak için yeniden tıklayın`:`${who}${who?'silah türü':'Silah türü'}`;
+  $('exKey').querySelectorAll('button').forEach(b=>{const p=m[b.dataset.g]/sum;b.style.display=p<.005&&EX.cat!==b.dataset.g?'none':'';b.querySelector('b').textContent=pc(nf(p*100,0));b.setAttribute('aria-pressed',String(EX.cat===b.dataset.g));});
+  $('exMixL').innerHTML=EN?(EX.cat?`${who}${who?GNAME[EX.cat]:cap1(GNAME[EX.cat])} selected; click again to clear`:`${who}${who?'weapon system type':'Weapon system type'}`):EX.cat?`${who}${who?GNAME[EX.cat]:cap1(GNAME[EX.cat])} seçili; kaldırmak için yeniden tıklayın`:`${who}${who?'silah sistemi türü':'Silah sistemi türü'}`;
   exLayout();
 }
 
@@ -1097,15 +1203,15 @@ function exLayout(snap){const c=stage;if(!c.narrow)return;const el=SC[SC.length-
   XN.ty=(top+bot)/2/c.H;XN.tR=R/m;if(snap||!XN.set||reduce){XN.y=XN.ty;XN.R=XN.tR;XN.set=true;}dirty=true;}
 function exPanel(){
   const box=$('exList');if(!box)return;const old={};box.querySelectorAll('[data-id]').forEach(el=>old[el.dataset.id]=el.getBoundingClientRect().top);
-  if(EX.sel){const r=EX.sel,first=r.d==='out'&&DATA.first[r.k]?`, ilk teslimat ${DATA.first[r.k]}`:'';
-    box.innerHTML=`<button class="back" type="button" id="exBack">← liste</button>
-      <div class="ex-name">${esc(nm(r.k))}</div><div class="ex-sub">${r.d==='in'?'Türkiye’ye sattı':'Türkiye’den aldı'}, ${exWL()}, ${esc(EX.cat?GNAME[EX.cat]:'tüm türler')}${first}</div>
+  if(EX.sel){const r=EX.sel,first=r.d==='out'&&DATA.first[r.k]?`, ${tx('ilk teslimat','first delivery')} ${DATA.first[r.k]}`:'';
+    box.innerHTML=`<button class="back" type="button" id="exBack">← ${tx('liste','list')}</button>
+      <div class="ex-name">${esc(nm(r.k))}</div><div class="ex-sub">${r.d==='in'?tx('Türkiye’ye sattı','Sold to Türkiye'):tx('Türkiye’den aldı','Bought from Türkiye')}, ${exWL()}, ${esc(EX.cat?GNAME[EX.cat]:tx('tüm türler','all types'))}${first}</div>
       <div class="ex-big">${nf(Math.round(r.v))}<small>TIV</small></div>`;
     $('exBack').onclick=()=>{EX.sel=null;exPanel();exUpdate();exHash();dirty=true;const f=document.querySelector('#exList .ex-row');if(f)f.focus({preventScroll:true});};
     if(document.activeElement===document.body||box.contains(document.activeElement)||exPanel.kb){exPanel.kb=false;$('exBack').focus({preventScroll:true});}return;}
   const n=stage.narrow?3:5,vmax=ROWS.length?ROWS[0].v:1;
   box.innerHTML=ROWS.length?ROWS.slice(0,n).map((r,i)=>`<button type="button" class="ex-row" data-id="${r.d}:${r.k}" data-i="${i}"><span>${i+1}. ${esc(nm(r.k))}</span><span>${nf(Math.round(r.v))}</span><i style="width:${(r.v/vmax*100).toFixed(1)}%;background:var(--c-${r.g})"></i></button>`).join('')
-    +`<div class="ex-more">${ROWS.length>n?`ve ${nf(ROWS.length-n)} ülke daha: küredeki gri noktalar`:''}</div>`:'<div class="ex-more">Bu seçimde kayıt yok</div>';
+    +`<div class="ex-more">${ROWS.length>n?tx(`ve ${nf(ROWS.length-n)} ülke daha: küredeki gri noktalar`,`and ${nf(ROWS.length-n)} more countries: the gray dots on the globe`):''}</div>`:`<div class="ex-more">${tx('Bu seçimde kayıt yok','No records for this selection')}</div>`;
   box.querySelectorAll('[data-i]').forEach(b=>{const r=ROWS[+b.dataset.i];b.onclick=e=>{exPanel.kb=e.detail===0;exSelect(r);};b.onmouseenter=()=>{EX.hover=r;dirty=true;};b.onmouseleave=()=>{EX.hover=null;dirty=true;};
     b.onfocus=()=>{EX.hover=r;dirty=true;};b.onblur=()=>{EX.hover=null;dirty=true;};});
   if(!reduce)box.querySelectorAll('[data-id]').forEach(el=>{const o=old[el.dataset.id],nw=el.getBoundingClientRect().top;
@@ -1142,7 +1248,7 @@ function drawExplore(t,c,g,b){
   const lab=[],dots=[];EXI.forEach(e=>{const r=e.r,hl=same(focus,r),rad=(c.narrow?.65:1)*(2+Math.sqrt(e.cur/EXMAX)*7),dim=focus&&!hl?.35:1;
     const P=dotAt(c,g,b,PV[r.k],rad,grey,op*.55*(1-e.l)*dim);e._p=P;if(!P)return;dotAt(c,g,b,PV[r.k],rad,e.col,op*.95*e.l*dim);
     if(e.l>.5)dots.push([P[0],P[1],rad]);if(e.tgt>0&&(TOP.has(r)||hl))lab.push([P[0],P[1],nm(r.k),hl,rad]);
-    if(e.tgt>0)hit(P,rad,nm(r.k),[`${r.d==='out'?'Türkiye’den aldı':'Türkiye’ye sattı'}: ${nf(Math.round(r.v))} TIV`,exWL(),`en büyük tür: ${GNAME[r.g]||''}`]);});
+    if(e.tgt>0)hit(P,rad,nm(r.k),[`${r.d==='out'?tx('Türkiye’den aldı','Bought from Türkiye'):tx('Türkiye’ye sattı','Sold to Türkiye')}: ${nf(Math.round(r.v))} TIV`,exWL(),`${tx('en büyük tür','largest type')}: ${GNAME[r.g]||''}`]);});
   drawTR(c,g,b,false);exLabels(c,lab,dots,op,proj(TRV,g,b));x.restore();
 }
 
@@ -1175,12 +1281,16 @@ function pick(px,py){let best=null,bd=16;EXI.forEach(e=>{if(!e._p||e.tgt===0)ret
   addEventListener('keydown',e=>{if(e.key==='Escape'){TIPOFF=TIPK;tipHide();}});})();
 
 
-function syncTheme(){const d=document.documentElement.dataset.theme==='dark';$('themeToggle').textContent=d?'☀':'☾';$('themeToggle').setAttribute('aria-label',d?'Açık temaya geçin':'Koyu temaya geçin');}
+function syncTheme(){const d=document.documentElement.dataset.theme==='dark';$('themeToggle').textContent=d?'☀':'☾';$('themeToggle').setAttribute('aria-label',d?tx('Açık temaya geçin','Switch to light theme'):tx('Koyu temaya geçin','Switch to dark theme'));}
 $('themeToggle').onclick=()=>{const r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('trr-theme',t);}catch(e){}
   CSS={};syncTheme();dirty=true;exPanel();exUpdate();};
 syncTheme();
 
 
+if(EN){document.documentElement.lang='en';if(document.title==='İthalatçıdan ihracatçıya · Savunma')document.title='From importer to exporter · Defense'; 
+  const md=document.querySelector('meta[name="description"]');if(md&&/^Türkiye’nin savunma/.test(md.content))md.setAttribute('content','Türkiye’s defense trade, 1995–2025: from a country that buys weapons to one that sells them, with SIPRI and CEPII BACI data.');
+  const st=(sel,t)=>{const e=document.querySelector(sel);if(e)e.textContent=t;};st('.brand','IPC, Defense');st('.after summary','What these data do not show');
+  $('hint').firstChild.textContent='scroll down';$('chapters').setAttribute('aria-label','Scenes');$('themeToggle').setAttribute('aria-label','Change the theme');$('cv').setAttribute('aria-label','Chart');}
 $('limits').innerHTML=L.limits.map(s=>`<li>${esc(s)}</li>`).join('');
 $('src').textContent=L.src;
 

@@ -41,6 +41,15 @@
   </url>
   <url>
     <loc>https://sametapaydin.github.io/tr/panolar/savunma-ticareti/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sametapaydin.github.io/tr/panolar/savunma-ticareti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sametapaydin.github.io/en/dashboards/defence-trade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sametapaydin.github.io/tr/panolar/savunma-ticareti/"/>
+  </url>
+  <url>
+    <loc>https://sametapaydin.github.io/en/dashboards/defence-trade/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sametapaydin.github.io/tr/panolar/savunma-ticareti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sametapaydin.github.io/en/dashboards/defence-trade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sametapaydin.github.io/tr/panolar/savunma-ticareti/"/>
   </url>
   <url>
     <loc>https://sametapaydin.github.io/tr/panolar/dis-ticaret-haritasi/</loc>
