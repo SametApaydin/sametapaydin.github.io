@@ -12,24 +12,35 @@
   main{max-width:960px;margin:0 auto;padding:clamp(2rem,6vh,4rem) clamp(1rem,4vw,3rem) 4rem}
   h1{font-size:clamp(1.75rem,1.4rem + 1.2vw,2.5rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:0 0 .5rem}
   .lead{color:var(--ink2);margin:0 0 2.5rem;max-width:36em}
-  h2{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;margin:2.5rem 0 .6rem}
-  video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0b0b0b}
+  h2{font-size:1.5rem;font-weight:500;letter-spacing:-.02em;margin:3rem 0 .6rem}
+  h3{font-size:1.0625rem;font-weight:500;margin:1.5rem 0 .5rem}
+  video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#161719}
   video.light{background:#fff;box-shadow:0 0 0 1px var(--rule)}
 </style>
 </head>
 <body>
 <main>
   <h1>Kısa tanıtım (Demo)</h1>
-  <p class="lead">İPM Jeoekonomi Birimi’ni tanıtan 36 saniyelik film, açık ve koyu zeminde.</p>
+  <p class="lead">İPM Jeoekonomi Birimi’ni tanıtan kısa film, Türkçe ve İngilizce, açık ve koyu zeminde.</p>
 
-  <h2>Açık zemin</h2>
-  <video class="light" controls preload="metadata" playsinline poster="kisa-tanitim-acik.jpg" aria-label="Kısa tanıtım filmi, açık zemin">
+  <h2>Türkçe</h2>
+  <h3>Açık zemin</h3>
+  <video class="light" controls preload="metadata" playsinline poster="kisa-tanitim-acik.jpg" aria-label="Kısa tanıtım filmi, Türkçe, açık zemin">
     <source src="kisa-tanitim-acik.mp4" type="video/mp4">
   </video>
+  <h3>Koyu zemin</h3>
+  <video controls preload="metadata" playsinline poster="kisa-tanitim-koyu.jpg?v=2" aria-label="Kısa tanıtım filmi, Türkçe, koyu zemin">
+    <source src="kisa-tanitim-koyu.mp4?v=2" type="video/mp4">
+  </video>
 
-  <h2>Koyu zemin</h2>
-  <video controls preload="metadata" playsinline poster="kisa-tanitim-koyu.jpg" aria-label="Kısa tanıtım filmi, koyu zemin">
-    <source src="kisa-tanitim-koyu.mp4" type="video/mp4">
+  <h2>İngilizce</h2>
+  <h3>Açık zemin</h3>
+  <video class="light" controls preload="metadata" playsinline poster="kisa-tanitim-ingilizce-acik.jpg" aria-label="Kısa tanıtım filmi, İngilizce, açık zemin">
+    <source src="kisa-tanitim-ingilizce-acik.mp4" type="video/mp4">
+  </video>
+  <h3>Koyu zemin</h3>
+  <video controls preload="metadata" playsinline poster="kisa-tanitim-ingilizce-koyu.jpg" aria-label="Kısa tanıtım filmi, İngilizce, koyu zemin">
+    <source src="kisa-tanitim-ingilizce-koyu.mp4" type="video/mp4">
   </video>
 
   <h2>Jeoekonomi sayfası için görseller</h2>
