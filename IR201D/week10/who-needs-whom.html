@@ -81,6 +81,7 @@ p{margin:0}
 .dot.on{background:var(--accent)}
 .nbtn{border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;padding:10px 20px;cursor:pointer}
 .nbtn:hover{background:#174b75}
+a.nbtn{text-decoration:none}
 .pbtn{border:0;background:none;color:var(--mute);cursor:pointer;padding:10px 6px}
 
 /* One layout on every screen: evidence on the left, words on the right */
@@ -262,22 +263,29 @@ html.tdark .grid{stroke:#2c3136}
           <div class="num b" data-not="2"><b>125%</b><span>Beijing, on US goods, from April 12</span></div>
           <div data-only="1"><div class="defs"><b>Hold</b><span>keep your tariff</span><b>Deal</b><span>offer to lower it</span><span class="k">Vote on three: fist is hold, open hand is deal.</span></div></div>
           <div data-only="2">
-            <p class="answer" data-to="m1_hh"><b>No best move.</b> If the other side holds, you should deal. If it deals, you should hold. The side that fears “Trade stops” less can hold longer.<span class="term">FLS ch. 2, p. 89: in Chicken the winner is the side <i>“more willing to risk a crash.”</i> p. 66: bargaining power goes to whoever is <i>“most willing to endure”</i> the no-deal outcome.</span></p>
+            <p class="answer" data-to="m1_hh"><b>No safe move.</b> If Beijing holds, Washington does better by dealing. If Beijing deals, Washington does better by holding. The same is true for Beijing. So each side waits for the other to back down, and the side less afraid of “Trade stops” can wait longer.<span class="term">FLS ch. 2, p. 89: in Chicken the winner is the side <i>“more willing to risk a crash.”</i> p. 66: bargaining power goes to whoever is <i>“most willing to endure”</i> the no-deal outcome.</span></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Soybeans (China customs via Reuters, October 20, 2025. FLS ch. 2, p. 68. FLS ch. 7, p. 337. USDA, December 8, 2025) -->
-    <section class="screen" data-name="Soybeans" data-beats="2" id="sSoy">
-      <h1 class="q">Beijing’s first card: soybeans. Who can replace whom?</h1>
+    <!-- 3. Soybeans (China customs via Reuters, October 20, 2025. FLS ch. 2, p. 68. FLS ch. 7, pp. 321, 337. USDA, December 8, 2025. Investigate Midwest, November 13, 2024) -->
+    <section class="screen" data-name="Soybeans" data-beats="3" id="sSoy">
+      <h1 class="q">
+        <span data-not="2">Beijing’s first card: soybeans. Who can replace whom?</span>
+        <span data-only="2">Why soybeans? Who grows them, and how do they vote?</span>
+      </h1>
       <div class="cols">
         <div class="L"><svg id="soyFig" viewBox="0 0 700 270" role="img" aria-label="China's soybean imports: from the US 1.7 million tonnes in September 2024 and none in September 2025, from Brazil 10.96 million tonnes in September 2025"></svg></div>
         <div class="R">
-          <div class="olist" data-not="1"><p>Can China find another seller?</p><p>Can US farmers find another buyer?</p></div>
+          <div class="olist" data-only="0"><p>Can China find another seller?</p><p>Can US farmers find another buyer?</p></div>
           <div data-only="1">
-            <p class="answer" data-to="soyBrazil"><b>China had an outside option: Brazil.</b> It could stop buying from America. Washington later paid its own farmers $12 billion.<span class="term">China customs data, reported October 20, 2025. USDA, December 8, 2025.</span></p>
+            <p class="answer" data-to="soyBrazil"><b>China had an outside option: Brazil.</b> It could stop buying from America.<span class="term">China customs data, reported October 20, 2025.</span></p>
             <p class="ev"><i>“The availability of this outside option allowed China to continue resisting American trade pressure without forgoing a key food product.”</i><span>FLS ch. 2, p. 68, on the 2018 to 2019 trade war. Then US soybean exports to China <i>“fell 94 percent”</i> (ch. 7, p. 337).</span></p>
+          </div>
+          <div data-only="2">
+            <p class="answer" data-to="soyZero"><b>The loss lands on Trump’s own voters.</b> In 2024 he won about 78% of the vote, on average, in US farming counties. In December 2025 Washington announced $12 billion in aid for farmers.<span class="term">Investigate Midwest, November 13, 2024: 444 farming-dependent counties, all crops. USDA, December 8, 2025.</span></p>
+            <p class="ev"><i>“…they feared that China would retaliate with tariffs on American farm products.”</i><span>FLS ch. 7, p. 321, on why US farmers opposed the tariffs in Trump’s first term.</span></p>
           </div>
         </div>
       </div>
@@ -429,12 +437,14 @@ html.tdark .grid{stroke:#2c3136}
     <div class="dots" id="beatDots"></div>
     <button class="pbtn" id="prev" type="button">←</button>
     <button class="nbtn" id="next" type="button">Continue →</button>
+    <a class="nbtn" id="nextLink" hidden></a>
   </div>
 </div>
 
 <script>
 (function(){
   "use strict";
+  var NEXT_PAGE = {href: "../week11/frozen-billions.html", label: "the money itself"};
   var NS = "http://www.w3.org/2000/svg";
   function mk(tag, at, par){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; }
   function txt(e, t){ e.textContent = t; return e; }
@@ -500,7 +510,7 @@ html.tdark .grid{stroke:#2c3136}
       var w = Math.max(0.001, r[1] / max * (X1 - X0));
       var bar = mk("rect", {class: "hbar", x: X0, y: y + 10, width: w, height: 32, rx: 4, fill: r[2]}, g);
       if (i === 2) bar.id = "soyBrazil";
-      txt(mk("text", {class: "bval", x: X0 + w + 10, y: y + 34}, g), r[3]);
+      txt(mk("text", {class: "bval", x: X0 + w + 10, y: y + 34, id: ["soyOld", "soyZero", "soyBrazilVal"][i]}, g), r[3]);
       soy.push(g);
     });
   })();
@@ -617,6 +627,12 @@ html.tdark .grid{stroke:#2c3136}
       mainEl.style.transform = ""; mainEl.style.marginBottom = ""; ZOOM = 1;
       sc.style.minHeight = "";
       document.documentElement.classList.add("measuring"); MEASURE = true;
+      /* Fixed panels within a screen (user's request, December 18, 2026): each column keeps its tallest height across
+         the steps, so a chart centred beside the text does not slide when the text grows on the next click. */
+      var panes = Array.prototype.slice.call(sc.querySelectorAll(".cols > .L, .cols > .R")), paneH = panes.map(function(){ return 0; });
+      panes.forEach(function(el){ el.style.minHeight = ""; });
+      for (var b = 0; b < beats(i); b++){ show(sc, b); panes.forEach(function(el, k){ paneH[k] = Math.max(paneH[k], el.getBoundingClientRect().height); }); }
+      panes.forEach(function(el, k){ el.style.minHeight = Math.ceil(paneH[k]) + "px"; });
       for (var b = 0; b < beats(i); b++){ show(sc, b); max = Math.max(max, sc.getBoundingClientRect().height); }
       MEASURE = false;
       show(sc, B);
@@ -657,7 +673,9 @@ html.tdark .grid{stroke:#2c3136}
     if (n > 1) for (var k = 0; k < n; k++){ var d = document.createElement("span"); d.className = "dot" + (k <= B ? " on" : ""); beatDots.appendChild(d); }
     if (B < n - 1) nextBtn.textContent = "Continue →";
     else if (Si < screens.length - 1) nextBtn.textContent = "Next: " + screens[Si + 1].dataset.name + " →";
-    nextBtn.hidden = atEnd();
+    var link = document.getElementById("nextLink");
+    nextBtn.hidden = atEnd(); link.hidden = !atEnd();
+    if (atEnd()){ link.textContent = "Next: " + NEXT_PAGE.label + " →"; link.href = NEXT_PAGE.href; if (/^https?:/.test(NEXT_PAGE.href)){ link.target = "_blank"; link.rel = "noopener"; } }
     prevBtn.disabled = (Si === 0 && B === 0);
     hooks(Si, B);
     point(sc);

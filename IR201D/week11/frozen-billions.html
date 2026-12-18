@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>
+/* Light and dark themes (November 27, 2026, user's request). Follows the site's saved choice (localStorage "theme", shared with the IR201D index),
+   else the data-theme the viewer sets, else the system setting. The class "tdark" on <html> switches the palette. */
+(function(){
+  var d = document.documentElement, mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") d.setAttribute("data-theme", t); } catch (e) {}
+  function apply(){ var th = d.getAttribute("data-theme"); d.classList.toggle("tdark", th ? th === "dark" : !!(mq && mq.matches)); }
+  apply();
+  if (mq && mq.addEventListener) mq.addEventListener("change", apply);
+  if (window.MutationObserver) new MutationObserver(apply).observe(d, {attributes: true, attributeFilter: ["data-theme"]});
+})();
+</script>
+<title>Russia’s Frozen $300 Billion: Who Controls the Money?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#ffffff; --ink:#222222; --ink2:#414042; --mute:#707071; --hair:#d0d2d3; --faint:#f0f1f2;
+  --accent:#206095; --accent-soft:#e8f1f8; --ok:#118c7b; --bad:#d0353f;
+  --quote-bg:#f5f2ed; --quote-edge:#b8ab97;
+  --tw:#206095; --tb:#a05a2c; --te:#8a8f93;
+  --font:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fs-q:clamp(30px,4.4vh,44px); --fs-lead:clamp(20px,2.6vh,25px); --fs-body:18px; --fs-small:15px;
+  --sp-1:8px; --sp-2:16px; --sp-3:28px; --sp-4:52px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:var(--fs-body);line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:84rem;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));min-height:100vh;display:flex;flex-direction:column}
+
+/* Header */
+.bar{display:flex;align-items:baseline;gap:8px 28px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:clamp(20px,2.6vh,26px);letter-spacing:-.01em;margin:0}
+.steps{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:6px;background:var(--faint);border-radius:16px}
+.steps button{flex:1 1 auto;border:0;border-radius:11px;padding:10px 14px;background:var(--paper);color:var(--ink2);cursor:pointer;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 1px var(--hair);transition:background .2s,color .2s}
+.steps button:hover{background:var(--accent-soft)}
+.steps button[aria-current="step"]{background:var(--accent);color:#fff;font-weight:700;box-shadow:none}
+.steps .n{font-size:12px;opacity:.65;margin-right:6px}
+.themeBtn{border:0;background:none;cursor:pointer;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+@media (max-width:560px){.steps button{font-size:14px;padding:8px 10px}}
+
+main{flex:1;padding-top:clamp(14px,3vh,30px)}
+.screen{display:none}
+.screen.cur{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* A step-only element keeps its own display when it shows (grid, flex, block) */
+[data-only]:not(.on){display:none!important}
+[data-only].on{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.measuring *,.measuring *::before,.measuring *::after{animation:none!important;transition:none!important}
+
+/* Text system: question, evidence (quotes), answer, support, small */
+p{margin:0}
+.q{font-size:var(--fs-q);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0}
+.ev{font-size:var(--fs-lead);font-weight:600;line-height:1.3;background:var(--quote-bg);box-shadow:inset 5px 0 0 var(--quote-edge);border-radius:12px;padding:14px 20px 14px 24px}
+.ev span{display:block;font-size:var(--fs-small);font-weight:400;color:var(--ink2);margin-top:6px}
+.answer{font-size:var(--fs-lead);font-weight:400;line-height:1.4;background:var(--accent-soft);box-shadow:inset 5px 0 0 var(--accent);border-radius:12px;padding:14px 20px 14px 24px}
+.answer > b:first-child{display:block;margin-bottom:4px}
+.term{display:block;font-size:var(--fs-small);color:var(--ink2);margin-top:var(--sp-1)}
+.sup{font-size:var(--fs-body);color:var(--ink2)}
+/* An answer panel points left at the element it explains (data-to) */
+.answer.ptrL{position:relative}
+.answer.ptrL::before{content:"";position:absolute;left:-17px;top:var(--py,40px);margin-top:-15px;border:15px solid transparent;border-left:0;border-right:17px solid var(--accent-soft)}
+
+/* Footer nav */
+.nav{display:flex;align-items:center;gap:14px;justify-content:flex-end;margin-top:var(--sp-3);border-top:1px solid var(--hair);padding-top:12px}
+.dots{display:flex;gap:6px;margin-right:auto}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--accent)}
+.nbtn{border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;padding:10px 20px;cursor:pointer}
+.nbtn:hover{background:#174b75}
+.pbtn{border:0;background:none;color:var(--mute);cursor:pointer;padding:10px 6px}
+
+/* One layout on every screen: evidence on the left, words on the right */
+.cols{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:var(--sp-3)}
+.L svg{display:block;width:100%;height:auto}
+.R{display:flex;flex-direction:column;gap:var(--sp-3)}
+.R > [data-only].on{display:flex;flex-direction:column;gap:var(--sp-3)}
+
+/* Options the room answers aloud: plain text, not buttons */
+.olist{display:grid;gap:14px}
+.olist p{font-size:var(--fs-lead);font-weight:700;padding-left:22px;position:relative}
+.olist p::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--mute)}
+
+/* Big numbers */
+.num{display:grid;gap:2px}
+.num b{font-size:clamp(44px,6.5vh,64px);line-height:1;letter-spacing:-.02em}
+.num span{font-size:var(--fs-body);color:var(--ink2)}
+.num.w b{color:var(--tw)} .num.b b{color:var(--tb)}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:var(--fs-lead);border-top:1px solid var(--hair);padding-top:var(--sp-2)}
+.defs b{font-weight:700}
+.defs .k{grid-column:1 / 3;font-size:var(--fs-body);color:var(--ink2);margin-top:4px}
+
+/* The payoff matrix (FLS ch. 2, Figure A.3, p. 89): Washington by row, Beijing by column */
+.mx{display:grid;grid-template-columns:34px 64px 1fr 1fr;grid-template-rows:auto auto 1fr 1fr;gap:10px}
+.mx .bl{grid-column:3 / 5;grid-row:1;text-align:center;color:var(--tb);font-weight:700;font-size:24px}
+.mx .cl{grid-row:2;text-align:center;font-weight:700;font-size:20px;color:var(--tb)}
+.mx .wl{grid-column:1;grid-row:3 / 5;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;color:var(--tw);font-weight:700;font-size:24px;align-self:center}
+.mx .rl{grid-column:2;align-self:center;font-weight:700;font-size:20px;color:var(--tw)}
+.cell{position:relative;border:0;border-radius:14px;background:var(--faint);padding:16px 18px 14px;text-align:left;cursor:pointer;min-height:168px;display:flex;flex-direction:column;transition:box-shadow .2s,background .3s}
+.cell:not(.mark):hover{box-shadow:inset 0 0 0 2px var(--hair)}
+.cell .t{display:block;font-size:26px;font-weight:700;line-height:1.15;padding-right:64px}
+.cell .s{display:block;font-size:17px;color:var(--ink2);margin-top:2px}
+.pr{display:flex;align-items:center;gap:6px;margin-top:8px}
+.pr:first-of-type{margin-top:auto}
+.cell .s + .pr{margin-top:auto;padding-top:12px}
+.pr i{font-style:normal;font-weight:700;font-size:18px;width:1.3em}
+.pr u{display:block;width:30px;height:18px;border-radius:3px;box-shadow:inset 0 0 0 2px var(--hair)}
+.pr em{font-style:normal;font-size:22px;font-weight:700;margin-left:8px}
+.pr.w i{color:var(--tw)} .pr.w u.f{background:var(--tw);box-shadow:none}
+.pr.b i{color:var(--tb)} .pr.b u.f{background:var(--tb);box-shadow:none}
+.cell.mark{box-shadow:inset 0 0 0 4px var(--ink)}
+.cell.markD{outline:3px dashed var(--ink2);outline-offset:-7px}
+.cell.y25{background:color-mix(in srgb,var(--ok) 20%,var(--faint))}
+.tags{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.tag{font-size:15px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--paper);white-space:nowrap}
+.tag.d{background:none;color:var(--ink2);box-shadow:inset 0 0 0 2px var(--ink2)}
+.tag.y{background:var(--ok);color:#fff}
+.mleg{font-size:var(--fs-small);color:var(--ink2);margin-top:12px;padding-left:108px}
+
+/* Charts */
+svg text{font-family:var(--font)}
+.ax{font-size:13px;fill:var(--mute)}
+.grid{stroke:#e6e8ea;stroke-width:1}
+.ln{fill:none;stroke-width:4;stroke-linejoin:round}
+.ln.w{stroke:var(--tw)} .ln.b{stroke:var(--tb)}
+.clipR{transition:width 1.4s ease}
+.elab{font-size:17px;font-weight:700;transition:opacity .45s}
+.elab.w{fill:var(--tw)} .elab.b{fill:var(--tb)}
+.ctitle{font-size:17px;font-weight:700;fill:var(--ink2)}
+.hbar{transform-box:fill-box;transform-origin:left center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.vbar{transform-box:fill-box;transform-origin:center bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.blab{font-size:17px;fill:var(--ink2)}
+.bval{font-size:21px;font-weight:700;fill:var(--ink);transition:opacity .45s}
+.fade{transition:opacity .45s}
+.arrow{fill:none;stroke-linecap:round}
+.ctry{font-size:22px;font-weight:700;fill:#fff}
+.flow{font-size:22px;font-weight:700}
+.flowS{font-size:16px;fill:var(--ink2)}
+
+/* Screen 4: the licence line under the chart */
+.L .sup{margin-top:var(--sp-2)}
+
+/* Screen 5: the timeline of the truce */
+.vtl{display:grid;gap:14px;position:relative;padding-left:28px}
+.vtl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--hair)}
+.vtl div{position:relative}
+.vtl div::before{content:"";position:absolute;left:-28px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--accent)}
+.vtl b{display:block;font-size:19px}
+.vtl span{display:block;font-size:17px;color:var(--ink2)}
+
+/* Screen 6: the cost bar and the rest of the bill */
+.ctl{font-size:var(--fs-body);font-weight:700;color:var(--ink2);margin-bottom:8px}
+.cbar{height:64px;border-radius:10px;background:var(--faint);overflow:hidden}
+.cbar i{display:flex;align-items:center;height:100%;width:90%;padding-left:20px;background:var(--tw);color:#fff;font-style:normal;font-weight:700;font-size:var(--fs-lead);white-space:nowrap;transform-origin:left center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bill3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:var(--sp-4)}
+.bill3 h3{margin:0 0 8px;font-size:20px;padding-bottom:6px;border-bottom:3px solid currentColor}
+.bill3 .us{color:var(--tw)} .bill3 .cn{color:var(--tb)} .bill3 .el{color:var(--te)}
+.bill3 p{font-size:17px;color:var(--ink2);margin-top:8px;line-height:1.35}
+.bill3 p b{color:var(--ink)}
+/* Groups inside each country, coloured as in the coin version (December 4, 2026) */
+:root{--o1:#e09a2f; --o2:#118c7b; --o3:#871a5b}
+.bill3 > div{--gc:currentColor}
+.bill3 .us ~ .grp{--gc:var(--tw)} .bill3 .cn ~ .grp{--gc:var(--tb)} .bill3 .el ~ .grp{--gc:var(--te)}
+.grp.o1,.bill3 .us ~ .grp.o1{--gc:var(--o1)} .grp.o2,.bill3 .us ~ .grp.o2{--gc:var(--o2)} .grp.o3,.bill3 .us ~ .grp.o3{--gc:var(--o3)}
+.grp{margin-top:12px;padding-left:14px;box-shadow:inset 5px 0 0 var(--gc);font-size:17px;color:var(--ink2);line-height:1.35}
+.grp b,.bill3 .grp b{display:block;color:var(--gc);font-size:18px}
+.grp .sec{display:block;font-style:normal;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);margin:1px 0 2px}
+.rv{margin-top:var(--sp-3);font-size:17px;line-height:1.4;color:var(--ink2)}
+.rv b{color:var(--ink)}
+.rv .term{display:block}
+.comp{margin-top:var(--sp-4)}
+.comprow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.comprow .grp{margin-top:0}
+.gain{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:var(--sp-4)}
+.gain .grp{margin-top:0}
+.grp.gT{--gc:var(--tw)} .grp.gP{--gc:var(--ok)} .grp.gN{--gc:var(--te)}
+.why{display:grid;gap:10px}
+.why p{display:grid;grid-template-columns:38px 1fr;column-gap:14px;align-items:baseline;margin:0;padding:8px 0;border-top:1px solid var(--hair)}
+.why p:last-child{border-bottom:1px solid var(--hair)}
+.why i{grid-row:1 / 3;font-style:normal;font-weight:700;font-size:24px;color:var(--accent)}
+.why b{font-size:20px;line-height:1.25}
+.why span{font-size:17px;color:var(--ink2)}
+.cbar i.own{background:var(--o1)}
+
+/* Screen 7: Rodrik's chain */
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.chain::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:3px;background:var(--hair)}
+.chain div{position:relative;padding-top:40px}
+.chain div::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--accent)}
+.chain div:last-child::before{background:var(--bad)}
+.chain b{display:block;font-size:20px;line-height:1.25}
+.chain span{display:block;font-size:17px;color:var(--ink2);margin-top:4px}
+
+@media (max-width:900px){.cols,.bill3,.chain{grid-template-columns:1fr}.mleg{padding-left:0}}
+/* ---------- Dark theme (November 27, 2026) ---------- */
+html.tdark{
+  color-scheme:dark;
+  --paper:#141619; --ink:#eceef0; --ink2:#c3c8cd; --mute:#959ba1; --hair:#3b4045; --faint:#22262a;
+  --accent:#5a9fd6; --accent-soft:#1a2836; --ok:#26a892; --bad:#e8545d;
+  --quote-bg:#29251f; --quote-edge:#7d715f;
+  --tw:#4f93cf; --tb:#c98250; --te:#959ba1;
+}
+html.tdark body{background:var(--paper)}
+html.tdark{--o1:#e8a33a; --o2:#26a892; --o3:#d0679f}
+html.tdark .nbtn:hover{background:#3f86c0}
+html.tdark .grid{stroke:#2c3136}
+
+/* ---------- Week 11 additions (December 17, 2026) ---------- */
+.R > [data-only].on{gap:18px}
+.cols{align-items:start}
+.cap{font-size:15px;fill:var(--mute)}
+.hubtxt{font-size:21px;font-weight:700;fill:#fff}
+.big{display:grid;gap:2px;margin-bottom:var(--sp-3)}
+.big b{font-size:clamp(48px,7.5vh,72px);line-height:1;letter-spacing:-.02em;color:var(--bad)}
+.big span{font-size:var(--fs-lead);color:var(--ink2)}
+.vtl b{font-size:21px} .vtl span{font-size:19px}
+.vtl{gap:20px}
+.draw{transition:stroke-dashoffset 1.6s ease}
+rect.tone{transition:fill .6s}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <p class="brand">Russia’s frozen $300 billion: who controls the money?</p>
+    <nav class="steps" id="steps" aria-label="Screens"></nav>
+    <button class="themeBtn" id="themeBtn" type="button">Dark</button>
+  </header>
+
+  <main>
+    <!-- Key point: whoever controls the hub of the money system can shut others out. Every use gives the others a reason to look for another road. -->
+
+    <!-- 1. IMF COFER, end of 2021 -->
+    <section class="screen" data-name="Your savings" data-beats="2" id="sSave">
+      <h1 class="q">You run a central bank. Where do you keep your country’s savings?</h1>
+      <div class="cols">
+        <div class="L"><svg id="resFig" viewBox="0 0 760 250" role="img" aria-label="World foreign exchange reserves at the end of 2021: dollar 59%, euro 20%, yuan 3%, others 18%"></svg></div>
+        <div class="R">
+          <div data-only="0">
+            <p class="sup">Your country is neither a friend nor an enemy of the West. You need savings to pay for imports and to protect your currency.</p>
+            <div class="olist"><p>Dollars</p><p>Euros</p><p>Yuan</p><p>Gold, in your own vault</p></div>
+          </div>
+          <div data-only="1">
+            <p class="answer" data-to="resEnd"><b>Most of the world’s savings are in dollars.</b> Everyone accepts them, so everyone holds them. These savings are called foreign reserves.<span class="term">IMF, end of 2021, just before the war. Gold is not counted here.</span></p>
+            <p class="ev"><i>“Today, most international exchange is measured and conducted in the dollar and the euro.”</i><span>FLS ch. 9, p. 425.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Bank of Russia, Annual Report for 2021, p. 102 (Charts 31 and 32). Siluanov, March 13, 2022 -->
+    <section class="screen" data-name="Russia’s savings" data-beats="2" id="sRus">
+      <h1 class="q">Russia had cut its dollars by half. Was its money safe?</h1>
+      <div class="cols">
+        <div class="L"><svg id="rusFig" viewBox="0 0 760 440" role="img" aria-label="Bank of Russia assets on January 1, 2022, by country: gold in Russia 21.5%, China 16.8%, Germany 15.7%, France 9.9%, Japan 9.3%, United States 6.4%, United Kingdom 5.1%, Canada 2.7%, Austria 2.5%, international organisations 4.3%, other 5.8%"></svg></div>
+        <div class="R">
+          <div data-only="0">
+            <p class="sup">In 2021 Russia cut the dollar from 21% to 11% of its savings. On February 24, 2022 it invaded Ukraine.</p>
+            <div class="olist"><p>Yes, most of it was safe</p><p>About half was safe</p><p>Almost nothing was safe</p></div>
+          </div>
+          <div data-only="1">
+            <p class="answer" data-to="rusBr"><b>About half was locked within days.</b> Russia’s finance minister said $300 billion of $640 billion could not be used. Savings abroad are not cash in a box. They are a promise in someone else’s books.<span class="term">Anton Siluanov, March 13, 2022.</span></p>
+            <p class="answer"><b>Only 6% was in the United States.</b> Washington could not do this alone. It needed Europe and Japan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Farrell and Newman 2019, pp. 55, 56, 68 -->
+    <section class="screen" data-name="The hub" data-beats="2" id="sHub">
+      <h1 class="q">A café in Istanbul buys coffee from Brazil, in dollars. Who can stop the payment?</h1>
+      <div class="cols">
+        <div class="L"><svg id="hubFig" viewBox="0 0 760 360" role="img" aria-label="A dollar payment from a bank in Istanbul to a bank in São Paulo: the money passes through banks in New York, the message through SWIFT in Belgium"></svg></div>
+        <div class="R">
+          <div class="olist" data-not="1"><p>Türkiye</p><p>Brazil</p><p>Somebody else</p></div>
+          <div data-only="1">
+            <p class="answer" data-to="hubNY"><b>The US and the EU, and neither buys or sells the coffee.</b> A dollar payment usually passes through banks in the US. The message usually passes through SWIFT, a company near Brussels.<span class="term">Seven Russian banks lost SWIFT on March 12, 2022.</span></p>
+            <p class="answer"><b>A hub gives two powers.</b> To see, and to stop.</p>
+            <p class="ev"><i>“…states that can control hubs have considerable coercive power…”</i><span>Farrell and Newman 2019, p. 56.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. See: the panopticon effect. Farrell and Newman 2019, pp. 55, 65 to 67, 72 (added December 18, 2026) -->
+    <section class="screen" data-name="See (panopticon)" data-beats="3" id="sSee">
+      <h1 class="q">
+        <span data-not="2">Where is the watchtower for money?</span>
+        <span data-only="2">Is money the only network with a hub?</span>
+      </h1>
+      <div class="cols">
+        <div class="L">
+          <svg id="panFig" viewBox="0 0 760 430" data-only="0" role="img" aria-label="A round prison seen from above: one tower in the middle, sixteen cells around it, and a beam of light from the tower into one cell"></svg>
+          <div data-only="1"><svg id="seeFig" viewBox="0 0 760 430" role="img" aria-label="Banks around the world send their messages through SWIFT. The US Treasury reads a copy of the records kept in Virginia and finds a link between two accounts"></svg></div>
+          <svg id="netFig" viewBox="0 0 760 430" data-only="2" role="img" aria-label="One hundred squares, seventy of them filled: one estimate says 70% of the world’s web traffic goes through Amazon’s servers in Northern Virginia"></svg>
+        </div>
+        <div class="R">
+          <div data-only="0">
+            <p class="sup">This prison is a panopticon. One guard can look into every cell, and no prisoner knows who is being watched.</p>
+            <p class="sup">You work for the US Treasury after September 11, 2001. Who pays for terrorism?</p>
+            <div class="olist"><p>Ask every bank</p><p>Ask every government</p><p>Ask one company</p></div>
+          </div>
+          <div data-only="1">
+            <p class="answer" data-to="seeEye"><b>At SWIFT.</b> The US Treasury read its records to find who paid for terrorism. SWIFT kept a copy in Virginia, so US law could reach it. The programme was secret until 2006. This is the panopticon effect: the hub sees everyone.<span class="term">Farrell and Newman 2019, pp. 55 and 66.</span></p>
+            <p class="ev"><i>“…a method of uncovering never-before-seen financial links…”</i><span>Juan Zarate, former US Treasury official, in Farrell and Newman, p. 66.</span></p>
+          </div>
+          <div data-only="2">
+            <p class="answer" data-to="netVal"><b>No. The internet has hubs too.</b> Big US companies carry and store the world’s messages, and US intelligence collected data from them. Edward Snowden made this public in 2013.<span class="term">Farrell and Newman 2019, p. 72.</span></p>
+            <p class="ev"><i>“This is a home game for us.”</i><span>Michael Hayden, former director of the US National Security Agency, in Farrell and Newman, p. 72.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Stop: the chokepoint effect. Farrell and Newman 2019, pp. 55 to 56. Hormuz: US EIA, Global Energy Security Data, November 2026, Table 1 (3Q25 to 3Q26), and World Oil Transit Chokepoints (bypass pipelines, 4.7 million barrels a day). Map: Natural Earth 1:50m. Iraq: Reuters, September 30, 2026, BBC, January 3 and 5, 2020, Wall Street Journal, January 2020 (added December 18, 2026) -->
+    <section class="screen" data-name="Stop (chokepoint)" data-beats="3" id="sStop">
+      <h1 class="q">
+        <span data-not="2">Hormuz, 2026: if the strait closes, can the oil go another way?</span>
+        <span data-only="2">Where is the Hormuz of money?</span>
+      </h1>
+      <div class="cols">
+        <div class="L">
+          <div data-not="2"><svg id="stopFig" viewBox="0 0 760 430" role="img" aria-label="Map of the Gulf and the Strait of Hormuz. Oil through the strait, million barrels a day: 21.1, 21.4 and 21.6 in the last three quarters of 2025, then 15.0, 5.1 and 9.1 in the first three quarters of 2026"></svg></div>
+          <svg id="nyFig" viewBox="0 0 760 430" data-only="2" role="img" aria-label="Dollars from the buyers of Iraq’s oil pass through an account at the US central bank in New York before they reach Iraq’s government. Below, three events of January 2020: the US kills Soleimani, Iraq’s parliament calls for US troops to leave, Washington warns Iraq about the account"></svg>
+        </div>
+        <div class="R">
+          <div data-only="0">
+            <p class="sup">About a quarter of all the oil that moved by sea used to pass through this narrow strait.</p>
+            <div class="olist"><p>Yes, all of it</p><p>Some of it</p><p>Almost none of it</p></div>
+          </div>
+          <div data-only="1">
+            <p class="answer" data-to="stop12"><b>Only some of it.</b> After the US and Israel attacked Iran, Iran closed the strait in March 2026. The oil passing through fell by three quarters. Pipelines have room for less than a quarter of it. This is a chokepoint: one narrow place that everyone needs.<span class="term">US Energy Information Administration, November 2026. Pipelines: its estimate before the war.</span></p>
+            <p class="ev"><i>“…it becomes far easier for actors in control of these nodes to block or hamper access to the entire network.”</i><span>Farrell and Newman 2019, p. 56, on networks with few hubs.</span></p>
+          </div>
+          <div data-only="2">
+            <p class="answer" data-to="nyX"><b>In New York.</b> Iraq sells its oil for dollars, and they go into an account at the US central bank there. Oil pays for about 90% of Iraq’s state budget. When Iraq asked US troops to leave, Washington warned that it could lose this account. Iraq backed down, and nothing had to be closed.<span class="term">Reuters, September 30, 2026. The warning was first reported by the Wall Street Journal in January 2020.</span></p>
+            <p class="ev"><i>“…privileged states’ capacity to limit or penalize use of hubs by third parties…”</i><span>Farrell and Newman 2019, pp. 55 to 56, on the chokepoint effect.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AI: both effects (added December 18, 2026). OpenAI, government requests report, January to June 2026. Commerce Department order of June 12, 2026: Reuters, Lawfare, IAPP.
+         Epoch AI, October 27, 2026 (72% of AI compute). Stanford AI Index 2026 (Nvidia over 60%, TSMC almost every leading AI chip). Reuters, September 14, 2026 (ASML). Farrell and Newman 2019, p. 55 -->
+    <section class="screen" data-name="AI" data-beats="3" id="sAI">
+      <h1 class="q">What is AI: a watchtower or a narrow gap?</h1>
+      <div class="cols">
+        <div class="L">
+          <div data-not="1"><svg id="aiFig" viewBox="0 0 760 430" role="img" aria-label="What an AI answer needs: a model, data centres (72% of AI computing power is in the US), chips (Nvidia, over 60%), chip factories (TSMC in Taiwan, almost all leading AI chips) and machines that print the chips (ASML in the Netherlands, the only maker)"></svg></div>
+          <div data-only="1"><svg id="aiSee" viewBox="0 0 760 430" role="img" aria-label="People type to an AI company, and governments can ask the company for the data. OpenAI, January to June 2026: 794 requests, data given in 539"></svg></div>
+        </div>
+        <div class="R">
+          <div data-only="0">
+            <p class="sup">An AI chatbot is a program trained on huge amounts of text. It usually does not run on your phone. Your question travels to a company’s computers, and the answer comes back.</p>
+            <div class="olist"><p>A watchtower: it can see</p><p>A narrow gap: it can stop</p><p>Both</p></div>
+          </div>
+          <div data-only="1">
+            <p class="answer" data-to="aiEye"><b>It can see.</b> Millions of people type their questions to a few companies. The company sees them first. A state with legal power over it can ask for the data. In six months governments asked OpenAI 794 times and got data 539 times.<span class="term">OpenAI, January to June 2026. Secret national security requests are counted separately.</span></p>
+            <p class="ev"><i>“States that have physical access to or jurisdiction over hub nodes can use this influence to obtain information passing through the hubs.”</i><span>Farrell and Newman 2019, p. 55.</span></p>
+          </div>
+          <div data-only="2">
+            <p class="answer"><b>It can stop, too.</b> In June 2026 Washington told the US company Anthropic to keep foreigners out of its two newest models, for security reasons. The company switched them off for everyone. The public one came back on July 1.<span class="term">Reuters, June 12, 2026. Lawfare, June 2026. July 1: arXiv 2608.13272.</span></p>
+            <p class="answer" data-to="aiOne"><b>So AI is both, but it is not one hub.</b> Many Chinese models are free to download. The machines that print the most advanced chips have only one maker.<span class="term">Al Jazeera, September 24, 2026. Epoch AI, October 2026. Stanford AI Index 2026. Reuters, September 14, 2026.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Bank of Russia, Annual Report for 2025, Table 42 (2021: Interfax, February 17, 2026). IMF COFER. World Gold Council, full year 2025. Tooze 2021, p. 18 -->
+    <section class="screen" data-name="Did others leave?" data-beats="2" id="sLeave">
+      <h1 class="q">Russia left the dollar. Did the world follow?</h1>
+      <div class="cols">
+        <div class="L"><svg id="lvFig" viewBox="0 0 760 400" role="img" aria-label="Western currencies in Russia's export payments fell from 84.6% in 2021 to 14.4% in 2025. The dollar's share of world reserves went from 59.4% at the end of 2021 to 56.7% in June 2026"></svg></div>
+        <div class="R">
+          <div data-only="0">
+            <p class="ev"><i>“I think that our American friends are quite simply cutting the branch they are sitting on.”</i><span>Vladimir Putin, October 24, 2014, in Farrell and Newman 2019, p. 78.</span></p>
+            <div class="olist"><p>Yes, the world is leaving</p><p>A little</p><p>No</p></div>
+          </div>
+          <div data-only="1">
+            <p class="answer" data-to="usdEnd"><b>Russia had to leave. The world mostly stayed.</b> The yuan fell from 3% to 2% of the world’s reserves. What grew was gold: central banks bought 863 tonnes in 2025, against 473 a year before the war.<span class="term">IMF, June 2026. World Gold Council, average of 2010 to 2021.</span></p>
+            <p class="ev"><i>“The dollar is a bit like democracy: It is the worst global currency, except for all the others.”</i><span>Tooze 2021, p. 18.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. The choice again. EU decisions: December 2025, December 2026. Farrell and Newman 2019, p. 76 -->
+    <section class="screen" data-name="Your savings, again" data-beats="2" id="sAgain">
+      <h1 class="q">If Europe spent Russia’s frozen money, would you move yours?</h1>
+      <div class="cols">
+        <div class="L">
+          <div data-only="0">
+            <div class="big"><b>€210 billion</b><span>of Russia’s savings, frozen in the EU</span></div>
+            <div class="vtl">
+              <div><b>February 2022</b><span>Frozen</span></div>
+              <div><b>December 2025</b><span>EU leaders borrow €90 billion for Ukraine instead and leave the money frozen</span></div>
+              <div><b>December 2026</b><span>The debate is back, and nothing is decided</span></div>
+            </div>
+          </div>
+          <svg id="endFig" viewBox="0 0 760 400" data-only="1" role="img" aria-label="One hub with eight countries connected to it. One of them, Russia, is cut off and turns to gold, the rouble and the yuan"></svg>
+        </div>
+        <div class="R">
+          <div data-only="0">
+            <p class="sup">You still run your central bank. Imagine that Europe gives the money to Ukraine.</p>
+            <div class="olist"><p>I stay in dollars and euros</p><p>I move some of it</p><p>I move all of it</p></div>
+          </div>
+          <div data-only="1">
+            <p class="answer" data-to="endHub"><b>Whoever controls the hub can shut others out.</b> Every use gives the others a reason to look for another road. So far nobody has built one as good.</p>
+            <p class="ev"><i>“…the more that privileged states look to take advantage of their privilege, the more that other states and nonstate actors will take action…”</i><span>Farrell and Newman 2019, p. 76.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav">
+    <div class="dots" id="beatDots"></div>
+    <button class="pbtn" id="prev" type="button">←</button>
+    <button class="nbtn" id="next" type="button">Continue →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(tag, at, par){ var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; }
+  function txt(e, t){ e.textContent = t; return e; }
+  var ZOOM = 1;
+
+  /* ---------- 1. World foreign exchange reserves, end of 2021 (IMF COFER) ---------- */
+  var res = [];
+  (function(){
+    var svg = document.getElementById("resFig"), x = 0, Y = 70, H = 96;
+    txt(mk("text", {class: "ctitle", x: 0, y: 22}, svg), "The world’s foreign reserves, end of 2021");
+    mk("rect", {x: 0, y: Y, width: 760, height: H, rx: 8, fill: "var(--faint)"}, svg);
+    [["Dollar", 59.4, "var(--tw)"], ["Euro", 19.8, "var(--ok)"], ["Yuan", 2.9, "var(--bad)"], ["Others", 17.9, "var(--te)"]].forEach(function(r, i){
+      var w = r[1] * 7.6, g = mk("g", {class: "fade"}, svg), c = x + w / 2;
+      mk("rect", {x: x, y: Y, width: w - 2, height: H, fill: r[2]}, g);
+      if (i === 2){
+        mk("line", {x1: c, x2: c, y1: Y + H, y2: Y + H + 22, stroke: "var(--ink2)", "stroke-width": 2}, g);
+        txt(mk("text", {class: "flow", x: c, y: Y + H + 46, "text-anchor": "middle", fill: "var(--ink)"}, g), "Yuan 3%");
+      } else {
+        txt(mk("text", {class: "hubtxt", x: c, y: Y + 42, "text-anchor": "middle"}, g), r[0]);
+        txt(mk("text", {class: "hubtxt", x: c, y: Y + 72, "text-anchor": "middle"}, g), Math.round(r[1]) + "%");
+      }
+      if (i === 3) g.lastChild.parentNode.querySelector("rect").id = "resEnd";
+      res.push(g); x += w;
+    });
+  })();
+  function drawSave(b){ res.forEach(function(g){ g.style.opacity = b >= 1 ? 1 : 0; }); }
+
+  /* ---------- 2. Bank of Russia assets by country, January 1, 2022 (Annual Report for 2021, p. 102). By issuer or bank, not by place of custody ---------- */
+  var froz = [], frozG;
+  (function(){
+    var svg = document.getElementById("rusFig"), y = 44, X = 250;
+    txt(mk("text", {class: "ctitle", x: 0, y: 18}, svg), "Where Russia’s savings were, January 1, 2022");
+    var y0 = 0, y1 = 0;
+    [[["Gold in Russia", 21.5], ["China", 16.8]], [["Germany", 15.7], ["France", 9.9], ["Japan", 9.3], ["United States", 6.4], ["United Kingdom", 5.1], ["Canada", 2.7], ["Austria", 2.5]], [["International organisations", 4.3], ["Other", 5.8]]].forEach(function(gr, gi){
+      if (gi === 1) y0 = y;
+      gr.forEach(function(r){
+        txt(mk("text", {class: "blab", x: X - 12, y: y + 19, "text-anchor": "end"}, svg), r[0]);
+        var b = mk("rect", {class: "tone", x: X, y: y, width: r[1] * 13, height: 25, rx: 4, fill: "var(--te)"}, svg);
+        txt(mk("text", {class: "blab", x: X + r[1] * 13 + 9, y: y + 19}, svg), r[1].toFixed(1) + "%");
+        if (gi === 1) froz.push(b);
+        y += 31;
+      });
+      if (gi === 1) y1 = y - 6;
+      y += 12;
+    });
+    frozG = mk("g", {class: "fade"}, svg);
+    mk("path", {d: "M 552 " + y0 + " H 566 V " + y1 + " H 552", fill: "none", stroke: "var(--bad)", "stroke-width": 4}, frozG);
+    var t = mk("text", {class: "flow", x: 582, y: (y0 + y1) / 2 - 4, fill: "var(--bad)"}, frozG); t.id = "rusBr"; txt(t, "Frozen:");
+    txt(mk("text", {class: "flow", x: 582, y: (y0 + y1) / 2 + 24, fill: "var(--bad)"}, frozG), "about half");
+    txt(mk("text", {class: "cap", x: 0, y: 434}, svg), "By the country of the bank or the borrower. Bank of Russia, Annual Report for 2021, p. 102.");
+  })();
+  function drawRus(b){ froz.forEach(function(r){ r.style.fill = b >= 1 ? "var(--bad)" : "var(--te)"; }); frozG.style.opacity = b >= 1 ? 1 : 0; }
+
+  /* ---------- 3. The hub: a dollar payment from Istanbul to São Paulo ---------- */
+  var hubA, hubB;
+  function node(svg, x, y, r, fill, l1, l2){
+    var c = mk("circle", {cx: x, cy: y, r: r, fill: fill}, svg);
+    txt(mk("text", {class: "hubtxt", x: x, y: y - 4, "text-anchor": "middle"}, svg), l1);
+    txt(mk("text", {class: "hubtxt", x: x, y: y + 22, "text-anchor": "middle"}, svg), l2);
+    return c;
+  }
+  (function(){
+    var svg = document.getElementById("hubFig");
+    hubA = mk("g", {class: "fade"}, svg);
+    mk("line", {x1: 160, x2: 600, y1: 240, y2: 240, stroke: "var(--mute)", "stroke-width": 4, "stroke-dasharray": "2 12", "stroke-linecap": "round"}, hubA);
+    mk("circle", {cx: 380, cy: 240, r: 40, fill: "var(--paper)"}, hubA);
+    txt(mk("text", {x: 380, y: 258, "text-anchor": "middle", "font-size": 54, "font-weight": 700, fill: "var(--ink)"}, hubA), "?");
+    hubB = mk("g", {class: "fade"}, svg);
+    mk("path", {d: "M 130 190 L 340 75 M 420 75 L 630 190", fill: "none", stroke: "var(--ok)", "stroke-width": 4, "stroke-dasharray": "10 9"}, hubB);
+    mk("line", {x1: 160, x2: 600, y1: 240, y2: 240, stroke: "var(--tw)", "stroke-width": 12}, hubB);
+    node(hubB, 380, 70, 62, "var(--ok)", "SWIFT", "Belgium");
+    node(hubB, 380, 240, 86, "var(--tw)", "Banks in", "New York").id = "hubNY";
+    txt(mk("text", {class: "flow", x: 228, y: 98, "text-anchor": "end", fill: "var(--ok)"}, hubB), "the message");
+    txt(mk("text", {class: "flow", x: 236, y: 280, "text-anchor": "middle", fill: "var(--tw)"}, hubB), "the money");
+    node(svg, 90, 240, 78, "var(--te)", "Bank in", "Istanbul");
+    node(svg, 670, 240, 78, "var(--te)", "Bank in", "São Paulo");
+  })();
+  function drawHub(b){ hubA.style.opacity = b >= 1 ? 0 : 1; hubB.style.opacity = b >= 1 ? 1 : 0; }
+
+  /* ---------- 4. See: SWIFT read by the US Treasury after 2001, then the internet (Farrell and Newman 2019, pp. 65, 66, 72) ---------- */
+  function cross(par, x, y, r){ mk("circle", {cx: x, cy: y, r: r + 10, fill: "var(--paper)"}, par); return mk("path", {d: "M " + (x - r) + " " + (y - r) + " L " + (x + r) + " " + (y + r) + " M " + (x + r) + " " + (y - r) + " L " + (x - r) + " " + (y + r), stroke: "var(--bad)", "stroke-width": 9, "stroke-linecap": "round", fill: "none"}, par); }
+  (function(){
+    var svg = document.getElementById("panFig"), cx = 380, cy = 203, R = 196, r = 128, n = 16, i;
+    function pt(a, q){ return (cx + q * Math.cos(a)).toFixed(1) + " " + (cy + q * Math.sin(a)).toFixed(1); }
+    for (i = 0; i < n; i++){
+      var a = (i - .46) * 2 * Math.PI / n, b = (i + .46) * 2 * Math.PI / n, m = i * 2 * Math.PI / n, lit = i === 14;
+      mk("path", {d: "M " + pt(a, r) + " L " + pt(a, R) + " A " + R + " " + R + " 0 0 1 " + pt(b, R) + " L " + pt(b, r), fill: lit ? "var(--o1)" : "var(--faint)", "fill-opacity": lit ? .45 : 1, stroke: "var(--te)", "stroke-width": 4, "stroke-linejoin": "round"}, svg);
+      var px = cx + 164 * Math.cos(m), py = cy + 164 * Math.sin(m);
+      mk("circle", {cx: px, cy: py - 8, r: 7, fill: "var(--ink2)"}, svg);
+      mk("path", {d: "M " + (px - 11) + " " + (py + 16) + " a 11 14 0 0 1 22 0 Z", fill: "var(--ink2)"}, svg);
+      if (lit) mk("path", {d: "M " + cx + " " + cy + " L " + pt(a, r) + " L " + pt(b, r) + " Z", fill: "var(--o1)", "fill-opacity": .45}, svg);
+    }
+    mk("circle", {cx: cx, cy: cy, r: 54, fill: "var(--tw)"}, svg);
+    txt(mk("text", {class: "hubtxt", x: cx, y: cy + 7, "text-anchor": "middle"}, svg), "Tower");
+    mk("line", {x1: 560, y1: 110, x2: 606, y2: 84, stroke: "var(--mute)", "stroke-width": 2}, svg);
+    txt(mk("text", {class: "flow", x: 612, y: 84, fill: "var(--ink)"}, svg), "Cells");
+    txt(mk("text", {class: "cap", x: 380, y: 424, "text-anchor": "middle"}, svg), "Seen from above. A prison design by Jeremy Bentham, 18th century.");
+  })();
+  var seeG;
+  (function(){
+    var svg = document.getElementById("seeFig"), hx = 380, hy = 165;
+    var P = [[200, 36], [560, 36], [60, 100], [700, 100], [40, 215], [720, 215], [130, 320], [630, 320]];
+    P.forEach(function(q){ mk("line", {x1: q[0], y1: q[1], x2: hx, y2: hy, stroke: "var(--hair)", "stroke-width": 4}, svg); });
+    seeG = mk("g", {class: "fade"}, svg);
+    mk("path", {d: "M 130 320 L 380 165 L 700 100", fill: "none", stroke: "var(--o1)", "stroke-width": 9, "stroke-linejoin": "round"}, seeG);
+    P.forEach(function(q){ mk("circle", {cx: q[0], cy: q[1], r: 25, fill: "var(--te)"}, svg); });
+    var g2 = mk("g", {}, svg);
+    node(g2, hx, hy, 64, "var(--ok)", "SWIFT", "messages");
+    var over = mk("g", {class: "fade"}, svg); seeG.over = over;
+    [[130, 320], [700, 100]].forEach(function(q){ mk("circle", {cx: q[0], cy: q[1], r: 25, fill: "var(--o1)"}, over); });
+    txt(mk("text", {class: "flow", x: 130, y: 374, "text-anchor": "middle", fill: "var(--ink)"}, over), "A hidden link");
+    mk("line", {x1: hx, x2: hx, y1: 232, y2: 300, stroke: "var(--tw)", "stroke-width": 6}, over);
+    mk("path", {d: "M 310 335 Q 380 270 450 335 Q 380 400 310 335 Z", fill: "var(--paper)", stroke: "var(--tw)", "stroke-width": 7, "stroke-linejoin": "round"}, over).id = "seeEye";
+    mk("circle", {cx: hx, cy: 335, r: 19, fill: "var(--tw)"}, over);
+    txt(mk("text", {class: "flow", x: hx, y: 410, "text-anchor": "middle", fill: "var(--tw)"}, over), "US Treasury, reading the copy");
+    txt(mk("text", {class: "blab", x: 380, y: 84, "text-anchor": "middle"}, svg), "Banks in many countries");
+  })();
+  function drawSee(b){ seeG.style.opacity = b >= 1 ? 1 : 0; seeG.over.style.opacity = b >= 1 ? 1 : 0; }
+  (function(){
+    var svg = document.getElementById("netFig");
+    txt(mk("text", {class: "ctitle", x: 0, y: 18}, svg), "The world’s web traffic, 100 squares (one estimate)");
+    for (var i = 0; i < 100; i++) mk("rect", {x: (i % 10) * 38, y: 40 + Math.floor(i / 10) * 35, width: 32, height: 29, rx: 4, fill: i < 70 ? "var(--tw)" : "var(--hair)"}, svg);
+    txt(mk("text", {id: "netVal", x: 408, y: 150, "font-size": 72, "font-weight": 700, fill: "var(--tw)"}, svg), "70%");
+    ["goes through Amazon’s", "servers in one place,", "Northern Virginia"].forEach(function(t, i){ txt(mk("text", {class: "flow", x: 410, y: 190 + i * 28, fill: "var(--ink)"}, svg), t); });
+    txt(mk("text", {class: "cap", x: 0, y: 418}, svg), "Estimate cited in Farrell and Newman 2019, p. 65.");
+  })();
+
+  /* ---------- 5. Stop: the Strait of Hormuz, 2026 (EIA, Natural Earth), then Iraq’s account at the New York Fed (Reuters) ---------- */
+  var GULF = {"United Arab Emirates": "M301 219L302 241L291 250L288 246L289 242L286 241L282 245L281 259L282 265L281 269L287 270L288 275L274 278L271 280L273 285L272 288L262 314L262 326L259 329L173 318L140 273L141 265L143 268L147 268L148 275L151 278L163 278L176 272L218 275L235 267L247 247L259 239L273 222L287 210L292 200L295 201L294 214L297 217L299 216L301 219ZM237 262L234 261L233 260L235 259L237 262ZM219 272L215 273L209 271L216 268L219 272ZM197 268L195 267L202 262L203 264L201 267L197 268ZM175 267L174 265L176 264L177 265L175 267Z", "Saudi Arabia": "M1 90L6 104L9 108L35 107L41 123L47 132L48 135L47 138L51 142L62 147L60 149L67 158L72 159L78 167L87 172L92 178L88 177L88 183L94 187L95 191L93 199L88 199L95 217L103 224L106 237L119 255L135 256L131 265L140 267L141 275L173 318L259 330L262 326L277 353L272 368L0 368L0 90L1 90Z", "Qatar": "M127 256L120 256L116 252L114 248L116 244L113 225L121 203L130 197L139 206L140 211L137 221L141 238L135 253L127 256Z", "Oman": "M273 365L277 353L262 326L262 314L272 288L273 285L271 280L274 278L288 275L287 270L281 269L282 265L281 259L282 245L286 241L289 242L288 246L291 250L302 241L310 260L320 272L330 281L360 288L367 292L376 291L382 296L391 310L404 328L408 331L417 334L417 345L404 368L272 368L273 365ZM298 217L294 214L295 201L292 200L294 195L299 194L303 190L301 210L298 217ZM297 232L296 230L298 229L298 231L297 232Z", "Kuwait": "M29 107L9 108L6 104L4 96L0 90L0 49L9 49L19 53L25 69L19 67L11 75L22 77L26 91L35 107L29 107ZM27 67L23 60L26 53L32 61L32 64L27 67Z", "Iraq": "M9 10L9 15L21 15L21 35L31 42L35 51L39 54L32 54L25 51L19 53L9 49L0 49L0 0L9 0L9 10Z", "Iran": "M424 226L410 225L405 222L391 225L383 219L363 218L354 214L349 216L347 213L334 211L326 189L324 173L319 165L313 160L301 158L293 160L287 164L277 166L270 174L265 173L247 184L243 184L230 177L212 175L205 171L203 167L188 160L178 153L171 142L156 134L141 133L130 123L130 119L124 108L123 100L116 95L117 88L110 85L109 74L93 56L90 45L87 45L72 51L54 39L57 37L60 38L62 37L61 35L54 34L55 36L51 38L50 40L51 48L49 50L39 54L35 51L31 42L21 35L21 15L9 15L9 0L430 0L430 227L424 226ZM292 173L287 176L284 175L270 181L266 180L265 179L281 172L281 167L286 169L296 165L298 167L295 168L292 173Z", "Bahrain": "M107 210L103 204L103 196L106 193L108 203L107 210Z"};
+  var hzOpen, hzShut, hzNew;
+  (function(){
+    var svg = document.getElementById("stopFig"), k;
+    mk("rect", {x: 0, y: 0, width: 430, height: 368, fill: "var(--accent-soft)"}, svg);
+    for (k in GULF) mk("path", {d: GULF[k], fill: k === "Iran" ? "var(--hair)" : "var(--faint)", stroke: "var(--mute)", "stroke-width": 1}, svg);
+    [["Iran", 225, 85], ["Saudi Arabia", 78, 310], ["UAE", 225, 318], ["Oman", 330, 330]].forEach(function(c){ txt(mk("text", {class: "blab", x: c[1], y: c[2], "text-anchor": "middle"}, svg), c[0]); });
+    var inn = "M 42 88 L 62 118 L 100 160 L 138 168 L 200 200 L 239 206 L 282 200 L 302 184", out = "M 306 184 L 318 202 L 324 233 L 370 262 L 428 285";
+    hzOpen = mk("g", {class: "fade"}, svg);
+    mk("path", {d: inn + " L 318 202 L 324 233 L 370 262 L 428 285", fill: "none", stroke: "var(--o1)", "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round"}, hzOpen);
+    hzShut = mk("g", {class: "fade"}, svg);
+    mk("path", {d: inn, fill: "none", stroke: "var(--o1)", "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round"}, hzShut);
+    mk("path", {d: out, fill: "none", stroke: "var(--o1)", "stroke-width": 4, "stroke-dasharray": "2 10", "stroke-linecap": "round"}, hzShut);
+    mk("path", {d: "M 208 285 L 301 238 M 77 212 L 14 240", fill: "none", stroke: "var(--ok)", "stroke-width": 6, "stroke-linecap": "round"}, hzShut);
+    mk("path", {d: "M 2 246 L 20 228 L 24 246 Z", fill: "var(--ok)"}, hzShut);
+    txt(mk("text", {class: "elab", x: 76, y: 262, "text-anchor": "middle", fill: "var(--ok)"}, hzShut), "Pipelines");
+    cross(hzShut, 304, 184, 13);
+    txt(mk("text", {class: "elab", x: 316, y: 152, "text-anchor": "middle", fill: "var(--ink)"}, svg), "Strait of Hormuz");
+    txt(mk("text", {class: "ctitle", x: 466, y: 18}, svg), "Oil through the strait,");
+    txt(mk("text", {class: "ctitle", x: 466, y: 40}, svg), "million barrels a day");
+    hzNew = mk("g", {class: "fade"}, svg);
+    [["Q2", 21.1], ["Q3", 21.4], ["Q4", 21.6], ["Q1", 15.0], ["Q2", 5.1], ["Q3", 9.1]].forEach(function(q, i){
+      var h = q[1] * 11, x = 466 + i * 49, par = i < 3 ? svg : hzNew;
+      mk("rect", {x: x, y: 328 - h, width: 40, height: h, rx: 4, fill: i < 3 ? "var(--te)" : "var(--bad)"}, par);
+      var t = txt(mk("text", {class: "elab", x: x + 20, y: 320 - h, "text-anchor": "middle", fill: "var(--ink)"}, par), i < 3 ? Math.round(q[1]) : q[1].toFixed(0));
+      if (i === 4) t.id = "stop12";
+      txt(mk("text", {class: "ax", x: x + 20, y: 347, "text-anchor": "middle"}, svg), q[0]);
+    });
+    txt(mk("text", {class: "elab", x: 535, y: 368, "text-anchor": "middle", fill: "var(--ink2)"}, svg), "2025");
+    txt(mk("text", {class: "elab", x: 682, y: 368, "text-anchor": "middle", fill: "var(--ink2)"}, svg), "2026");
+    txt(mk("text", {class: "cap", x: 0, y: 400}, svg), "Quarterly averages, crude oil and products. US EIA, November 2026. Ship tracking is less reliable in 2026.");
+  })();
+  function drawStop(b){ var c = b >= 1; hzOpen.style.opacity = c ? 0 : 1; hzShut.style.opacity = c ? 1 : 0; hzNew.style.opacity = c ? 1 : 0; }
+  (function(){
+    var svg = document.getElementById("nyFig"), y = 140;
+    mk("path", {d: "M 225 0 H 535 Q 430 34 408 108 H 352 Q 330 34 225 0 Z M 352 172 H 408 Q 430 246 535 280 H 225 Q 330 246 352 172 Z", fill: "var(--tw)"}, svg);
+    txt(mk("text", {class: "hubtxt", x: 380, y: 34, "text-anchor": "middle"}, svg), "New York");
+    txt(mk("text", {class: "hubtxt", x: 380, y: 264, "text-anchor": "middle"}, svg), "US central bank");
+    mk("line", {x1: 90, x2: 670, y1: y, y2: y, stroke: "var(--o1)", "stroke-width": 11}, svg);
+    txt(mk("text", {class: "flow", x: 246, y: y - 16, "text-anchor": "middle", fill: "var(--ink)"}, svg), "Oil dollars");
+    txt(mk("text", {class: "flow", x: 516, y: y - 16, "text-anchor": "middle", fill: "var(--ink)"}, svg), "Salaries");
+    mk("circle", {cx: 380, cy: y, r: 50, fill: "none", stroke: "var(--bad)", "stroke-width": 5, "stroke-dasharray": "11 8"}, svg).id = "nyX";
+    mk("line", {x1: 424, y1: 168, x2: 542, y2: 230, stroke: "var(--bad)", "stroke-width": 3}, svg);
+    txt(mk("text", {class: "flow", x: 548, y: 244, fill: "var(--bad)"}, svg), "Washington can");
+    txt(mk("text", {class: "flow", x: 548, y: 271, fill: "var(--bad)"}, svg), "close this account");
+    node(svg, 85, y, 74, "var(--te)", "Buyers of", "Iraq’s oil");
+    node(svg, 675, y, 74, "var(--o3)", "Iraq’s", "government");
+    mk("line", {x1: 10, x2: 740, y1: 334, y2: 334, stroke: "var(--hair)", "stroke-width": 3}, svg);
+    [[10, "January 3, 2020", "The US kills Soleimani,", "Iran’s top general"], [262, "January 5", "Iraq’s parliament: US", "troops must leave"], [514, "Days later", "Washington: you could", "lose the account"]].forEach(function(q){
+      mk("circle", {cx: q[0] + 9, cy: 334, r: 9, fill: "var(--accent)"}, svg);
+      txt(mk("text", {class: "elab", x: q[0], y: 370, fill: "var(--ink)"}, svg), q[1]);
+      txt(mk("text", {class: "blab", x: q[0], y: 394}, svg), q[2]);
+      txt(mk("text", {class: "blab", x: q[0], y: 416}, svg), q[3]);
+    });
+  })();
+
+  /* ---------- 6. AI: what an answer needs, then who can see it ---------- */
+  var aiG;
+  (function(){
+    var svg = document.getElementById("aiFig");
+    txt(mk("text", {class: "ctitle", x: 0, y: 18}, svg), "What an AI answer needs");
+    var rows = [["The model", "the program that answers", 0, "", ""], ["Data centres", "where it runs", 72, "In the US", "72%"], ["Chips", "what it runs on", 60, "Nvidia, US", "over 60%"], ["Chip factories", "where chips are made", 96, "TSMC, Taiwan", "almost all"], ["Machines", "that print the chips", 100, "ASML, Netherlands", "one maker"]];
+    rows.forEach(function(q, i){ q.y = 42 + i * 72; mk("rect", {x: 250, y: q.y, width: 370, height: 46, rx: 6, fill: "var(--faint)"}, svg);
+      txt(mk("text", {class: "flow", x: 0, y: q.y + 20, fill: "var(--ink)"}, svg), q[0]); txt(mk("text", {class: "blab", x: 0, y: q.y + 42}, svg), q[1]); });
+    aiG = mk("g", {class: "fade"}, svg);
+    rows.forEach(function(q, i){
+      if (!i){ txt(mk("text", {class: "blab", x: 264, y: q.y + 29}, aiG), "Many makers, some free to download"); return; }
+      mk("rect", {x: 250, y: q.y, width: q[2] * 3.7, height: 46, rx: 6, fill: i > 2 ? "var(--bad)" : "var(--tw)"}, aiG);
+      txt(mk("text", {class: "hubtxt", x: 264, y: q.y + 31}, aiG), q[3]);
+      var t = txt(mk("text", {class: "bval", x: 634, y: q.y + 31}, aiG), q[4]); if (i === 4) t.id = "aiOne";
+    });
+    txt(mk("text", {class: "cap", x: 0, y: 410}, aiG), "Data centres and chips: share of the world’s AI computing power. Factories and machines: leading chips.");
+  })();
+  function drawAI(b){ aiG.style.opacity = b >= 2 ? 1 : 0; }
+  (function(){
+    var svg = document.getElementById("aiSee"), y = 130;
+    [40, 85, 130, 175, 220].forEach(function(v, i){
+      var x = i % 2 ? 78 : 34;
+      mk("line", {x1: x, y1: v, x2: 330, y2: y, stroke: "var(--hair)", "stroke-width": 4}, svg);
+      mk("circle", {cx: x, cy: v, r: 21, fill: "var(--paper)"}, svg);
+      mk("circle", {cx: x, cy: v - 9, r: 8, fill: "var(--ink2)"}, svg);
+      mk("path", {d: "M " + (x - 13) + " " + (v + 18) + " a 13 16 0 0 1 26 0 Z", fill: "var(--ink2)"}, svg);
+    });
+    txt(mk("text", {class: "blab", x: 110, y: 22}, svg), "What people type");
+    mk("line", {x1: 330, x2: 580, y1: y, y2: y, stroke: "var(--tw)", "stroke-width": 6}, svg);
+    node(svg, 330, y, 74, "var(--ok)", "AI", "company");
+    mk("path", {d: "M 570 130 Q 640 65 710 130 Q 640 195 570 130 Z", fill: "var(--paper)", stroke: "var(--tw)", "stroke-width": 7, "stroke-linejoin": "round"}, svg).id = "aiEye";
+    mk("circle", {cx: 640, cy: y, r: 19, fill: "var(--tw)"}, svg);
+    txt(mk("text", {class: "flow", x: 640, y: 204, "text-anchor": "middle", fill: "var(--tw)"}, svg), "Governments");
+    txt(mk("text", {class: "ctitle", x: 0, y: 290}, svg), "Government requests to OpenAI for user data, January to June 2026");
+    [["Asked", 794, "var(--te)"], ["Got data", 539, "var(--tw)"]].forEach(function(q, i){
+      var yy = 308 + i * 52;
+      txt(mk("text", {class: "blab", x: 0, y: yy + 27}, svg), q[0]);
+      mk("rect", {x: 84, y: yy, width: q[1] * .72, height: 40, rx: 4, fill: q[2]}, svg);
+      txt(mk("text", {class: "bval", x: 94 + q[1] * .72, y: yy + 28}, svg), q[1]);
+    });
+  })();
+
+  /* ---------- 7. Two measures, 2021 to 2026: Russia's export payments (Bank of Russia), the dollar in world reserves (IMF COFER) ---------- */
+  var RU = [[2021, 84.6], [2022, 63.6], [2023, 31.6], [2024, 18.5], [2025, 14.4]];
+  var UD = [[2021, 59.4], [2022, 59.0], [2023, 59.0], [2024, 58.4], [2025, 56.5], [2025.5, 56.7]];
+  var usdLn, usdG, usdQ, usdLen;
+  (function(){
+    var svg = document.getElementById("lvFig"), X0 = 54, Y0 = 330, T = 34;
+    function x(v){ return X0 + 14 + (v - 2021) * 106; }
+    function y(v){ return Y0 - v / 100 * (Y0 - T); }
+    [0, 25, 50, 75, 100].forEach(function(v){
+      mk("line", {class: "grid", x1: X0, x2: 570, y1: y(v), y2: y(v)}, svg);
+      txt(mk("text", {class: "ax", x: X0 - 8, y: y(v) + 4, "text-anchor": "end"}, svg), v + "%");
+    });
+    [2021, 2022, 2023, 2024, 2025].forEach(function(v){ txt(mk("text", {class: "ax", x: x(v), y: Y0 + 22, "text-anchor": "middle"}, svg), v); });
+    txt(mk("text", {class: "ax", x: x(2025.5) - 22, y: Y0 + 22}, svg), "June 2026");
+    function path(p){ return p.map(function(q, i){ return (i ? "L " : "M ") + x(q[0]) + " " + y(q[1]); }).join(" "); }
+    mk("path", {class: "ln", d: path(RU), style: "stroke:var(--o3)"}, svg);
+    RU.forEach(function(q){ mk("circle", {cx: x(q[0]), cy: y(q[1]), r: 6, fill: "var(--o3)"}, svg); });
+    txt(mk("text", {class: "elab", x: x(2021) + 10, y: y(84.6) - 12, fill: "var(--o3)"}, svg), "85%");
+    txt(mk("text", {class: "elab", x: 582, y: y(14.4) - 18, fill: "var(--o3)"}, svg), "Western currencies");
+    txt(mk("text", {class: "elab", x: 582, y: y(14.4) + 3, fill: "var(--o3)"}, svg), "in Russia’s export");
+    txt(mk("text", {class: "elab", x: 582, y: y(14.4) + 24, fill: "var(--o3)"}, svg), "payments 14%");
+    mk("circle", {cx: x(2021), cy: y(59.4), r: 8, fill: "var(--tw)"}, svg);
+    usdLn = mk("path", {class: "ln draw", d: path(UD), style: "stroke:var(--tw)"}, svg);
+    usdLen = usdLn.getTotalLength ? 480 : 480;
+    usdLn.style.strokeDasharray = usdLen;
+    usdQ = mk("g", {class: "fade"}, svg);
+    txt(mk("text", {x: x(2025.5), y: y(59) + 12, "text-anchor": "middle", "font-size": 46, "font-weight": 700, fill: "var(--tw)"}, usdQ), "?");
+    usdG = mk("g", {class: "fade"}, svg);
+    mk("circle", {cx: x(2025.5), cy: y(56.7), r: 8, fill: "var(--tw)"}, usdG).id = "usdEnd";
+    txt(mk("text", {class: "elab w", x: 582, y: y(57) - 6}, svg), "The dollar in the");
+    txt(mk("text", {class: "elab w", x: 582, y: y(57) + 15}, svg), "world’s reserves");
+    txt(mk("text", {class: "elab w", x: 582, y: y(57) + 36}, usdG), "59% to 57%");
+    txt(mk("text", {class: "cap", x: 0, y: 390}, svg), "Two different measures. Bank of Russia (payments in the year), IMF (reserves at the end of the year).");
+  })();
+  function drawLeave(b){ usdLn.style.strokeDashoffset = b >= 1 ? 0 : usdLen; usdG.style.opacity = b >= 1 ? 1 : 0; usdQ.style.opacity = b >= 1 ? 0 : 1; }
+
+  /* ---------- 8. The hub and its spokes ---------- */
+  (function(){
+    var svg = document.getElementById("endFig"), cx = 330, cy = 200, R = 150;
+    for (var i = 0; i < 8; i++){
+      var a = (i * 45 - 22.5) * Math.PI / 180, px = cx + R * Math.cos(a) * 1.35, py = cy + R * Math.sin(a);
+      if (i === 1) continue;
+      mk("line", {x1: cx, y1: cy, x2: px, y2: py, stroke: "var(--tw)", "stroke-width": 6}, svg);
+      mk("circle", {cx: px, cy: py, r: 24, fill: "var(--te)"}, svg);
+    }
+    var b = 22.5 * Math.PI / 180, rx = cx + R * Math.cos(b) * 1.35, ry = cy + R * Math.sin(b) + 14;
+    mk("line", {x1: cx, y1: cy, x2: cx + (rx - cx) * .55, y2: cy + (ry - cy) * .55, stroke: "var(--o3)", "stroke-width": 6, "stroke-dasharray": "4 12", "stroke-linecap": "round"}, svg);
+    mk("path", {d: "M " + rx + " " + ry + " Q " + (rx + 60) + " " + (ry + 10) + " " + (rx + 88) + " " + (ry + 62), fill: "none", stroke: "var(--o3)", "stroke-width": 4}, svg);
+    mk("circle", {cx: rx, cy: ry, r: 24, fill: "var(--o3)"}, svg);
+    txt(mk("text", {class: "flow", x: rx + 34, y: ry - 8, fill: "var(--o3)"}, svg), "Russia");
+    mk("circle", {cx: rx + 90, cy: ry + 72, r: 12, fill: "var(--o1)"}, svg);
+    txt(mk("text", {class: "flowS", x: rx + 90, y: ry + 106, "text-anchor": "middle"}, svg), "gold, rouble, yuan");
+    mk("circle", {cx: cx, cy: cy, r: 78, fill: "var(--tw)"}, svg).id = "endHub";
+    txt(mk("text", {class: "hubtxt", x: cx, y: cy - 4, "text-anchor": "middle"}, svg), "Dollar");
+    txt(mk("text", {class: "hubtxt", x: cx, y: cy + 22, "text-anchor": "middle"}, svg), "and euro");
+  })();
+
+  /* ---------- Answer panels point left at the element they explain (data-to) ---------- */
+  function point(sc){
+    sc.querySelectorAll(".answer[data-to]").forEach(function(p){
+      if (!p.offsetParent) return;
+      var t = document.getElementById(p.dataset.to); if (!t) return;
+      var r = t.getBoundingClientRect(), q = p.getBoundingClientRect();
+      if (!r.height || !q.height || r.right > q.left + 1){ p.classList.remove("ptrL"); return; }
+      var py = (r.top + r.height / 2 - q.top) / ZOOM;
+      p.style.setProperty("--py", Math.round(Math.max(24, Math.min(q.height / ZOOM - 24, py))) + "px");
+      p.classList.add("ptrL");
+    });
+  }
+
+  /* ---------- Screen engine (from Week 7 to 9) ---------- */
+  var MEASURE = false;
+  var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
+  var steps = document.getElementById("steps");
+  var nextBtn = document.getElementById("next");
+  var prevBtn = document.getElementById("prev");
+  var beatDots = document.getElementById("beatDots");
+  var Si = 0, B = 0;
+  screens.forEach(function(sc, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.innerHTML = "<span class=\"n\">" + (i + 1) + "</span>" + sc.dataset.name;
+    b.addEventListener("click", function(){ go(i, 0); });
+    steps.appendChild(b);
+  });
+  function beats(i){ return parseInt(screens[i].dataset.beats || "1", 10); }
+  function atEnd(){ return Si === screens.length - 1 && B === beats(Si) - 1; }
+  function show(sc, b){
+    sc.querySelectorAll("[data-only]").forEach(function(el){ el.classList.toggle("on", parseInt(el.dataset.only, 10) === b); });
+    sc.querySelectorAll("[data-not]").forEach(function(el){ el.hidden = el.dataset.not.split(",").indexOf(String(b)) >= 0; });
+  }
+  /* One size per screen (user's request, November 27, 2026): measure every step and keep the tallest, so the Continue
+     button stays in place. A screen taller than the window scales down to fit, like a slide (wide windows only). */
+  var fitKey = {}, fitH = {};
+  var mainEl = document.querySelector("main"), barEl = document.querySelector(".bar"), navEl = document.querySelector(".nav"), wrapEl = document.querySelector(".wrap");
+  function fit(i){
+    var sc = screens[i], key = window.innerWidth + "x" + window.innerHeight, max = 0;
+    if (fitKey[i] !== key){
+      mainEl.style.transform = ""; mainEl.style.marginBottom = ""; ZOOM = 1;
+      sc.style.minHeight = "";
+      document.documentElement.classList.add("measuring"); MEASURE = true;
+      for (var b = 0; b < beats(i); b++){ show(sc, b); max = Math.max(max, sc.getBoundingClientRect().height); }
+      MEASURE = false;
+      show(sc, B);
+      void sc.offsetHeight;
+      document.documentElement.classList.remove("measuring");
+      fitH[i] = Math.ceil(max);
+      sc.style.minHeight = fitH[i] + "px";
+      fitKey[i] = key;
+    }
+    mainEl.style.transform = ""; mainEl.style.marginBottom = ""; ZOOM = 1;
+    if (window.innerWidth < 900) return;
+    var ms = getComputedStyle(mainEl), ws = getComputedStyle(wrapEl), ns = getComputedStyle(navEl);
+    var h = parseFloat(ms.paddingTop) + fitH[i];
+    var other = barEl.getBoundingClientRect().height + navEl.getBoundingClientRect().height + parseFloat(ns.marginTop) + parseFloat(ws.paddingTop) + parseFloat(ws.paddingBottom);
+    var z = Math.max(0.7, Math.min(1, (window.innerHeight - other) / h));
+    if (z < 0.999){
+      mainEl.style.transformOrigin = "top center";
+      mainEl.style.transform = "scale(" + z.toFixed(4) + ")";
+      mainEl.style.marginBottom = -Math.ceil(h * (1 - z)) + "px";
+      ZOOM = z;
+    }
+  }
+  function refit(){
+    fitKey = {}; render();
+    if (document.getAnimations) document.getAnimations().forEach(function(a){ if (a.finish) try { a.finish(); } catch (e) {} });
+  }
+  var refitTimer = null;
+  window.addEventListener("resize", function(){ clearTimeout(refitTimer); refitTimer = setTimeout(refit, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+  function render(){
+    screens.forEach(function(sc, i){ sc.classList.toggle("cur", i === Si); });
+    Array.prototype.forEach.call(steps.children, function(b, i){ if (i === Si) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    var sc = screens[Si];
+    fit(Si);
+    show(sc, B);
+    beatDots.innerHTML = "";
+    var n = beats(Si);
+    if (n > 1) for (var k = 0; k < n; k++){ var d = document.createElement("span"); d.className = "dot" + (k <= B ? " on" : ""); beatDots.appendChild(d); }
+    if (B < n - 1) nextBtn.textContent = "Continue →";
+    else if (Si < screens.length - 1) nextBtn.textContent = "Next: " + screens[Si + 1].dataset.name + " →";
+    nextBtn.hidden = atEnd();
+    prevBtn.disabled = (Si === 0 && B === 0);
+    hooks(Si, B);
+    point(sc);
+    try { history.replaceState(null, "", "#s=" + (Si + 1) + "&b=" + B); } catch (e) {}
+  }
+  function go(s, b){ Si = Math.max(0, Math.min(screens.length - 1, s)); B = Math.max(0, Math.min(beats(Si) - 1, b)); render(); window.scrollTo(0, 0); }
+  function next(){
+    if (B < beats(Si) - 1) { B++; render(); }
+    else if (Si < screens.length - 1) go(Si + 1, 0);
+  }
+  function prev(){ if (B > 0) { B--; render(); } else if (Si > 0) go(Si - 1, beats(Si - 1) - 1); }
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  /* A click on any empty place moves one step on (not on buttons or links, not while selecting text, not at the very end) */
+  document.addEventListener("click", function(e){
+    if (e.target.closest("button, input, a, label, select, textarea")) return;
+    var sel = window.getSelection ? String(window.getSelection()) : "";
+    if (sel || atEnd()) return;
+    next();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); if (!atEnd()) next(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+  });
+
+  function hooks(s, b){
+    var id = screens[s].id;
+    if (id === "sSave") drawSave(b);
+    if (id === "sRus") drawRus(b);
+    if (id === "sHub") drawHub(b);
+    if (id === "sSee") drawSee(b);
+    if (id === "sStop") drawStop(b);
+    if (id === "sAI") drawAI(b);
+    if (id === "sLeave") drawLeave(b);
+  }
+
+  /* Theme button: switches light and dark and remembers the choice (the same "theme" key as the IR201D index) */
+  (function(){
+    var btn = document.getElementById("themeBtn"), d = document.documentElement;
+    function label(){ btn.textContent = d.classList.contains("tdark") ? "Light" : "Dark"; }
+    btn.addEventListener("click", function(){
+      var t = d.classList.contains("tdark") ? "light" : "dark";
+      d.setAttribute("data-theme", t);
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      label();
+    });
+    if (window.MutationObserver) new MutationObserver(label).observe(d, {attributes: true, attributeFilter: ["class"]});
+    label();
+  })();
+
+  /* Start: #s=2&b=1 jumps to a screen and step. */
+  var m = /s=(\d+)(?:&b=(\d+))?/.exec(location.hash || "");
+  go(m ? parseInt(m[1], 10) - 1 : 0, m && m[2] ? parseInt(m[2], 10) : 0);
+})();
+</script>
+</body>
+</html>
